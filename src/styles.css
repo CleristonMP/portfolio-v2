@@ -1,4 +1,7 @@
 @import './styles/tokens.css';
+@import './styles/gallery.css';
+@import './styles/contact-confirmation.css';
+@import './styles/motion.css';
 
 @tailwind base;
 @tailwind components;
@@ -386,6 +389,9 @@ button {
   line-height: 1.6;
   text-decoration: underline;
   text-underline-offset: 4px;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 .projects-section .project-case .media-figure {
   margin-top: 28px;
