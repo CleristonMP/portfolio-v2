@@ -1,6 +1,16 @@
 # Estado do projeto — Portfolio v2
 
-## Estado corrente — EV-05 com cobertura reduzida complementar executada, aguardando revisão do Work — 25/11/2026
+## Estado corrente — publicação pós-MVP autorizada; preparação do build aguardando revisão do Work — 30/11/2026
+
+EV-01 a EV-05 foram aceitas pelo Work e commitadas na sequência `0987b36`, `7a45e9b`, `7fb2ea4`, `a0d3289` e `3d01c84`. O [PR #7](https://github.com/CleristonMP/portfolio-v2/pull/7) integrou a evolução em `69eee9b852b96625301b0902c5b71ab0983c6148`; a [CI Quality do merge](https://github.com/CleristonMP/portfolio-v2/actions/runs/46490521177) passou. Os registros anteriores de espera são históricos. O responsável autorizou a publicação nesta conversa; a autorização não dispensa revisão das alterações de workflow pelo Work. A evolução **ainda não foi publicada por este encaminhamento**.
+
+Na única branch dedicada `release/post-mvp-publication`, a etapa 1 adapta somente o gerador de artefato: checkout imutável de `69eee9b`, Node 22.16.0, npm ci, base `/portfolio-v2/`, endpoint público já autorizado e retenção de sete dias. O resumo distingue SHA do código e SHA do workflow; os arquivos gerados são conferidos antes do upload. Build não possui job/permissão de deploy. O publisher manual permanece inalterado e preso ao build/branch históricos de M5; rejeita a nova origem até um segundo diff revisado fixar os identificadores reais. Não há IDs ou digest futuros inventados.
+
+Consulta somente leitura: Pages usa GitHub Actions/HTTPS e o ambiente github-pages permite apenas main. O artefato histórico `14282062874` retornou 404; a reversão mantém a alternativa de reconstrução do MVP com endpoint habilitado, seguida de nova conferência e autorização. YAML, gatilhos, permissões, guards reais de Bash e integridade dos arquivos gerados passaram localmente, incluindo casos negativos. Checks de produto, performance e tar local de EV-05 foram reaproveitados; o tar local não substitui artefato CI. Evidências, limites e sequência restante no [plano único](docs/POST_MVP_IMPROVEMENTS_PLAN.md).
+
+Preparação aguardando revisão verificável do Work. Depois: commit/push autorizado do gerador; geração/conferência de SHA do workflow, execução, artefato e digest; segundo diff do publisher; nova revisão/registro e integração autorizada à main; disparo manual vinculado ao artefato conferido e smoke público sem envios reais. Nenhum workflow foi disparado nesta entrega. README e demais alterações locais preservados; sem staging, commit, push, merge, deploy, mudança da configuração do Pages ou envio real. LCP mobile, dependências e Formshield seguem em acompanhamento; troca de preferência durante animação conserva o limite de evidência DOM.
+
+## Registro anterior — EV-05 com cobertura reduzida complementar executada, aguardando revisão do Work — 25/11/2026
 
 EV-01 a EV-04 foram aceitas pelo Work. EV-04 foi commitada em `a0d32899c8add6d0f8d7628cdc8cdf4d3313fece`, ponta conferida da mesma branch `evolution/media-motion-feedback`; os valores de movimento foram aprovados. As esperas abaixo são históricas. A troca da preferência no meio de uma animação continua validada somente em testes DOM, sem reprodução temporal no navegador.
 

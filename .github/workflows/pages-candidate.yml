@@ -1,15 +1,13 @@
-name: Build Pages candidate M5-04
+name: Build Pages candidate post-MVP
 
-# Publication requires a separate workflow dispatched manually on the default
-# branch. Its deploy job must target the github-pages environment. Before adding
-# it, confirm that Pages uses GitHub Actions and that environment rules allow
-# the publishing ref. The dispatch must identify the approved SHA and the
-# successful build run, and verify that the selected artifact matches both.
+# Build only. The manual publisher remains pinned to the historical M5 build
+# until a separate reviewed change binds it to this build's actual workflow
+# SHA, successful run, artifact and digest. See the post-MVP plan.
 
 on:
   push:
     branches:
-      - milestone/m5-quality-launch
+      - release/post-mvp-publication
     paths:
       - .github/workflows/pages-candidate.yml
 
@@ -17,10 +15,11 @@ permissions:
   contents: read
 
 env:
-  CANDIDATE_SHA: 43c5bc48485ddd3dfd554f3a8b7de53e278cdafe
+  CANDIDATE_SHA: 69eee9b852b96625301b0902c5b71ab0983c6148
 
 jobs:
   build:
+    if: github.repository == 'CleristonMP/portfolio-v2'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,13 +33,54 @@ jobs:
           cache: npm
       - name: Verify candidate revision
         run: |
+          test "$GITHUB_REPOSITORY" = "CleristonMP/portfolio-v2"
+          test "$GITHUB_REF" = "refs/heads/release/post-mvp-publication"
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          printf 'Candidate commit: `%s`\nBuild run: `%s`\n' "$CANDIDATE_SHA" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Candidate commit: `%s`\nBuild workflow commit: `%s`\nWorkflow ref: `%s`\nBuild run: `%s`\n' \
+            "$CANDIDATE_SHA" "$GITHUB_SHA" "$GITHUB_WORKFLOW_REF" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
       - run: npm ci
       - name: Build candidate with contact enabled
         run: npm run build:subpath
         env:
           VITE_FORMSPREE_ENDPOINT: https://formspree.io/f/mqpqkean
+      - name: Verify built assets before upload
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { createHash } from 'node:crypto';
+
+          const output = '.m2-review/m2-08/dist-subpath';
+          function files(directory, prefix = '') {
+            return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+              const relative = path.posix.join(prefix, entry.name);
+              const absolute = path.join(directory, entry.name);
+              if (entry.isDirectory()) return files(absolute, relative);
+              assert(entry.isFile(), 'Unsupported artifact entry: ' + relative);
+              return [relative];
+            });
+          }
+          const html = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
+          const js = html.match(/src="\/portfolio-v2\/(assets\/[^"/]+\.js)"/)?.[1];
+          const css = html.match(/href="\/portfolio-v2\/(assets\/[^"/]+\.css)"/)?.[1];
+          assert(js && css, 'Expected JavaScript/CSS under /portfolio-v2/');
+          const publicFiles = files('public');
+          const builtFiles = files(output).sort();
+          assert.deepEqual(builtFiles, [...publicFiles, 'index.html', js, css].sort());
+          for (const file of publicFiles) {
+            assert.deepEqual(fs.readFileSync(path.join(output, file)), fs.readFileSync(path.join('public', file)));
+          }
+          const inventory = builtFiles.map((file) => ({
+            file,
+            sha256: createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex'),
+          }));
+          const fingerprint = createHash('sha256').update(JSON.stringify(inventory)).digest('hex');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '\nVerified build files: ' + inventory.length + '\nBuild file inventory SHA-256 (not the CI archive digest): `' + fingerprint + '`\n');
+          console.log(JSON.stringify(inventory, null, 2));
+          NODE
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .m2-review/m2-08/dist-subpath
+          retention-days: 7
