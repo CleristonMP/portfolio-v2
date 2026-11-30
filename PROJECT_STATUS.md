@@ -1,6 +1,16 @@
 # Estado do projeto — Portfolio v2
 
-## Estado corrente — publicação pós-MVP autorizada; preparação do build aguardando revisão do Work — 30/11/2026
+## Estado corrente — artefato CI pós-MVP conferido; publisher aguardando revisão do Work — 30/11/2026
+
+A etapa 1 foi aceita pelo Work, commitada e enviada em `9a2c18bd4056316d6cea48e0317a761b299493cd`, na branch `release/post-mvp-publication`. O [build 46511794145](https://github.com/CleristonMP/portfolio-v2/actions/runs/46511794145) e a [CI Quality 46511793981](https://github.com/CleristonMP/portfolio-v2/actions/runs/46511793981) concluíram com sucesso. O SHA do workflow de build é `9a2c18b`; o código compilado é o merge aprovado `69eee9b852b96625301b0902c5b71ab0983c6148`. Checkout e origem/path/evento foram reconferidos; não há entrega anterior aguardando registro.
+
+Artefato CI [github-pages 15423706837](https://github.com/CleristonMP/portfolio-v2/actions/runs/46511794145/artifacts/15423706837), disponível e não expirado na consulta, válido até 07/12/2026 às 17h59min39s de Fortaleza. Digest do ZIP baixado confirmado: `sha256:8eff2c723d7050cbc674eee99b1b9cf8d744bb172afcb423b0b4c4d683a6b243`. A inspeção de artifact.tar encontrou 40 arquivos regulares, sem links ou extras, recursos sob `/portfolio-v2/` e endpoint público aprovado. Todos os hashes/bytes coincidem com os arquivos locais revisados de EV-05; os tar/ZIP diferem por empacotamento/metadados e não são tratados como o mesmo artefato.
+
+Etapa 2 prepara somente o publisher e estes registros: revisão e IDs reais fixados, inputs obrigados a corresponder ao run/artefato/digest conferidos, metadata de origem e vínculo revalidada e expiração conferida por flag e timestamp. Publicação continua exclusivamente manual na branch padrão, com ambiente github-pages, concorrência e permissões anteriores. YAML e 24 testes locais do script real passaram (um positivo e 23 negativos), incluindo checksum, unzip e tar, sem disparar Actions. Formato e diff check passaram. Evidências e sequência no [plano único](docs/POST_MVP_IMPROVEMENTS_PLAN.md).
+
+**Evolução não declarada publicada; etapa 2 aguarda revisão verificável do Work.** Depois do aceite/registro autorizado: integrar o publisher à main com autorização própria, reconferir validade/origem/artefato e executar a publicação manual já autorizada, observando seu resultado e o smoke público sem novos envios reais. A reversão ao MVP preserva a alternativa de reconstrução porque o artefato histórico retornou 404. README e demais alterações locais preservados. Sem staging, commit, push, merge, deploy, disparo novo de workflow ou mudanças no Pages nesta entrega. LCP mobile, dependências, Formshield e limite DOM de troca de preferência durante animação permanecem em acompanhamento.
+
+## Registro anterior — publicação pós-MVP autorizada; preparação do build aguardando revisão do Work — 30/11/2026
 
 EV-01 a EV-05 foram aceitas pelo Work e commitadas na sequência `0987b36`, `7a45e9b`, `7fb2ea4`, `a0d3289` e `3d01c84`. O [PR #7](https://github.com/CleristonMP/portfolio-v2/pull/7) integrou a evolução em `69eee9b852b96625301b0902c5b71ab0983c6148`; a [CI Quality do merge](https://github.com/CleristonMP/portfolio-v2/actions/runs/46490521177) passou. Os registros anteriores de espera são históricos. O responsável autorizou a publicação nesta conversa; a autorização não dispensa revisão das alterações de workflow pelo Work. A evolução **ainda não foi publicada por este encaminhamento**.
 
