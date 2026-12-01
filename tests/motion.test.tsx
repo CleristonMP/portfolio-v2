@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ModalDialog } from '../src/components/ModalDialog';
 import { ProjectsSection } from '../src/sections/ProjectsSection';
@@ -296,4 +297,12 @@ it('queues accepted contact until the gallery exit finishes, retaining one open 
   expect(screen.getByRole('dialog')).toHaveAccessibleName(
     translations.en.contactForm.submission.confirmationTitle,
   );
+  const confirmation = screen.getByRole('dialog');
+  await userEvent.setup().pointer({
+    keys: '[MouseLeft]',
+    target: confirmation,
+    coords: { clientX: -1, clientY: -1 },
+  });
+  expect(confirmation).toBeInTheDocument();
+  expect(document.body.style.overflow).toBe('hidden');
 });

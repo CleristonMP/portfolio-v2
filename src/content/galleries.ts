@@ -212,6 +212,21 @@ const thumbnails = {
   },
 } as const;
 
+const thumbnailLabels = {
+  'rr-search': { pt: 'Consulta pública', en: 'Public lookup' },
+  'rr-admin': { pt: 'Administração', en: 'Administration' },
+  'rr-import': { pt: 'Importação Excel', en: 'Excel import' },
+  'ac-landscape': { pt: 'Contagem horizontal', en: 'Landscape counting' },
+  'ac-direct': { pt: 'Contagem direta', en: 'Direct counting' },
+  'ac-rows': { pt: 'Contagem por fileiras', en: 'Row counting' },
+  'wm-admin': { pt: 'Navegação', en: 'Navigation' },
+  'wm-classes': { pt: 'Turmas', en: 'Classes' },
+  'wm-students': { pt: 'Alunos', en: 'Students' },
+  'ds-catalog': { pt: 'Catálogo', en: 'Catalog' },
+  'ds-product': { pt: 'Produto', en: 'Product' },
+  'ds-cart': { pt: 'Carrinho', en: 'Cart' },
+} satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
+
 function imageItem(id: keyof typeof galleryImages): GalleryItem {
   const image = galleryImages[id];
   return {
@@ -219,6 +234,7 @@ function imageItem(id: keyof typeof galleryImages): GalleryItem {
     kind: 'image',
     image,
     caption: image.alt,
+    thumbnailLabel: thumbnailLabels[id],
     thumbnail: { ...thumbnails[id], alt: image.alt },
   };
 }
@@ -235,6 +251,7 @@ const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
       src: 'assets/media/audience-counter/ac-direct-demo.mp4',
       poster: galleryPoster,
       caption: galleryPoster.alt,
+      thumbnailLabel: { pt: 'Demonstração', en: 'Demonstration' },
       thumbnail: { ...thumbnails['ac-direct-demo'], alt: galleryPoster.alt },
     },
   ],

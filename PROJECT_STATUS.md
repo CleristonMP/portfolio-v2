@@ -1,5 +1,13 @@
 # Estado do projeto — Portfolio v2
 
+## Evolução da interface — cards e visualizador aprovados pelo responsável
+
+Na branch `evolution/ui-polish`, as capas dos projetos passaram a abrir a galeria e a ação de explorar exibe a contagem localizada de mídias. O visualizador adapta a composição da referência Stitch, com controles sobrepostos, miniaturas, gesto horizontal em imagens e fechamento pelo fundo restrito à galeria. Reutiliza o inventário aprovado e preserva o acesso pelo case Reports Registry, os certificados, os links de projeto e a confirmação de contato.
+
+Passaram typecheck, lint, build, verificadores de conteúdo e tradução e 57 testes direcionados em cinco arquivos. Os testes de interação usam DOM simulado. O preview local bloqueia o envio externo. Gesto em dispositivo e reprodução nativa não foram verificados pelo Codex.
+
+Após a avaliação do responsável, a ampliação passou a usar quase toda a janela do visualizador. A imagem mantém a proporção e cabe inteira na área disponível, sem barras internas. O botão de retorno mantém o foco e a mídia selecionada ao voltar ao carrossel. Após o ajuste, passaram 24 testes direcionados, lint, verificação de tradução, build e diff check. O responsável aprovou o resultado e autorizou o commit local.
+
 ## Estado corrente — evolução pós-MVP publicada, fechamento aguardando revisão do Work — 01/12/2026
 
 EV-01 a EV-05 foram aceitas pelo Work e registradas em `0987b36`, `7a45e9b`, `7fb2ea4`, `a0d3289` e `3d01c84`. O [PR #7](https://github.com/CleristonMP/portfolio-v2/pull/7) integrou o código compilado em `69eee9b852b96625301b0902c5b71ab0983c6148`. O [PR #8](https://github.com/CleristonMP/portfolio-v2/pull/8) integrou o gerador e o publisher, com [CI Quality aprovada](https://github.com/CleristonMP/portfolio-v2/actions/runs/46527475015) no merge `dde705efa6d283523586c821587fb13890d164a7`. As esperas registradas abaixo são históricas.

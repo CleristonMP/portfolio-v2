@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import type { ReactNode, RefObject } from 'react';
+import type { PointerEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import {
   animateSafely,
@@ -14,6 +14,7 @@ interface ModalDialogProps {
   readonly descriptionId: string;
   readonly initialFocus: RefObject<HTMLButtonElement | null>;
   readonly returnFocus?: RefObject<HTMLButtonElement | null>;
+  readonly dismissOnBackdrop?: boolean;
   readonly onClose: () => void;
 }
 
@@ -24,6 +25,7 @@ export function ModalDialog({
   descriptionId,
   initialFocus,
   returnFocus,
+  dismissOnBackdrop = false,
   onClose,
 }: ModalDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -33,6 +35,19 @@ export function ModalDialog({
     undefined,
   );
   const finishCloseRef = useRef<(() => void) | undefined>(undefined);
+  const backdropPointer = useRef<number | null>(null);
+  const backdropClick = useRef(false);
+
+  function isBackdrop(event: PointerEvent<HTMLDialogElement>) {
+    if (event.target !== event.currentTarget) return false;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    return (
+      event.clientX < bounds.left ||
+      event.clientX >= bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY >= bounds.bottom
+    );
+  }
 
   function requestClose() {
     const dialog = dialogRef.current;
@@ -154,10 +169,32 @@ export function ModalDialog({
         event.preventDefault();
         requestClose();
       }}
+      onPointerDown={(event) => {
+        if (!dismissOnBackdrop || !event.isPrimary) return;
+        backdropClick.current = false;
+        backdropPointer.current =
+          event.button === 0 && isBackdrop(event) ? event.pointerId : null;
+      }}
+      onPointerUp={(event) => {
+        if (!dismissOnBackdrop || !event.isPrimary) return;
+        const startedOutside = backdropPointer.current === event.pointerId;
+        backdropPointer.current = null;
+        backdropClick.current = startedOutside && isBackdrop(event);
+      }}
+      onPointerCancel={() => {
+        backdropPointer.current = null;
+        backdropClick.current = false;
+      }}
       onClickCapture={(event) => {
+        const clickedBackdrop =
+          backdropClick.current && event.target === event.currentTarget;
+        backdropClick.current = false;
         // Close controls opt into the shared lifecycle; other gallery actions
         // keep their existing behavior while the native modal remains open.
-        if ((event.target as Element).closest('[data-dialog-close]')) {
+        if (
+          clickedBackdrop ||
+          (event.target as Element).closest('[data-dialog-close]')
+        ) {
           event.preventDefault();
           event.stopPropagation();
           requestClose();
@@ -174,7 +211,7 @@ export function ModalDialog({
         if (event.key !== 'Tab') return;
         const controls = Array.from(
           event.currentTarget.querySelectorAll<HTMLElement>(
-            'button:not(:disabled), video[controls], [tabindex="0"]',
+            'button:not(:disabled), a[href], video[controls], [tabindex="0"]',
           ),
         ).filter((control) => control.getClientRects().length > 0);
         const first = controls[0];

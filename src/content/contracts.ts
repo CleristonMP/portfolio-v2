@@ -21,6 +21,7 @@ export interface GalleryImage {
   readonly image: LocalMedia;
   readonly thumbnail: LocalMedia;
   readonly caption: LocalizedText;
+  readonly thumbnailLabel?: LocalizedText;
 }
 export interface GalleryVideo {
   readonly id: string;
@@ -29,6 +30,7 @@ export interface GalleryVideo {
   readonly poster: LocalMedia;
   readonly thumbnail: LocalMedia;
   readonly caption: LocalizedText;
+  readonly thumbnailLabel?: LocalizedText;
 }
 export type GalleryItem = GalleryImage | GalleryVideo;
 export interface GalleryCollection {
@@ -193,6 +195,8 @@ export interface Translation {
   readonly openOriginalImage: string;
   readonly gallery: {
     readonly explore: string;
+    readonly openCover: string;
+    readonly mediaCount: string;
     readonly viewImage: string;
     readonly close: string;
     readonly previous: string;
@@ -201,7 +205,6 @@ export interface Translation {
     readonly choose: string;
     readonly zoom: string;
     readonly resetZoom: string;
-    readonly zoomHelp: string;
     readonly error: string;
     readonly video: string;
     readonly thumbnails: string;
