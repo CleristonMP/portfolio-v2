@@ -525,6 +525,56 @@ button {
   line-height: 1.6;
   max-width: 100%;
 }
+.skills-section .skill .skill-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+.skills-section .skill-icon::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-primary) / 0.28),
+    rgb(var(--color-primary) / 0.09) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+}
+.skills-section .skill-icon svg {
+  position: relative;
+}
+.skills-section .skill[data-skill-highlight] {
+  border-color: rgb(var(--color-primary) / 0.25);
+}
+.skills-section .skill[data-skill-highlight] .skill-icon::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills-section .skill {
+    transition: border-color 200ms ease;
+  }
+  .skills-section .skill-icon svg {
+    transition: transform 200ms ease;
+  }
+  .skills-section .skill-icon::before {
+    transform: translate(var(--skill-glow-x, 0px), var(--skill-glow-y, 0px));
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+  .skills-section .skill[data-skill-highlight='mouse'] .skill-icon svg {
+    transform: translateY(-4px);
+  }
+  .skills-section .skill[data-skill-highlight='mouse'] .skill-icon::before {
+    transition: opacity 200ms ease;
+  }
+}
 .about-section {
   background: rgb(var(--color-surface-low));
 }
