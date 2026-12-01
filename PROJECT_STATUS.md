@@ -1,5 +1,13 @@
 # Estado do projeto — Portfolio v2
 
+## Evolução da interface — movimento por rolagem com commit autorizado
+
+Na branch `evolution/ui-polish`, o observador existente agora dispara uma entrada única por título, texto de apoio e card de projeto. Valores propostos: 400 ms, 16 px de deslocamento vertical e opacidade de 0,78 a 1. O apoio espera 65 ms. Cards do mesmo grupo entram com intervalo de 75 ms, limitado a 150 ms. O conteúdo fica visível antes da entrada e caso a inicialização falhe. O foco cancela ou evita o movimento no elemento acionado.
+
+O brilho do hero acompanha a rolagem a partir de 769 px e com preferência por movimento normal. Após o retorno do responsável de que os 24 px iniciais eram difíceis de perceber, o brilho ganhou um núcleo ciano mais definido e um limite de 56 px. Títulos e ações do hero ficam estáveis. Faixas graduais com ângulo de 167° conectam as superfícies existentes. As transições direcionais do carrossel permanecem as já implementadas.
+
+Typecheck, lint, build e diff check passaram. Os 12 testes de movimento e os 14 de galeria passaram em DOM simulado. A execução isolada de movimento terminou com código zero e aviso de demora no encerramento dos servidores internos do Vitest. Após o ajuste de intensidade, passaram o build, o teste direcionado de parallax e o diff check. O preview local em `http://127.0.0.1:4182/` serve a compilação atual com o envio externo bloqueado. O responsável autorizou o commit local após o ajuste.
+
 ## Evolução da interface — cards e visualizador aprovados pelo responsável
 
 Na branch `evolution/ui-polish`, as capas dos projetos passaram a abrir a galeria e a ação de explorar exibe a contagem localizada de mídias. O visualizador adapta a composição da referência Stitch, com controles sobrepostos, miniaturas, gesto horizontal em imagens e fechamento pelo fundo restrito à galeria. Reutiliza o inventário aprovado e preserva o acesso pelo case Reports Registry, os certificados, os links de projeto e a confirmação de contato.

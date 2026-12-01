@@ -24,7 +24,11 @@ function ProjectCard({ project, language, text, onExplore }: ProjectCardProps) {
   const count = projectGalleries[project.slug].items.length;
   const action = `${text.gallery.explore} — ${project.title}`;
   return (
-    <article className="project-card" aria-labelledby={`${project.slug}-title`}>
+    <article
+      className="project-card"
+      aria-labelledby={`${project.slug}-title`}
+      data-reveal="card"
+    >
       {project.image && (
         <button
           type="button"

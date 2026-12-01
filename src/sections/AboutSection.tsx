@@ -7,11 +7,13 @@ export function AboutSection({ language, text }: SectionProps) {
       <div className="container about-grid">
         <div>
           <p className="kicker">{text.kickers.about}</p>
-          <h2>
+          <h2 data-reveal="title">
             {text.about}
             <span className="dot">.</span>
           </h2>
-          <p className="about-accent">{text.aboutAccent}</p>
+          <p className="about-accent" data-reveal="lead">
+            {text.aboutAccent}
+          </p>
         </div>
         <div className="about-copy">
           <p>{text.aboutText}</p>

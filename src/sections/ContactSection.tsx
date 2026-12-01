@@ -16,8 +16,8 @@ export function ContactSection({ text }: SectionProps) {
       <div className="container contact-layout">
         <div>
           <p className="kicker">{text.kickers.contact}</p>
-          <h2>{text.contact}</h2>
-          <p>{text.contactLead}</p>
+          <h2 data-reveal="title">{text.contact}</h2>
+          <p data-reveal="lead">{text.contactLead}</p>
           <div className="contact-cta">
             {githubUrl && (
               <a href={githubUrl} target="_blank" rel="noopener noreferrer">

@@ -1,10 +1,12 @@
 import type { SectionProps } from '../content/contracts';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { useHeroParallax } from '../motion/useHeroParallax';
 
 export function HeroSection({ text }: SectionProps) {
+  const ambientRef = useHeroParallax();
   return (
     <section id="home" tabIndex={-1} className="hero container">
-      <div className="ambient"></div>
+      <div className="ambient" ref={ambientRef} aria-hidden="true" />
       <div className="eyebrow">
         <span className="pulse"></span>
         {text.tag}

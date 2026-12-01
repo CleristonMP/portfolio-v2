@@ -26,11 +26,11 @@ export function SkillsSection({ text }: SectionProps) {
       <div className="container">
         <div className="center-heading">
           <p className="kicker">{text.kickers.skills}</p>
-          <h2 id="skills-title">
+          <h2 id="skills-title" data-reveal="title">
             {text.skills}
             <span className="dot">.</span>
           </h2>
-          <p>{text.skillsLead}</p>
+          <p data-reveal="lead">{text.skillsLead}</p>
         </div>
         <ul className="skills-grid" role="list" aria-labelledby="skills-title">
           {skills.map(({ id, icon }) => {

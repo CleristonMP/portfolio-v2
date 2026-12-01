@@ -6,14 +6,14 @@ interface SectionHeadingProps {
 export function SectionHeading({ kicker, title, lead }: SectionHeadingProps) {
   return (
     <div className="section-heading">
-      <div>
+      <div data-reveal="title">
         <p className="kicker">{kicker}</p>
         <h2>
           {title}
           <span className="dot">.</span>
         </h2>
       </div>
-      <p>{lead}</p>
+      <p data-reveal="lead">{lead}</p>
     </div>
   );
 }
