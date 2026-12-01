@@ -1,6 +1,16 @@
 # Estado do projeto — Portfolio v2
 
-## Estado corrente — artefato CI pós-MVP conferido; publisher aguardando revisão do Work — 30/11/2026
+## Estado corrente — evolução pós-MVP publicada, fechamento aguardando revisão do Work — 01/12/2026
+
+EV-01 a EV-05 foram aceitas pelo Work e registradas em `0987b36`, `7a45e9b`, `7fb2ea4`, `a0d3289` e `3d01c84`. O [PR #7](https://github.com/CleristonMP/portfolio-v2/pull/7) integrou o código compilado em `69eee9b852b96625301b0902c5b71ab0983c6148`. O [PR #8](https://github.com/CleristonMP/portfolio-v2/pull/8) integrou o gerador e o publisher, com [CI Quality aprovada](https://github.com/CleristonMP/portfolio-v2/actions/runs/46527475015) no merge `dde705efa6d283523586c821587fb13890d164a7`. As esperas registradas abaixo são históricas.
+
+O responsável autorizou a publicação. O [deploy manual 46529520206](https://github.com/CleristonMP/portfolio-v2/actions/runs/46529520206) concluiu em 30/11/2026 às 19h41min40s de Fortaleza. Os 40 arquivos do [site público](https://cleristonmp.github.io/portfolio-v2/) responderam por HTTPS com os mesmos hashes do [artefato CI 15423706837](https://github.com/CleristonMP/portfolio-v2/actions/runs/46511794145/artifacts/15423706837). O [plano único](docs/POST_MVP_IMPROVEMENTS_PLAN.md#validação-pública-e-fechamento-documental--01122026) identifica as revisões, o digest, o smoke e a reversão. O endereço antigo respondeu 200 sem redirecionamento.
+
+Smoke público em PT/EN a 320, 390, 768 e 1280 px sem overflow externo. Foram exercitados galerias, case, certificados, miniaturas, ampliação, teclado, Escape e vídeo sob demanda. A preferência reduzida esteve ativa no navegador e foi restaurada. Formulário habilitado nos dois idiomas, com aviso, política de privacidade e LinkedIn com indicação de login. Estados de transporte e confirmação seguem sustentados por simulações locais. A troca da preferência durante uma animação segue coberta apenas por testes DOM. Permanecem em acompanhamento LCP mobile, dependências e classificação automática pelo Formshield.
+
+Fechamento documental em `docs/post-mvp-publication-closure`, aguardando revisão verificável própria do Work. As aprovações anteriores cobrem as entregas registradas, e este diff ainda está em revisão.
+
+## Registro anterior — artefato CI pós-MVP conferido; publisher aguardando revisão do Work — 30/11/2026
 
 A etapa 1 foi aceita pelo Work, commitada e enviada em `9a2c18bd4056316d6cea48e0317a761b299493cd`, na branch `release/post-mvp-publication`. O [build 46511794145](https://github.com/CleristonMP/portfolio-v2/actions/runs/46511794145) e a [CI Quality 46511793981](https://github.com/CleristonMP/portfolio-v2/actions/runs/46511793981) concluíram com sucesso. O SHA do workflow de build é `9a2c18b`; o código compilado é o merge aprovado `69eee9b852b96625301b0902c5b71ab0983c6148`. Checkout e origem/path/evento foram reconferidos; não há entrega anterior aguardando registro.
 
