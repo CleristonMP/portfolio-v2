@@ -1,8 +1,17 @@
 import type { LocalMedia } from './contracts';
 
 // Relative public paths resolve under both / and /portfolio-v2/; navigation is hash-only.
-// These rasters are the exact nine versions accepted in M4-03, without re-encoding.
+// M4-03 rasters retain their exact bytes. The portrait is the supplied photo optimized for the web.
 export const media = {
+  profilePortrait: {
+    src: 'assets/media/profile/cleriston-pereira.webp',
+    width: 800,
+    height: 1000,
+    alt: {
+      pt: 'Retrato profissional de Cleriston Pereira.',
+      en: 'Professional portrait of Cleriston Pereira.',
+    },
+  },
   reportsCover: {
     src: 'assets/media/reports-registry/rr-search.webp',
     width: 840,

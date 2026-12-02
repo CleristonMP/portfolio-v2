@@ -120,6 +120,8 @@ for (const course of courses) {
 
 // Exact reviewed raster bytes: changing a hash requires a new media-version review.
 const acceptedMediaHashes = {
+  'assets/media/profile/cleriston-pereira.webp':
+    '39025ec04fc8d4e87541e7a34bd15d9d4752eb9d2c98bbcd91c625c5e05f7d44',
   'assets/media/reports-registry/rr-search.webp':
     '45f49435c739313a194eee70cb1cf8f98aa1258c7844002d8cf232f9ae6601c2',
   'assets/media/reports-registry/rr-import.webp':
@@ -157,7 +159,7 @@ const publicMedia = [
     ].map((image) => [image.src, image]),
   ).values(),
 ];
-assert.equal(publicMedia.length, 34);
+assert.equal(publicMedia.length, 35);
 assert.deepEqual(
   Object.values(projectGalleries).map((gallery) =>
     gallery.items.map((item) => item.id),

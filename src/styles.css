@@ -580,8 +580,8 @@ button {
 }
 .about-section .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
   gap: clamp(32px, 6vw, 80px);
 }
 .about-section .about-grid > div {
@@ -600,15 +600,30 @@ button {
   max-width: 24ch;
   margin: 0;
 }
-.about-section .about-copy > p {
+.about-section :is(.about-bio, .about-availability) {
   max-width: 62ch;
   margin: 0;
   font-size: 18px;
   line-height: 1.8;
   color: rgb(var(--color-text-about));
 }
-.about-section .about-copy > p + p {
+.about-section .about-availability {
   margin-top: 20px;
+}
+.about-section .about-bio {
+  margin-top: 24px;
+}
+.about-section .about-portrait {
+  width: min(100%, 400px);
+  margin: 0;
+  justify-self: end;
+}
+.about-section .about-portrait img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(var(--color-primary) / 0.14);
+  border-radius: 24px;
+  background: rgb(var(--color-surface-container));
 }
 .about-section .about-note {
   margin-top: 32px;
@@ -1068,8 +1083,12 @@ section:focus-visible {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  .about-section .about-copy > p {
+  .about-section :is(.about-bio, .about-availability) {
     font-size: 16px;
+  }
+  .about-section .about-portrait {
+    width: min(100%, 360px);
+    justify-self: center;
   }
   .about-section .about-note {
     padding: 20px;
