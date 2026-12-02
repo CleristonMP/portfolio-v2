@@ -1,6 +1,33 @@
 # Estado do projeto — Portfolio v2
 
-## Estado corrente — evolução pós-MVP publicada, fechamento aguardando revisão do Work — 01/12/2026
+## Estado corrente — evolução da interface em revisão — 02/12/2026
+
+O [PR #9](https://github.com/CleristonMP/portfolio-v2/pull/9) integrou o fechamento documental da publicação pós-MVP à `main` em `51fecc8`. Os registros anteriores de espera foram mantidos como histórico. O [PR #10](https://github.com/CleristonMP/portfolio-v2/pull/10), em `evolution/ui-polish`, reúne as quatro entregas da evolução da interface:
+
+- **Cards e carrossel (`2d8e46c`)**: capas acionáveis, visualizador com miniaturas e ampliação que mostra a imagem inteira. O responsável aprovou o resultado após o ajuste de ampliação. As referências do Stitch estão em [HTML](design/stitch-carousel/code.html) e [PNG](design/stitch-carousel/screen.png), fora dos assets servidos.
+- **Movimento por rolagem (`e0ba267`)**: entradas por elemento, parallax do brilho no hero e transições entre seções, respeitando a preferência por movimento reduzido. O responsável autorizou o commit depois do ajuste de intensidade.
+- **Brilho nos cards de competências (`466a4cc`)**: elevação discreta do ícone e brilho ciano que acompanha o ponteiro. Os seis cards continuam informativos. O responsável aprovou o resultado.
+- **Retrato profissional (`369d78d`)**: foto colorida em WebP de 800 × 1.000 px e 52.566 bytes, com carregamento sob demanda e texto alternativo PT/EN. O responsável autorizou o commit e o push. A avaliação visual específica do retrato ainda não foi registrada.
+
+Esta revisão inclui a correção de formato do teste de movimento, os arquivos de referência e o [fluxo simplificado](DEVELOPMENT_WORKFLOW.md). A avaliação visual cabe ao responsável, Codex executa checagens técnicas proporcionais e o Work faz revisão intermediária quando solicitada.
+
+## Evolução da interface — movimento por rolagem com commit autorizado
+
+Na branch `evolution/ui-polish`, o observador existente agora dispara uma entrada única por título, texto de apoio e card de projeto. Valores propostos: 400 ms, 16 px de deslocamento vertical e opacidade de 0,78 a 1. O apoio espera 65 ms. Cards do mesmo grupo entram com intervalo de 75 ms, limitado a 150 ms. O conteúdo fica visível antes da entrada e caso a inicialização falhe. O foco cancela ou evita o movimento no elemento acionado.
+
+O brilho do hero acompanha a rolagem a partir de 769 px e com preferência por movimento normal. Após o retorno do responsável de que os 24 px iniciais eram difíceis de perceber, o brilho ganhou um núcleo ciano mais definido e um limite de 56 px. Títulos e ações do hero ficam estáveis. Faixas graduais com ângulo de 167° conectam as superfícies existentes. As transições direcionais do carrossel permanecem as já implementadas.
+
+Typecheck, lint, build e diff check passaram. Os 12 testes de movimento e os 14 de galeria passaram em DOM simulado. A execução isolada de movimento terminou com código zero e aviso de demora no encerramento dos servidores internos do Vitest. Após o ajuste de intensidade, passaram o build, o teste direcionado de parallax e o diff check. O preview local em `http://127.0.0.1:4182/` serve a compilação atual com o envio externo bloqueado. O responsável autorizou o commit local após o ajuste.
+
+## Evolução da interface — cards e visualizador aprovados pelo responsável
+
+Na branch `evolution/ui-polish`, as capas dos projetos passaram a abrir a galeria e a ação de explorar exibe a contagem localizada de mídias. O visualizador adapta a composição da referência Stitch, com controles sobrepostos, miniaturas, gesto horizontal em imagens e fechamento pelo fundo restrito à galeria. Reutiliza o inventário aprovado e preserva o acesso pelo case Reports Registry, os certificados, os links de projeto e a confirmação de contato.
+
+Passaram typecheck, lint, build, verificadores de conteúdo e tradução e 57 testes direcionados em cinco arquivos. Os testes de interação usam DOM simulado. O preview local bloqueia o envio externo. Gesto em dispositivo e reprodução nativa não foram verificados pelo Codex.
+
+Após a avaliação do responsável, a ampliação passou a usar quase toda a janela do visualizador. A imagem mantém a proporção e cabe inteira na área disponível, sem barras internas. O botão de retorno mantém o foco e a mídia selecionada ao voltar ao carrossel. Após o ajuste, passaram 24 testes direcionados, lint, verificação de tradução, build e diff check. O responsável aprovou o resultado e autorizou o commit local.
+
+## Registro anterior — evolução pós-MVP publicada, fechamento aguardando revisão do Work — 01/12/2026
 
 EV-01 a EV-05 foram aceitas pelo Work e registradas em `0987b36`, `7a45e9b`, `7fb2ea4`, `a0d3289` e `3d01c84`. O [PR #7](https://github.com/CleristonMP/portfolio-v2/pull/7) integrou o código compilado em `69eee9b852b96625301b0902c5b71ab0983c6148`. O [PR #8](https://github.com/CleristonMP/portfolio-v2/pull/8) integrou o gerador e o publisher, com [CI Quality aprovada](https://github.com/CleristonMP/portfolio-v2/actions/runs/46527475015) no merge `dde705efa6d283523586c821587fb13890d164a7`. As esperas registradas abaixo são históricas.
 

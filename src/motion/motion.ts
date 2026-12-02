@@ -1,5 +1,9 @@
 export const motion = {
-  section: 280,
+  section: 400,
+  revealDistance: 16,
+  leadDelay: 65,
+  cardStagger: 75,
+  cardDelayLimit: 150,
   open: 180,
   close: 140,
   media: 160,
@@ -18,6 +22,7 @@ export function animateSafely(
   element: HTMLElement,
   frames: Keyframe[],
   duration: number,
+  delay = 0,
 ): Animation | undefined {
   // Motion is optional. Missing preference/animation APIs leave static content.
   const preference = reducedMotionPreference();
@@ -25,6 +30,8 @@ export function animateSafely(
   try {
     const animation = element.animate(frames, {
       duration,
+      delay,
+      fill: delay > 0 ? 'backwards' : 'none',
       easing: motion.easing,
     });
     const reduce = () => {

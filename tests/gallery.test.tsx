@@ -56,10 +56,13 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
       const trigger = screen.getByRole('button', {
         name: `${controls.explore} — ${collection.title}`,
       });
+      expect(trigger).toHaveAccessibleDescription(
+        controls.mediaCount.replace('{count}', String(collection.items.length)),
+      );
       await user.click(trigger);
       const dialog = screen.getByRole('dialog', { name: collection.title });
       expect(dialog).toHaveAccessibleDescription(
-        collection.description[language],
+        collection.items[0].caption[language],
       );
       expect(
         within(dialog).getByRole('button', { name: controls.close }),
@@ -106,8 +109,20 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
       name: controls.resetZoom,
     });
     expect(reset).toHaveAttribute('aria-pressed', 'true');
-    expect(within(dialog).getByText(controls.zoomHelp)).toBeVisible();
+    expect(reset).toHaveFocus();
+    expect(
+      within(dialog).queryByRole('group', { name: controls.thumbnails }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(dialog).queryByRole('button', { name: controls.next }),
+    ).not.toBeInTheDocument();
+    expect(within(dialog).getByRole('status')).toHaveTextContent(
+      controls.position.replace('{current}', '2').replace('{total}', '3'),
+    );
     await user.click(reset);
+    expect(
+      within(dialog).getByRole('button', { name: controls.zoom }),
+    ).toHaveFocus();
     await user.click(
       within(dialog).getByRole('button', { name: controls.next }),
     );
@@ -222,15 +237,94 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
       name: 'Formação Desenvolvedor Moderno',
     });
     expect(within(dialog).queryByRole('link')).not.toBeInTheDocument();
+    for (const name of [controls.next, controls.previous]) {
+      expect(within(dialog).queryByRole('button', { name })).toBeNull();
+    }
+    await user.click(
+      within(dialog).getByRole('button', { name: controls.zoom }),
+    );
     expect(
-      within(dialog).getByRole('button', { name: controls.next }),
-    ).toBeDisabled();
-    expect(
-      within(dialog).getByRole('button', { name: controls.previous }),
-    ).toBeDisabled();
+      within(dialog).getByRole('button', { name: controls.resetZoom }),
+    ).toHaveFocus();
     await user.click(
       within(dialog).getByRole('button', { name: controls.close }),
     );
     expect(trigger).toHaveFocus();
   });
+});
+
+it('opens from the cover and dismisses only a complete backdrop click', async () => {
+  render(<ProjectsSection language="en" text={translations.en} />);
+  const user = userEvent.setup();
+  const cover = screen.getByRole('button', {
+    name: 'Open gallery from cover — Audience-Counter',
+  });
+  await user.click(cover);
+  const dialog = screen.getByRole('dialog');
+  vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+    new DOMRect(50, 50, 500, 500),
+  );
+  const next = within(dialog).getByRole('button', { name: 'Next media' });
+  await user.click(next);
+  expect(within(dialog).getByRole('status')).toHaveTextContent('Media 2 of 4');
+  expect(
+    within(dialog).getByRole('link', {
+      name: 'Google Play — Audience-Counter',
+    }),
+  ).toHaveAttribute(
+    'href',
+    'https://play.google.com/store/apps/details?id=com.cmp.audiencecounter',
+  );
+  const media = within(dialog).getByRole('region');
+  const inside = { clientX: 100, clientY: 100 };
+  const outside = { clientX: 10, clientY: 10 };
+  await user.pointer([
+    { keys: '[MouseLeft>]', target: media, coords: inside },
+    { keys: '[/MouseLeft]', target: dialog, coords: outside },
+  ]);
+  expect(dialog).toBeInTheDocument();
+  await user.pointer([
+    { keys: '[MouseLeft>]', target: dialog, coords: outside },
+    { keys: '[/MouseLeft]', target: media, coords: inside },
+  ]);
+  expect(dialog).toBeInTheDocument();
+  await user.pointer({ keys: '[MouseLeft]', target: dialog, coords: inside });
+  expect(dialog).toBeInTheDocument();
+  await user.pointer({ keys: '[MouseLeft]', target: dialog, coords: outside });
+  expect(dialog).not.toBeInTheDocument();
+  expect(cover).toHaveFocus();
+  expect(document.body.style.overflow).toBe('');
+});
+
+it('uses a horizontal swipe only on non-enlarged images and does not wrap', async () => {
+  render(<ProjectsSection language="en" text={translations.en} />);
+  const user = userEvent.setup();
+  await user.click(
+    screen.getByRole('button', { name: 'Explore project — Audience-Counter' }),
+  );
+  const dialog = within(screen.getByRole('dialog'));
+  const media = dialog.getByRole('region');
+  const status = dialog.getByRole('status');
+  function swipe(clientX: number, clientY: number) {
+    fireEvent.touchStart(media, { touches: [{ clientX: 100, clientY: 100 }] });
+    fireEvent.touchEnd(media, {
+      touches: [],
+      changedTouches: [{ clientX, clientY }],
+    });
+  }
+  swipe(180, 100);
+  swipe(30, 20);
+  expect(status).toHaveTextContent('Media 1 of 4');
+  await user.click(dialog.getByRole('button', { name: 'Enlarge' }));
+  swipe(30, 100);
+  expect(status).toHaveTextContent('Media 1 of 4');
+  await user.click(
+    dialog.getByRole('button', { name: 'Return to normal view' }),
+  );
+  swipe(30, 100);
+  expect(status).toHaveTextContent('Media 2 of 4');
+  await user.click(dialog.getByRole('button', { name: /^Show media 4:/ }));
+  swipe(180, 100);
+  expect(status).toHaveTextContent('Media 4 of 4');
+  expect(dialog.getByRole('button', { name: 'Next media' })).toBeDisabled();
 });

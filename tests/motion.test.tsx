@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ModalDialog } from '../src/components/ModalDialog';
 import { ProjectsSection } from '../src/sections/ProjectsSection';
 import { ContactSection } from '../src/sections/ContactSection';
 import { useSectionEntrances } from '../src/motion/useSectionEntrances';
+import { HeroSection } from '../src/sections/HeroSection';
 import { approvedContactEndpoint } from '../src/content/contactSubmission';
 import { translations } from '../src/i18n/translations';
 
@@ -22,17 +24,20 @@ interface PendingAnimation {
   element: HTMLElement;
   finish: () => void;
   cancel: ReturnType<typeof vi.fn>;
+  options: KeyframeAnimationOptions;
 }
 let animations: PendingAnimation[];
 let intersect: IntersectionObserverCallback;
 let observed: Element[];
 let unobserve: ReturnType<typeof vi.fn>;
+let disconnect: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   reduced = false;
   animations = [];
   observed = [];
   unobserve = vi.fn();
+  disconnect = vi.fn();
   vi.stubGlobal('matchMedia', () => preference);
   vi.stubGlobal(
     'IntersectionObserver',
@@ -44,12 +49,16 @@ beforeEach(() => {
         observed.push(element);
       }
       unobserve = unobserve;
-      disconnect = vi.fn();
+      disconnect = disconnect;
     },
   );
   Object.defineProperty(HTMLElement.prototype, 'animate', {
     configurable: true,
-    value: function (this: HTMLElement) {
+    value: function (
+      this: HTMLElement,
+      _frames: Keyframe[],
+      options: KeyframeAnimationOptions,
+    ) {
       let finish!: () => void;
       let reject!: () => void;
       const finished = new Promise<void>((resolve, fail) => {
@@ -57,7 +66,7 @@ beforeEach(() => {
         reject = fail;
       });
       const cancel = vi.fn(reject);
-      animations.push({ element: this, finish, cancel });
+      animations.push({ element: this, finish, cancel, options });
       return { finished, cancel };
     },
   });
@@ -90,7 +99,7 @@ afterAll(() => {
   else Reflect.deleteProperty(HTMLElement.prototype, 'animate');
 });
 
-function Sections() {
+function Sections({ lead = 'Projects stay available' }: { lead?: string }) {
   const ref = useSectionEntrances();
   return (
     <main ref={ref}>
@@ -98,10 +107,20 @@ function Sections() {
         <h1>Immediate hero</h1>
       </section>
       <section id="projects">
-        <div className="container">Projects stay available</div>
+        <h2 data-reveal="title">Projects</h2>
+        <p data-reveal="lead">{lead}</p>
+        <div>
+          {['First card', 'Second card', 'Third card', 'Fourth card'].map(
+            (name) => (
+              <article key={name} data-reveal="card">
+                <button>{name}</button>
+              </article>
+            ),
+          )}
+        </div>
       </section>
       <section id="skills">
-        <div className="container">Skills stay available</div>
+        <p data-reveal="lead">Skills stay available</p>
       </section>
     </main>
   );
@@ -139,16 +158,89 @@ function DialogExample() {
   );
 }
 
-it('enters each section once, excluding the hero, without hiding default content', () => {
-  render(<Sections />);
+it('reveals headings and cards once, preserving availability and limiting stagger', () => {
+  const view = render(<Sections />);
   expect(screen.getByRole('heading', { name: 'Immediate hero' })).toBeVisible();
-  expect(observed.map((x) => x.id)).toEqual(['projects', 'skills']);
-  enter(observed[0]);
-  enter(observed[0]);
-  enter(observed[1]);
-  expect(animations).toHaveLength(2);
-  expect(unobserve).toHaveBeenCalledTimes(2);
+  expect(observed).toHaveLength(7);
+  act(() =>
+    intersect(
+      observed.map(
+        (target) =>
+          ({ target, isIntersecting: true }) as IntersectionObserverEntry,
+      ),
+      {} as IntersectionObserver,
+    ),
+  );
+  expect(animations.map(({ options }) => options.delay)).toEqual([
+    0, 65, 0, 75, 150, 150, 65,
+  ]);
+  expect(animations.every(({ options }) => options.duration === 400)).toBe(
+    true,
+  );
   expect(screen.getByText('Projects stay available')).toBeVisible();
+  view.rerender(<Sections lead="Projetos disponíveis" />);
+  observed.forEach(enter);
+  expect(animations).toHaveLength(7);
+  expect(unobserve).toHaveBeenCalledTimes(7);
+  view.unmount();
+  expect(disconnect).toHaveBeenCalledOnce();
+  expect(animations.every(({ cancel }) => cancel.mock.calls.length === 1)).toBe(
+    true,
+  );
+});
+
+it('keeps keyboard-focused cards immediately available', () => {
+  render(<Sections />);
+  const first = screen.getByRole('button', { name: 'First card' });
+  const second = screen.getByRole('button', { name: 'Second card' });
+  act(() => first.focus());
+  enter(first.closest('article')!);
+  expect(animations).toHaveLength(0);
+  enter(second.closest('article')!);
+  act(() => second.focus());
+  expect(animations[0].cancel).toHaveBeenCalledOnce();
+  expect(second).toHaveFocus();
+});
+
+it('limits hero background movement to eligible scrolling and cleans up on preference changes and unmount', () => {
+  let desktopMotion = true;
+  const query = new EventTarget();
+  Object.defineProperty(query, 'matches', { get: () => desktopMotion });
+  vi.stubGlobal('matchMedia', () => query);
+  vi.stubGlobal('scrollY', 0);
+  const frames = new Map<number, FrameRequestCallback>();
+  let frameId = 0;
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    frames.set(++frameId, callback);
+    return frameId;
+  });
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+  const view = render(<HeroSection language="en" text={translations.en} />);
+  const ambient = view.container.querySelector<HTMLElement>('.ambient')!;
+  const scroll = (y: number) => {
+    vi.stubGlobal('scrollY', y);
+    window.dispatchEvent(new Event('scroll'));
+  };
+  scroll(200);
+  scroll(800);
+  expect(frames.size).toBe(1);
+  const frame = frames.get(frameId)!;
+  frames.delete(frameId);
+  frame(0);
+  expect(ambient.style.getPropertyValue('--hero-parallax-offset')).toBe('56px');
+  scroll(100);
+  desktopMotion = false;
+  query.dispatchEvent(new Event('change'));
+  expect(frames.size).toBe(0);
+  expect(ambient.style.getPropertyValue('--hero-parallax-offset')).toBe('');
+  scroll(200);
+  expect(frames.size).toBe(0);
+  view.unmount();
+  desktopMotion = true;
+  query.dispatchEvent(new Event('change'));
+  scroll(340);
+  expect(frames.size).toBe(0);
+  vi.unstubAllGlobals();
 });
 it.each(['absent', 'initialization throws', 'animation throws'])(
   'keeps content available when motion is %s',
@@ -170,7 +262,10 @@ it.each(['absent', 'initialization throws', 'animation throws'])(
     render(<Sections />);
     if (failure === 'animation throws') enter(observed[0]);
     expect(screen.getByText('Projects stay available')).toBeVisible();
-    expect(screen.getByRole('heading')).toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Immediate hero' }),
+    ).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Projects' })).toBeVisible();
   },
 );
 it('keeps focus and scrolling locked throughout closing, including repeated immediate close requests', async () => {
@@ -296,4 +391,12 @@ it('queues accepted contact until the gallery exit finishes, retaining one open 
   expect(screen.getByRole('dialog')).toHaveAccessibleName(
     translations.en.contactForm.submission.confirmationTitle,
   );
+  const confirmation = screen.getByRole('dialog');
+  await userEvent.setup().pointer({
+    keys: '[MouseLeft]',
+    target: confirmation,
+    coords: { clientX: -1, clientY: -1 },
+  });
+  expect(confirmation).toBeInTheDocument();
+  expect(document.body.style.overflow).toBe('hidden');
 });

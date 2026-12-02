@@ -127,14 +127,18 @@ describe.each(['pt', 'en'] as const)(
       ).toBeVisible();
       const user = userEvent.setup();
       for (const name of [
+        `${translations[language].gallery.openCover} — Reports Registry`,
         `${translations[language].gallery.explore} — Reports Registry`,
         translations[language].private,
+        `${translations[language].gallery.openCover} — Audience-Counter`,
         `${translations[language].gallery.explore} — Audience-Counter`,
         'GitHub — Audience-Counter',
         'Google Play — Audience-Counter',
+        `${translations[language].gallery.openCover} — Web Matrículas`,
         `${translations[language].gallery.explore} — Web Matrículas`,
         'GitHub — Web Matrículas',
         originalImageName,
+        `${translations[language].gallery.openCover} — DS Commerce`,
         `${translations[language].gallery.explore} — DS Commerce`,
         'Backend — DS Commerce',
         'Frontend — DS Commerce',

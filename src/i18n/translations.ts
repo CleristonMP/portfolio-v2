@@ -99,6 +99,8 @@ export const translations: Translations = {
     openOriginalImage: 'Abrir imagem em tamanho original',
     gallery: {
       explore: 'Explorar projeto',
+      openCover: 'Abrir galeria pela capa',
+      mediaCount: '{count} mídias',
       viewImage: 'Ampliar imagem',
       close: 'Fechar visualizador',
       previous: 'Mídia anterior',
@@ -107,8 +109,6 @@ export const translations: Translations = {
       choose: 'Mostrar mídia {number}: {caption}',
       zoom: 'Ampliar',
       resetZoom: 'Voltar à apresentação normal',
-      zoomHelp:
-        'Use a rolagem horizontal e vertical para explorar a imagem ampliada.',
       error:
         'Não foi possível carregar esta mídia. Você pode escolher outra mídia ou fechar o visualizador.',
       video: 'Vídeo',
@@ -225,6 +225,8 @@ export const translations: Translations = {
     openOriginalImage: 'Open image at original size',
     gallery: {
       explore: 'Explore project',
+      openCover: 'Open gallery from cover',
+      mediaCount: '{count} media items',
       viewImage: 'Enlarge image',
       close: 'Close viewer',
       previous: 'Previous media',
@@ -233,8 +235,6 @@ export const translations: Translations = {
       choose: 'Show media {number}: {caption}',
       zoom: 'Enlarge',
       resetZoom: 'Return to normal view',
-      zoomHelp:
-        'Scroll horizontally and vertically to explore the enlarged image.',
       error:
         'This media could not be loaded. You can choose another media or close the viewer.',
       video: 'Video',

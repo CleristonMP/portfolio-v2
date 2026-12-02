@@ -20,8 +20,19 @@ describe.each(['pt', 'en'] as const)('approved profile %s', (language) => {
         { exact: true },
       ),
     ).toBeVisible();
-    expect(
-      within(section as HTMLElement).queryByRole('img'),
-    ).not.toBeInTheDocument();
+    const portrait = within(section as HTMLElement).getByRole('img', {
+      name:
+        language === 'pt'
+          ? 'Retrato profissional de Cleriston Pereira.'
+          : 'Professional portrait of Cleriston Pereira.',
+    });
+    expect(portrait).toHaveAttribute(
+      'src',
+      'assets/media/profile/cleriston-pereira.webp',
+    );
+    expect(portrait).toHaveAttribute('width', '800');
+    expect(portrait).toHaveAttribute('height', '1000');
+    expect(portrait).toHaveAttribute('loading', 'lazy');
+    expect(within(section as HTMLElement).queryByText(/06\+/)).toBeNull();
   });
 });

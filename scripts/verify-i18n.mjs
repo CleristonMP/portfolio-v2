@@ -208,10 +208,10 @@ for (const language of ['pt', 'en']) {
   }
   for (const image of Object.values(media))
     assert(markup.includes(`alt="${image.alt[language]}"`));
-  assert.equal((markup.match(/<img\b/g) ?? []).length, 9);
+  assert.equal((markup.match(/<img\b/g) ?? []).length, 10);
   assert.equal(
     (markup.match(/loading="lazy" decoding="async"/g) ?? []).length,
-    9,
+    10,
   );
   assert(markup.includes(text.gallery.explore));
   assert(markup.includes(text.gallery.viewImage));

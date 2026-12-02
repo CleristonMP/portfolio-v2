@@ -1,5 +1,20 @@
 # Fluxo de desenvolvimento — Work → Codex → Revisão → Commit → Push
 
+## Fluxo vigente para novas melhorias — decisão do responsável
+
+Esta seção prevalece sobre as etapas de revisão e aceite descritas abaixo nas novas melhorias pós-MVP. Os registros e aceites anteriores permanecem históricos. O responsável solicitou simplificar o processo e assumir a avaliação visual.
+
+- Work organiza o escopo quando solicitado; Codex implementa a entrega e executa checagens técnicas proporcionais; o responsável avalia visualmente e encaminha ajustes diretamente ao Codex.
+- Codex não executa inspeção visual de navegador, coleta de capturas ou matrizes visuais. Disponibiliza a versão local e instruções breves para o responsável avaliar.
+- A revisão intermediária do Work e o snapshot em `.workflow/review-approval.json` deixam de ser requisitos automáticos. Revisão técnica pelo Work ocorre quando expressamente solicitada, sem reabrir toda a auditoria anterior.
+- Preservar acessibilidade na implementação: nomes acessíveis para ícones, teclado, Escape, foco e comportamento de movimento reduzido existentes. Não exigir rotinas de leitor de tela, zoom de 200%, emulação de movimento reduzido ou auditorias repetidas de acessibilidade como gates de cada entrega.
+- Executar tipos, lint e build quando afetados; usar testes existentes ou testes de comportamento relevantes ao que mudou. Repetir verificações somente por mudança pertinente, falha ou problema concreto. Relatar limitações sem declarar execução que não ocorreu.
+- Commit/push continuam dependendo da autorização do responsável, que pode ser dada no pedido da tarefa ou após sua avaliação. A simplificação não autoriza essas operações por si só. Usar Conventional Commits derivados do diff e selecionar somente arquivos da entrega.
+- Manter uma única branch por evolução, preservar alterações locais e não editar main diretamente. Merge, deploy e envios reais continuam exigindo autorização específica; não alterar o portfólio antigo.
+- Código legível, componentização apropriada, PT/EN, mídias autorizadas e identidade visual continuam requisitos. Registrar apenas decisões e resultados necessários à continuidade, sem duplicar relatórios.
+
+## Procedimento anterior — referência histórica
+
 ## Responsabilidades e referências
 
 Work planeja, resolve decisões de produto e revisa tecnicamente. Codex implementa o escopo atribuído e produz evidências. O responsável pelo projeto decide mudanças de escopo e publicação.
