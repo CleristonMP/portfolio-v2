@@ -262,7 +262,9 @@ it.each(['absent', 'initialization throws', 'animation throws'])(
     render(<Sections />);
     if (failure === 'animation throws') enter(observed[0]);
     expect(screen.getByText('Projects stay available')).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'Immediate hero' })).toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Immediate hero' }),
+    ).toBeVisible();
     expect(screen.getByRole('heading', { name: 'Projects' })).toBeVisible();
   },
 );
