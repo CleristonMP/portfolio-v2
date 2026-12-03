@@ -1,13 +1,12 @@
-name: Build Pages candidate post-MVP
+name: Build Pages candidate UI polish
 
-# Build only. The manual publisher remains pinned to the historical M5 build
-# until a separate reviewed change binds it to this build's actual workflow
-# SHA, successful run, artifact and digest. See the post-MVP plan.
+# Build only. Bind the manual publisher after verifying this build's
+# workflow SHA, successful run, artifact and digest.
 
 on:
   push:
     branches:
-      - release/post-mvp-publication
+      - release/ui-polish-publication
     paths:
       - .github/workflows/pages-candidate.yml
 
@@ -15,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  CANDIDATE_SHA: 69eee9b852b96625301b0902c5b71ab0983c6148
+  CANDIDATE_SHA: 5cd2a6e2690377b6ac0998faf63955cd2a18c67b
 
 jobs:
   build:
@@ -34,7 +33,7 @@ jobs:
       - name: Verify candidate revision
         run: |
           test "$GITHUB_REPOSITORY" = "CleristonMP/portfolio-v2"
-          test "$GITHUB_REF" = "refs/heads/release/post-mvp-publication"
+          test "$GITHUB_REF" = "refs/heads/release/ui-polish-publication"
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           printf 'Candidate commit: `%s`\nBuild workflow commit: `%s`\nWorkflow ref: `%s`\nBuild run: `%s`\n' \
             "$CANDIDATE_SHA" "$GITHUB_SHA" "$GITHUB_WORKFLOW_REF" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"

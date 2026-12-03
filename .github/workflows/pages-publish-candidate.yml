@@ -1,4 +1,4 @@
-name: Publish Pages candidate post-MVP
+name: Publish Pages candidate UI polish
 
 # GitHub requires this workflow on the default branch for manual dispatch.
 # Confirm Pages uses GitHub Actions and github-pages permits that branch
@@ -26,11 +26,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CANDIDATE_SHA: 69eee9b852b96625301b0902c5b71ab0983c6148
-  BUILD_WORKFLOW_SHA: 9a2c18bd4056316d6cea48e0317a761b299493cd
-  APPROVED_BUILD_RUN_ID: '46511794145'
-  APPROVED_ARTIFACT_ID: '15423706837'
-  APPROVED_ARTIFACT_DIGEST: sha256:8eff2c723d7050cbc674eee99b1b9cf8d744bb172afcb423b0b4c4d683a6b243
+  CANDIDATE_SHA: 5cd2a6e2690377b6ac0998faf63955cd2a18c67b
+  BUILD_WORKFLOW_SHA: c9c25ea573c1f54f724b3c5e44ddcded9d9373c0
+  APPROVED_BUILD_RUN_ID: '46973980041'
+  APPROVED_ARTIFACT_ID: '15655569685'
+  APPROVED_ARTIFACT_DIGEST: sha256:24ac3b5e31246cccdb84af72960e670b6d7e43210882376a794ffc67acc18519
 
 jobs:
   prepare:
@@ -62,7 +62,7 @@ jobs:
               .repository.full_name == "CleristonMP/portfolio-v2" and
               .head_repository.full_name == "CleristonMP/portfolio-v2" and
               .head_sha == $sha and
-              .head_branch == "release/post-mvp-publication" and
+              .head_branch == "release/ui-polish-publication" and
               .path == ".github/workflows/pages-candidate.yml" and
               .event == "push" and .status == "completed" and .conclusion == "success"
             '
@@ -72,7 +72,7 @@ jobs:
               (.id | tostring) == $artifact and
               (.workflow_run.id | tostring) == $run and
               .workflow_run.head_sha == $sha and
-              .workflow_run.head_branch == "release/post-mvp-publication" and
+              .workflow_run.head_branch == "release/ui-polish-publication" and
               .name == "github-pages" and .expired == false and
               ((.expires_at | fromdateiso8601) > now) and .digest == $digest
             '
