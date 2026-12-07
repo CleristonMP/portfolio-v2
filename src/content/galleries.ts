@@ -213,9 +213,9 @@ const thumbnails = {
 } as const;
 
 const thumbnailLabels = {
-  'rr-search': { pt: 'Consulta pública', en: 'Public lookup' },
-  'rr-admin': { pt: 'Administração', en: 'Administration' },
-  'rr-import': { pt: 'Importação Excel', en: 'Excel import' },
+  'rr-search': { pt: 'Consultar validade', en: 'Check validity' },
+  'rr-admin': { pt: 'Área de gestão', en: 'Management dashboard' },
+  'rr-import': { pt: 'Importar planilha', en: 'Import spreadsheet' },
   'ac-landscape': { pt: 'Contagem horizontal', en: 'Landscape counting' },
   'ac-direct': { pt: 'Contagem direta', en: 'Direct counting' },
   'ac-rows': { pt: 'Contagem por fileiras', en: 'Row counting' },
@@ -226,6 +226,24 @@ const thumbnailLabels = {
   'ds-product': { pt: 'Produto', en: 'Product' },
   'ds-cart': { pt: 'Carrinho', en: 'Cart' },
 } satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
+
+const reportsCaptions = {
+  'rr-search': {
+    pt: 'O formulário público permite buscar um equipamento pelo código de rastreio ou número de série. É por essa consulta que o cliente verifica a data da inspeção e a validade do laudo.',
+    en: 'The public form lets clients find equipment by tracking code or serial number to check its inspection date and report validity.',
+  },
+  'rr-admin': {
+    pt: 'Os atalhos para Equipamentos, Novos Laudos e Lotes dão acesso a tarefas internas, como localizar equipamentos e conferir laudos pendentes de avaliação.',
+    en: 'The Equipment, New Reports and Batches shortcuts lead to internal tasks such as finding equipment and checking reports awaiting review.',
+  },
+  'rr-import': {
+    pt: 'Os controles mostram onde importar a planilha Excel usada pela equipe e como filtrar a lista de equipamentos. A importação aproveita a planilha existente para registrar laudos.',
+    en: 'The controls show where to import the team’s Excel spreadsheet and how to filter the equipment list. The import uses the existing spreadsheet to record inspection reports.',
+  },
+} satisfies Record<
+  'rr-search' | 'rr-admin' | 'rr-import',
+  GalleryItem['caption']
+>;
 
 function imageItem(id: keyof typeof galleryImages): GalleryItem {
   const image = galleryImages[id];
@@ -241,7 +259,7 @@ function imageItem(id: keyof typeof galleryImages): GalleryItem {
 
 const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
   'reports-registry': (['rr-search', 'rr-admin', 'rr-import'] as const).map(
-    imageItem,
+    (id) => ({ ...imageItem(id), caption: reportsCaptions[id] }),
   ),
   'audience-counter': [
     ...(['ac-landscape', 'ac-direct', 'ac-rows'] as const).map(imageItem),

@@ -11,8 +11,8 @@ export const projects: readonly Project[] = [
       en: 'Commercial project',
     },
     description: {
-      pt: 'Sistema desenvolvido para uma empresa de engenharia elétrica gerenciar registros de inspeções e permitir a consulta de informações de equipamentos pelos clientes.',
-      en: 'Custom software for an electrical engineering business to manage inspection records and let clients access relevant equipment information.',
+      pt: 'Uma empresa de engenharia elétrica precisava registrar laudos de equipamentos e permitir que seus clientes consultassem datas de inspeção e validade. Desenvolvi o sistema sozinho e implementei a importação de laudos por planilhas Excel.',
+      en: 'An electrical engineering company needed to record equipment inspection reports and let clients check inspection dates and report validity. I built the system on my own and implemented report imports from Excel spreadsheets.',
     },
     image: media.reportsCover,
     nature: 'commercial',
