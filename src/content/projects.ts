@@ -39,8 +39,8 @@ export const projects: readonly Project[] = [
       en: 'Published Android app',
     },
     description: {
-      pt: 'Aplicativo Android para contagem de público, com modos de contagem direta e por fileiras, disponível na Google Play. Desenvolvi o aplicativo individualmente em Kotlin, com assistência parcial do Gemini. Foi uma experiência de aprendizado em desenvolvimento Android nativo.',
-      en: 'An Android audience-counting app with direct and row-based counting modes, available on Google Play. I developed the app individually in Kotlin, with partial assistance from Gemini. It was a learning experience in native Android development.',
+      pt: 'O app permite contar pessoas diretamente ou por fileiras e consultar contagens salvas. Desenvolvi o app Android sozinho em Kotlin, com assistência parcial do Gemini. Está disponível na Google Play.',
+      en: 'The app lets users count people directly or by row and review saved counts. I built the Android app on my own in Kotlin, with partial assistance from Gemini. It is available on Google Play.',
     },
     image: media.audienceCover,
     nature: 'own-product',
@@ -71,8 +71,8 @@ export const projects: readonly Project[] = [
       en: 'Independent project • not deployed',
     },
     description: {
-      pt: 'Sistema de gestão de matrículas, alunos, classes e turmas escolares, desenvolvido individualmente, sem assistência de IA. Realizei a análise do sistema e elaborei diagramas UML antes da codificação. O sistema foi implementado, mas não entrou em operação na escola.',
-      en: 'A school enrollment management system for students, classes and groups, developed individually without AI assistance. I analyzed the system and created UML diagrams before coding. The system was implemented but was not put into operation at the school.',
+      pt: 'O sistema reúne a gestão de matrículas, alunos e turmas escolares. Fiz a análise e modelei o sistema em UML antes de implementá-lo sozinho, sem assistência de IA. O sistema não entrou em operação na escola.',
+      en: 'The system brings school enrollment, student and class management together. I analyzed, modeled and built it on my own, using UML before coding and working without AI assistance. The system was not put into operation at the school.',
     },
     image: media.enrollmentCover,
     nature: 'independent',
@@ -105,8 +105,8 @@ export const projects: readonly Project[] = [
       en: 'Educational project',
     },
     description: {
-      pt: 'Projeto educacional de comércio eletrônico desenvolvido seguindo integralmente a Formação Desenvolvedor Moderno, da DevSuperior, sem adaptações próprias. A execução do projeto proporcionou aprendizado na construção de um sistema do início ao fim. Integração de pagamentos não implementada.',
-      en: 'An educational e-commerce project developed by following DevSuperior’s Formação Desenvolvedor Moderno in full, without my own adaptations. Working through the project provided experience in building a system from start to finish. Payment integration was not implemented.',
+      pt: 'O projeto educacional reproduz o percurso de uma loja virtual, do catálogo ao carrinho. Implementei o projeto seguindo integralmente a Formação Desenvolvedor Moderno, da DevSuperior, sem adaptações próprias. Integração de pagamentos não implementada.',
+      en: 'This educational project recreates an online shopping flow from catalog to cart. I implemented it by following DevSuperior’s Formação Desenvolvedor Moderno in full, without my own adaptations. Payment integration was not implemented.',
     },
     image: media.commerceCover,
     nature: 'educational',

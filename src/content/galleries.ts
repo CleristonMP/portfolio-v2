@@ -216,18 +216,18 @@ const thumbnailLabels = {
   'rr-search': { pt: 'Consultar validade', en: 'Check validity' },
   'rr-admin': { pt: 'Área de gestão', en: 'Management dashboard' },
   'rr-import': { pt: 'Importar planilha', en: 'Import spreadsheet' },
-  'ac-landscape': { pt: 'Contagem horizontal', en: 'Landscape counting' },
-  'ac-direct': { pt: 'Contagem direta', en: 'Direct counting' },
-  'ac-rows': { pt: 'Contagem por fileiras', en: 'Row counting' },
-  'wm-admin': { pt: 'Navegação', en: 'Navigation' },
-  'wm-classes': { pt: 'Turmas', en: 'Classes' },
-  'wm-students': { pt: 'Alunos', en: 'Students' },
-  'ds-catalog': { pt: 'Catálogo', en: 'Catalog' },
-  'ds-product': { pt: 'Produto', en: 'Product' },
-  'ds-cart': { pt: 'Carrinho', en: 'Cart' },
+  'ac-landscape': { pt: 'Contador na horizontal', en: 'Landscape counter' },
+  'ac-direct': { pt: 'Contagens salvas', en: 'Saved counts' },
+  'ac-rows': { pt: 'Contar por fileira', en: 'Count by row' },
+  'wm-admin': { pt: 'Painel de gestão', en: 'Management dashboard' },
+  'wm-classes': { pt: 'Gerenciar turmas', en: 'Manage classes' },
+  'wm-students': { pt: 'Gerenciar alunos', en: 'Manage students' },
+  'ds-catalog': { pt: 'Explorar catálogo', en: 'Browse catalog' },
+  'ds-product': { pt: 'Detalhes do produto', en: 'Product details' },
+  'ds-cart': { pt: 'Revisar carrinho', en: 'Review cart' },
 } satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
 
-const reportsCaptions = {
+const imageCaptions = {
   'rr-search': {
     pt: 'O formulário público permite buscar um equipamento pelo código de rastreio ou número de série. É por essa consulta que o cliente verifica a data da inspeção e a validade do laudo.',
     en: 'The public form lets clients find equipment by tracking code or serial number to check its inspection date and report validity.',
@@ -240,10 +240,43 @@ const reportsCaptions = {
     pt: 'Os controles mostram onde importar a planilha Excel usada pela equipe e como filtrar a lista de equipamentos. A importação aproveita a planilha existente para registrar laudos.',
     en: 'The controls show where to import the team’s Excel spreadsheet and how to filter the equipment list. The import uses the existing spreadsheet to record inspection reports.',
   },
-} satisfies Record<
-  'rr-search' | 'rr-admin' | 'rr-import',
-  GalleryItem['caption']
->;
+  'ac-landscape': {
+    pt: 'Na horizontal, o total fica ao lado dos botões de mais e menos para ajustar a contagem direta enquanto o público chega.',
+    en: 'In landscape mode, the total sits next to the plus and minus buttons so users can adjust the direct count as people arrive.',
+  },
+  'ac-direct': {
+    pt: 'Na vertical, o histórico aparece acima do contador. A tela reúne as contagens já salvas e os controles para registrar a contagem atual.',
+    en: 'In portrait mode, the history appears above the counter. The screen shows previously saved counts and the controls for saving the current count.',
+  },
+  'ac-rows': {
+    pt: 'A tela mostra a fileira em contagem e os totais das anteriores. Assim, o público pode ser contado em partes antes de finalizar a contagem.',
+    en: 'The screen shows the row being counted and the totals for previous rows. This lets users count the audience in sections before finishing.',
+  },
+  'wm-admin': {
+    pt: 'O painel reúne os acessos a turmas, alunos e usuários e orienta a começar o cadastro pelas turmas.',
+    en: 'The dashboard links to classes, students and users and prompts users to start by setting up classes.',
+  },
+  'wm-classes': {
+    pt: 'A busca e o filtro por período ajudam a localizar uma turma para consultar ou editar. A captura usa dados de demonstração.',
+    en: 'Search and the school shift filter help users find a class to review or edit. The screenshot uses demonstration data.',
+  },
+  'wm-students': {
+    pt: 'A busca e o filtro por turma ajudam a localizar cadastros de alunos para edição. A captura omite os identificadores de demonstração.',
+    en: 'Search and the class filter help users find student records to edit. Demonstration identifiers are omitted from the screenshot.',
+  },
+  'ds-catalog': {
+    pt: 'A grade mostra imagens, nomes e preços de exemplo para comparar os produtos antes de abrir os detalhes.',
+    en: 'The grid shows example images, names and prices so users can compare products before opening the details.',
+  },
+  'ds-product': {
+    pt: 'A página reúne a descrição, o preço e a categoria do produto de exemplo para ajudar na decisão antes de clicar em Comprar.',
+    en: 'The page shows the example product’s description, price and category to help users decide before clicking Buy.',
+  },
+  'ds-cart': {
+    pt: 'O carrinho mostra os itens, os controles de quantidade e o total para revisar o pedido. O projeto não integra pagamentos.',
+    en: 'The cart shows the items, quantity controls and total for reviewing the order. The project has no payment integration.',
+  },
+} satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
 
 function imageItem(id: keyof typeof galleryImages): GalleryItem {
   const image = galleryImages[id];
@@ -251,7 +284,7 @@ function imageItem(id: keyof typeof galleryImages): GalleryItem {
     id,
     kind: 'image',
     image,
-    caption: image.alt,
+    caption: imageCaptions[id],
     thumbnailLabel: thumbnailLabels[id],
     thumbnail: { ...thumbnails[id], alt: image.alt },
   };
@@ -259,7 +292,7 @@ function imageItem(id: keyof typeof galleryImages): GalleryItem {
 
 const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
   'reports-registry': (['rr-search', 'rr-admin', 'rr-import'] as const).map(
-    (id) => ({ ...imageItem(id), caption: reportsCaptions[id] }),
+    imageItem,
   ),
   'audience-counter': [
     ...(['ac-landscape', 'ac-direct', 'ac-rows'] as const).map(imageItem),
@@ -268,8 +301,14 @@ const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
       kind: 'video',
       src: 'assets/media/audience-counter/ac-direct-demo.mp4',
       poster: galleryPoster,
-      caption: galleryPoster.alt,
-      thumbnailLabel: { pt: 'Demonstração', en: 'Demonstration' },
+      caption: {
+        pt: 'O vídeo mostra como aumentar e reduzir a contagem direta, salvar o resultado no histórico e zerar o contador para começar de novo. Os valores são ilustrativos.',
+        en: 'The video shows how to increase and decrease the direct count, save the result to history and reset the counter to start again. The values are illustrative.',
+      },
+      thumbnailLabel: {
+        pt: 'Da contagem ao histórico',
+        en: 'From count to history',
+      },
       thumbnail: { ...thumbnails['ac-direct-demo'], alt: galleryPoster.alt },
     },
   ],
