@@ -130,7 +130,6 @@ button {
   color: rgb(var(--color-primary));
 }
 .header .language:hover,
-.header .contact-button:hover,
 .header .menu-btn:hover {
   background: rgb(var(--color-primary) / 0.08);
   border-color: rgb(var(--color-primary) / 0.5);
@@ -279,6 +278,54 @@ button {
   border: 1px solid rgb(var(--color-neutral-white) / 0.15);
   background: rgb(var(--color-surface-container) / 0.4);
   color: rgb(var(--color-text-ghost-button));
+}
+
+:is(.header .contact-button, .hero .btn-primary):focus-visible {
+  box-shadow: 0 0 22px rgb(var(--color-primary) / 0.24);
+}
+.hero .btn-ghost:is(:focus-visible, :active) {
+  border-color: rgb(var(--color-primary) / 0.38);
+  background: rgb(var(--color-surface-container));
+}
+@media (hover: hover) {
+  :is(.header .contact-button, .hero .btn-primary):hover {
+    box-shadow: 0 0 22px rgb(var(--color-primary) / 0.24);
+  }
+  .header .contact-button:hover {
+    background: rgb(var(--color-primary) / 0.08);
+    border-color: rgb(var(--color-primary) / 0.5);
+  }
+  .hero .btn-ghost:hover {
+    border-color: rgb(var(--color-primary) / 0.38);
+    background: rgb(var(--color-surface-container));
+  }
+}
+:is(.header .contact-button, .hero .btn-primary):active {
+  box-shadow:
+    0 0 14px rgb(var(--color-primary) / 0.33),
+    inset 0 0 0 2px rgb(var(--color-background) / 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header .contact-button,
+  .hero .btn-primary,
+  .hero .btn-ghost {
+    transition:
+      box-shadow 200ms ease,
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+  .hero .btn-ghost svg {
+    transition: transform 200ms ease;
+  }
+  .hero .btn-ghost:focus-visible svg {
+    transform: translateX(4px);
+  }
+  @media (hover: hover) {
+    .hero .btn-ghost:hover svg {
+      transform: translateX(4px);
+    }
+  }
 }
 .hero .hero-bottom {
   position: relative;
