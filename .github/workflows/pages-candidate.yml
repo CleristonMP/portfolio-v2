@@ -22,11 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.CANDIDATE_SHA }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22.16.0'
           cache: npm
@@ -79,7 +79,7 @@ jobs:
             '\nVerified build files: ' + inventory.length + '\nBuild file inventory SHA-256 (not the CI archive digest): `' + fingerprint + '`\n');
           console.log(JSON.stringify(inventory, null, 2));
           NODE
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .m2-review/m2-08/dist-subpath
           retention-days: 7
