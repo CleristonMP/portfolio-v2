@@ -94,9 +94,7 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     await user.click(
       within(dialog).getByRole('button', { name: controls.next }),
     );
-    expect(within(dialog).getByRole('status')).toHaveTextContent(
-      controls.position.replace('{current}', '2').replace('{total}', '3'),
-    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent('02 / 18');
     expect(
       within(dialog).getByText(
         projectGalleries['reports-registry'].items[1].caption[language],
@@ -116,16 +114,15 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     expect(
       within(dialog).queryByRole('button', { name: controls.next }),
     ).not.toBeInTheDocument();
-    expect(within(dialog).getByRole('status')).toHaveTextContent(
-      controls.position.replace('{current}', '2').replace('{total}', '3'),
-    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent('02 / 18');
     await user.click(reset);
     expect(
       within(dialog).getByRole('button', { name: controls.zoom }),
     ).toHaveFocus();
-    await user.click(
-      within(dialog).getByRole('button', { name: controls.next }),
-    );
+    const choices = within(dialog).getByRole('group', {
+      name: controls.thumbnails,
+    });
+    await user.click(within(choices).getAllByRole('button').at(-1)!);
     expect(
       within(dialog).getByRole('button', { name: controls.next }),
     ).toBeDisabled();
@@ -140,6 +137,46 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     ).toBeDisabled();
     fireEvent(dialog, new Event('cancel', { cancelable: true }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('resets position and thumbnails on category changes and reads reports at actual size', async () => {
+    render(<ProjectsSection language={language} text={text} />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', {
+        name: `${controls.explore} — Reports Registry`,
+      }),
+    );
+    const dialog = within(screen.getByRole('dialog'));
+    const categories = dialog.getByRole('group', { name: controls.categories });
+    const [application, reports] = within(categories).getAllByRole('button');
+    const status = dialog.getByRole('status');
+    expect(application).toHaveAttribute('aria-pressed', 'true');
+    expect(status).toHaveTextContent('01 / 18');
+    await user.click(
+      dialog.getByRole('button', { name: reports.textContent! }),
+    );
+    expect(status).toHaveTextContent('01 / 02');
+    expect(
+      within(
+        dialog.getByRole('group', { name: controls.thumbnails }),
+      ).getAllByRole('button'),
+    ).toHaveLength(2);
+    const viewport = dialog.getByRole('region');
+    viewport.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(status).toHaveTextContent('02 / 02');
+    await user.click(dialog.getByRole('button', { name: controls.zoom }));
+    await user.click(dialog.getByRole('button', { name: controls.actualSize }));
+    expect(viewport).toHaveClass('is-actual-size');
+    await user.click(dialog.getByRole('button', { name: controls.resetZoom }));
+    expect(viewport).not.toHaveClass('is-actual-size');
+    await user.click(dialog.getByRole('button', { name: 'Backend & API' }));
+    expect(status).toHaveTextContent('01 / 03');
+    await user.click(
+      dialog.getByRole('button', { name: reports.textContent! }),
+    );
+    expect(status).toHaveTextContent('01 / 02');
   });
 
   it('wraps keyboard focus at both ends of the viewer controls', async () => {
@@ -173,9 +210,7 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     });
     await user.click(trigger);
     const dialog = screen.getByRole('dialog', { name: 'Reports Registry' });
-    expect(within(dialog).getByRole('status')).toHaveTextContent(
-      controls.position.replace('{current}', '3').replace('{total}', '3'),
-    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent('04 / 18');
     const image = within(dialog)
       .getAllByRole('img')
       .find((entry) => entry.getAttribute('alt'))!;

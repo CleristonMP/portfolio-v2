@@ -79,6 +79,71 @@
   min-width: 0;
 }
 
+.gallery-categories {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgb(var(--color-background));
+}
+
+.gallery-categories button {
+  padding: 4px;
+  font-size: clamp(11px, 2vw, 14px);
+  line-height: 1.25;
+  border-color: transparent;
+  background: transparent;
+}
+
+.gallery-categories button[aria-pressed='true'] {
+  color: rgb(var(--color-primary));
+  background: rgb(var(--color-primary) / 0.09);
+}
+
+.gallery-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.gallery-dialog-categorized .gallery-caption {
+  min-height: 3em;
+}
+
+.gallery-dialog-categorized .gallery-progress {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.gallery-dialog-categorized .gallery-progress span {
+  width: clamp(4px, 1vw, 10px);
+}
+
+.gallery-dialog-categorized .gallery-thumbnails button {
+  flex: 0 0 clamp(126px, 20vw, 168px);
+}
+
+.gallery-dialog-categorized .gallery-thumbnails img {
+  height: 72px;
+}
+
+.gallery-dialog-categorized .gallery-thumbnails button > span {
+  min-height: 2.8em;
+}
+
+.gallery-dialog-categorized .gallery-position {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.gallery-dialog-categorized .gallery-actual-size {
+  margin-left: auto;
+}
+
 .gallery-header h2 {
   margin: 4px 0;
   font-family: var(--font-display);
@@ -321,6 +386,7 @@
 
 .gallery-dialog-expanded .gallery-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
 }
 
@@ -333,6 +399,29 @@
 .gallery-dialog-expanded .gallery-viewport img {
   width: 100%;
   height: 100%;
+}
+
+.gallery-dialog-expanded .gallery-viewport.is-actual-size {
+  display: block;
+  overflow: auto;
+}
+
+.gallery-dialog-expanded .gallery-viewport.is-actual-size img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+}
+
+@media (max-width: 540px) {
+  .gallery-dialog-categorized .gallery-progress {
+    display: none;
+  }
+
+  .gallery-dialog-categorized .gallery-caption {
+    min-height: 6em;
+  }
 }
 
 .gallery-thumbnails button {

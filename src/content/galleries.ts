@@ -1,36 +1,10 @@
+import { reportsCategories } from './reportsGallery';
 import type { GalleryCollection, GalleryItem, LocalMedia } from './contracts';
 import { projects } from './projects';
 import { courses } from './courses';
 
 // Exact EV-01 versions; thumbnails are derived only from these sanitized rasters.
 export const galleryImages = {
-  'rr-search': {
-    src: 'assets/media/reports-registry/rr-search.webp',
-    width: 840,
-    height: 525,
-    alt: {
-      pt: 'Consulta pública por rastreio ou número de série, sem dados identificáveis.',
-      en: 'Public lookup by tracking or serial number, with identifying data removed.',
-    },
-  },
-  'rr-admin': {
-    src: 'assets/media/reports-registry/rr-admin.webp',
-    width: 1360,
-    height: 708,
-    alt: {
-      pt: 'Áreas de gestão do sistema, com identidade e contagens removidas.',
-      en: 'System management areas, with identity and counts removed.',
-    },
-  },
-  'rr-import': {
-    src: 'assets/media/reports-registry/rr-import.webp',
-    width: 1440,
-    height: 159,
-    alt: {
-      pt: 'Controles de importação Excel e filtros, sem exibir registros.',
-      en: 'Excel import controls and filters, without displaying records.',
-    },
-  },
   'ac-landscape': {
     src: 'assets/media/audience-counter/ac-landscape.webp',
     width: 1440,
@@ -125,21 +99,6 @@ export const galleryPoster = {
 } as const satisfies LocalMedia;
 
 const thumbnails = {
-  'rr-search': {
-    src: 'assets/media/thumbnails/rr-search.webp',
-    width: 240,
-    height: 150,
-  },
-  'rr-admin': {
-    src: 'assets/media/thumbnails/rr-admin.webp',
-    width: 240,
-    height: 125,
-  },
-  'rr-import': {
-    src: 'assets/media/thumbnails/rr-import.webp',
-    width: 240,
-    height: 27,
-  },
   'ac-landscape': {
     src: 'assets/media/thumbnails/ac-landscape.webp',
     width: 240,
@@ -213,9 +172,6 @@ const thumbnails = {
 } as const;
 
 const thumbnailLabels = {
-  'rr-search': { pt: 'Consultar validade', en: 'Check validity' },
-  'rr-admin': { pt: 'Área de gestão', en: 'Management dashboard' },
-  'rr-import': { pt: 'Importar planilha', en: 'Import spreadsheet' },
   'ac-landscape': { pt: 'Contador na horizontal', en: 'Landscape counter' },
   'ac-direct': { pt: 'Contagens salvas', en: 'Saved counts' },
   'ac-rows': { pt: 'Contar por fileira', en: 'Count by row' },
@@ -228,18 +184,6 @@ const thumbnailLabels = {
 } satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
 
 const imageCaptions = {
-  'rr-search': {
-    pt: 'O formulário público permite buscar um equipamento pelo código de rastreio ou número de série. É por essa consulta que o cliente verifica a data da inspeção e a validade do laudo.',
-    en: 'The public form lets clients find equipment by tracking code or serial number to check its inspection date and report validity.',
-  },
-  'rr-admin': {
-    pt: 'Os atalhos para Equipamentos, Novos Laudos e Lotes dão acesso a tarefas internas, como localizar equipamentos e conferir laudos pendentes de avaliação.',
-    en: 'The Equipment, New Reports and Batches shortcuts lead to internal tasks such as finding equipment and checking reports awaiting review.',
-  },
-  'rr-import': {
-    pt: 'Os controles mostram onde importar a planilha Excel usada pela equipe e como filtrar a lista de equipamentos. A importação aproveita a planilha existente para registrar laudos.',
-    en: 'The controls show where to import the team’s Excel spreadsheet and how to filter the equipment list. The import uses the existing spreadsheet to record inspection reports.',
-  },
   'ac-landscape': {
     pt: 'Na horizontal, o total fica ao lado dos botões de mais e menos para ajustar a contagem direta enquanto o público chega.',
     en: 'In landscape mode, the total sits next to the plus and minus buttons so users can adjust the direct count as people arrive.',
@@ -291,9 +235,7 @@ function imageItem(id: keyof typeof galleryImages): GalleryItem {
 }
 
 const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
-  'reports-registry': (['rr-search', 'rr-admin', 'rr-import'] as const).map(
-    imageItem,
-  ),
+  'reports-registry': reportsCategories.flatMap((category) => category.items),
   'audience-counter': [
     ...(['ac-landscape', 'ac-direct', 'ac-rows'] as const).map(imageItem),
     {
@@ -328,6 +270,9 @@ export const projectGalleries: Readonly<Record<string, GalleryCollection>> =
         category: project.category,
         description: project.description,
         items: projectMedia[project.slug],
+        ...(project.slug === 'reports-registry'
+          ? { categories: reportsCategories }
+          : {}),
       },
     ]),
   );

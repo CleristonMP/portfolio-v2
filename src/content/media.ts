@@ -1,3 +1,4 @@
+import { reportsApplication } from './reportsGallery';
 import type { LocalMedia } from './contracts';
 
 // Relative public paths resolve under both / and /portfolio-v2/; navigation is hash-only.
@@ -12,24 +13,8 @@ export const media = {
       en: 'Professional portrait of Cleriston Pereira.',
     },
   },
-  reportsCover: {
-    src: 'assets/media/reports-registry/rr-search.webp',
-    width: 840,
-    height: 525,
-    alt: {
-      pt: 'Formulário de consulta de equipamentos do Reports Registry, com identificação removida.',
-      en: 'Reports Registry equipment lookup form, with identifying details removed.',
-    },
-  },
-  reportsImport: {
-    src: 'assets/media/reports-registry/rr-import.webp',
-    width: 1440,
-    height: 159,
-    alt: {
-      pt: 'Controles de importação de planilhas Excel e filtros do Reports Registry, sem dados de registros.',
-      en: 'Reports Registry Excel import controls and filters, without record data.',
-    },
-  },
+  reportsCover: reportsApplication[0].image,
+  reportsImport: reportsApplication[3].image,
   audienceCover: {
     src: 'assets/media/audience-counter/ac-landscape.webp',
     width: 1440,

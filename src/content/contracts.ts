@@ -33,7 +33,12 @@ export interface GalleryVideo {
   readonly thumbnailLabel?: LocalizedText;
 }
 export type GalleryItem = GalleryImage | GalleryVideo;
+export interface GalleryCategory {
+  readonly label: LocalizedText;
+  readonly items: readonly GalleryItem[];
+}
 export interface GalleryCollection {
+  readonly categories?: readonly GalleryCategory[];
   readonly id: string;
   readonly title: string;
   readonly category?: LocalizedText;
@@ -194,6 +199,9 @@ export interface Translation {
   readonly projectImageAlt: string;
   readonly openOriginalImage: string;
   readonly gallery: {
+    readonly categories: string;
+    readonly actualSize: string;
+    readonly fit: string;
     readonly explore: string;
     readonly openCover: string;
     readonly mediaCount: string;

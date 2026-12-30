@@ -122,10 +122,6 @@ for (const course of courses) {
 const acceptedMediaHashes = {
   'assets/media/profile/cleriston-pereira.webp':
     '39025ec04fc8d4e87541e7a34bd15d9d4752eb9d2c98bbcd91c625c5e05f7d44',
-  'assets/media/reports-registry/rr-search.webp':
-    '45f49435c739313a194eee70cb1cf8f98aa1258c7844002d8cf232f9ae6601c2',
-  'assets/media/reports-registry/rr-import.webp':
-    'd3809295dfc387004f8bc45c7694640b3c3fa05b9f24c42787fa1d4fece18e3a',
   'assets/media/audience-counter/ac-landscape.webp':
     '33f2349ad13f2b4200c878f8c7e4686494ce43d261f3844d87bb178f9aa3b202',
   'assets/media/webmatriculas/wm-classes.webp':
@@ -159,19 +155,56 @@ const publicMedia = [
     ].map((image) => [image.src, image]),
   ).values(),
 ];
-assert.equal(publicMedia.length, 35);
+assert.equal(publicMedia.length, 75);
 assert.deepEqual(
   Object.values(projectGalleries).map((gallery) =>
     gallery.items.map((item) => item.id),
   ),
   [
-    ['rr-search', 'rr-admin', 'rr-import'],
+    [
+      'rr-search',
+      'rr-tracking',
+      'rr-admin',
+      'rr-import',
+      'rr-form',
+      'rr-test',
+      'rr-details',
+      'rr-approval',
+      'rr-validated',
+      'rr-batches',
+      'rr-batch-form',
+      'rr-batch',
+      'rr-contractors',
+      'rr-contractor',
+      'rr-standards',
+      'rr-specs',
+      'rr-device',
+      'rr-users',
+      'rr-print',
+      'rr-signed',
+      'rr-backend',
+      'rr-login',
+      'rr-api',
+    ],
     ['ac-landscape', 'ac-direct', 'ac-rows', 'ac-direct-demo'],
     ['wm-admin', 'wm-classes', 'wm-students'],
     ['ds-catalog', 'ds-product', 'ds-cart'],
   ],
 );
 for (const gallery of allGalleries) {
+  if (gallery.categories) {
+    assert.deepEqual(
+      gallery.categories.flatMap((group) => group.items),
+      gallery.items,
+    );
+    for (const group of gallery.categories) {
+      assert(
+        group.label.pt.trim() && group.label.en.trim() && group.items.length,
+      );
+      for (const item of group.items)
+        assert(item.thumbnailLabel?.pt.trim() && item.thumbnailLabel.en.trim());
+    }
+  }
   assert(gallery.title.trim());
   assert.equal(
     new Set(gallery.items.map((item) => item.id)).size,

@@ -6,6 +6,8 @@ import {
   Minimize2,
   Play,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { ModalDialog } from './ModalDialog';
 import { ProjectLinks } from './ProjectLinks';
@@ -111,6 +113,7 @@ export function GalleryViewer({
     direction: 0,
   });
   const [enlarged, setEnlarged] = useState(false);
+  const [actualSize, setActualSize] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
@@ -119,17 +122,31 @@ export function GalleryViewer({
   const descriptionId = useId();
   const captionId = useId();
   const item = collection.items[index];
+  const category = collection.categories?.find((group) =>
+    group.items.includes(item),
+  );
+  const items = category?.items ?? collection.items;
+  const localIndex = items.indexOf(item);
   const technologies = [
     ...(project?.stack ?? []),
     ...(project?.platforms ?? []),
   ];
-  const total = collection.items.length;
-  const position = text.position
-    .replace('{current}', String(index + 1))
-    .replace('{total}', String(total));
+  const total = items.length;
+  const position = category
+    ? [localIndex + 1, total]
+        .map((value) => String(value).padStart(2, '0'))
+        .join(' / ')
+    : text.position
+        .replace('{current}', String(index + 1))
+        .replace('{total}', String(total));
 
   useLayoutEffect(() => {
     const strip = thumbnailsRef.current;
+    if (viewportRef.current) {
+      viewportRef.current.scrollTop = 0;
+      viewportRef.current.scrollLeft = 0;
+    }
+    if (strip && localIndex === 0) strip.scrollLeft = 0;
     const active = strip?.querySelector<HTMLButtonElement>(
       '[aria-pressed="true"]',
     );
@@ -138,18 +155,21 @@ export function GalleryViewer({
     const bounds = strip.getBoundingClientRect();
     if (left < bounds.left) strip.scrollLeft += left - bounds.left - 4;
     else if (right > bounds.right) strip.scrollLeft += right - bounds.right + 4;
-  }, [index]);
+  }, [index, localIndex, actualSize]);
 
   function choose(nextIndex: number, moveFocus = false) {
-    if (nextIndex === index || nextIndex < 0 || nextIndex >= total) return;
-    setSelection({ index: nextIndex, direction: Math.sign(nextIndex - index) });
+    if (nextIndex === localIndex || nextIndex < 0 || nextIndex >= total) return;
+    setSelection({
+      index: collection.items.indexOf(items[nextIndex]),
+      direction: Math.sign(nextIndex - localIndex),
+    });
     setEnlarged(false);
     if (moveFocus) viewportRef.current?.focus({ preventScroll: true });
   }
 
   return (
     <ModalDialog
-      className={`gallery-dialog${enlarged ? ' gallery-dialog-expanded' : ''}`}
+      className={`gallery-dialog${category ? ' gallery-dialog-categorized' : ''}${enlarged ? ' gallery-dialog-expanded' : ''}`}
       titleId={titleId}
       descriptionId={project ? captionId : descriptionId}
       initialFocus={closeRef}
@@ -182,6 +202,31 @@ export function GalleryViewer({
         >
           <X size={22} aria-hidden="true" />
         </button>
+        {collection.categories && !enlarged && (
+          <div
+            className="gallery-categories"
+            role="group"
+            aria-label={text.categories}
+          >
+            {collection.categories.map((group) => (
+              <button
+                key={group.items[0].id}
+                type="button"
+                aria-pressed={category === group}
+                onClick={() => {
+                  if (category !== group) {
+                    setSelection({
+                      index: collection.items.indexOf(group.items[0]),
+                      direction: 0,
+                    });
+                  }
+                }}
+              >
+                {group.label[language]}
+              </button>
+            ))}
+          </div>
+        )}
         {project && projectLinkLabels && (
           <div className="gallery-links">
             <ProjectLinks project={project} labels={projectLinkLabels} />
@@ -196,9 +241,9 @@ export function GalleryViewer({
             className="gallery-icon gallery-arrow gallery-previous"
             type="button"
             aria-label={text.previous}
-            disabled={index === 0}
+            disabled={localIndex === 0}
             hidden={total === 1 || enlarged}
-            onClick={() => choose(index - 1, index === 1)}
+            onClick={() => choose(localIndex - 1, localIndex === 1)}
           >
             <ChevronLeft size={22} aria-hidden="true" />
           </button>
@@ -206,18 +251,26 @@ export function GalleryViewer({
             className="gallery-icon gallery-arrow gallery-next"
             type="button"
             aria-label={text.next}
-            disabled={index === total - 1}
+            disabled={localIndex === total - 1}
             hidden={total === 1 || enlarged}
-            onClick={() => choose(index + 1, index === total - 2)}
+            onClick={() => choose(localIndex + 1, localIndex === total - 2)}
           >
             <ChevronRight size={22} aria-hidden="true" />
           </button>
           <div
-            className={`gallery-viewport${item.kind === 'video' ? ' is-video' : ''}`}
+            className={`gallery-viewport${item.kind === 'video' ? ' is-video' : ''}${actualSize ? ' is-actual-size' : ''}`}
             ref={viewportRef}
             role="region"
             aria-labelledby={captionId}
             tabIndex={0}
+            onKeyDown={(event) => {
+              if (!category || enlarged || event.target !== event.currentTarget)
+                return;
+              if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                event.preventDefault();
+                choose(localIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+              }
+            }}
             onTouchStart={(event) => {
               const touch = event.touches[0];
               swipeStart.current =
@@ -243,7 +296,7 @@ export function GalleryViewer({
               const dx = touch.clientX - start.x;
               const dy = touch.clientY - start.y;
               if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-                choose(index + (dx < 0 ? 1 : -1));
+                choose(localIndex + (dx < 0 ? 1 : -1));
               }
             }}
           >
@@ -258,28 +311,52 @@ export function GalleryViewer({
           <div className="gallery-media-bar">
             <div className="gallery-position">
               <p role="status" aria-live="polite" aria-atomic="true">
+                {category && (
+                  <span className="gallery-sr-only">
+                    {category.label[language]} ·{' '}
+                  </span>
+                )}
                 {position}
               </p>
               {total > 1 && (
                 <span className="gallery-progress" aria-hidden="true">
-                  {collection.items.map((entry, entryIndex) => (
+                  {items.map((entry, entryIndex) => (
                     <span
                       key={entry.id}
                       className={
-                        entryIndex === index ? 'is-current' : undefined
+                        entryIndex === localIndex ? 'is-current' : undefined
                       }
                     />
                   ))}
                 </span>
               )}
             </div>
+            {category && enlarged && (
+              <button
+                className="gallery-icon gallery-actual-size"
+                type="button"
+                aria-label={actualSize ? text.fit : text.actualSize}
+                title={actualSize ? text.fit : text.actualSize}
+                aria-pressed={actualSize}
+                onClick={() => setActualSize((value) => !value)}
+              >
+                {actualSize ? (
+                  <ZoomOut size={18} aria-hidden="true" />
+                ) : (
+                  <ZoomIn size={18} aria-hidden="true" />
+                )}
+              </button>
+            )}
             {item.kind === 'image' && (
               <button
                 className="gallery-icon gallery-zoom-button"
                 type="button"
                 aria-label={enlarged ? text.resetZoom : text.zoom}
                 aria-pressed={enlarged}
-                onClick={() => setEnlarged((current) => !current)}
+                onClick={() => {
+                  setActualSize(false);
+                  setEnlarged((current) => !current);
+                }}
               >
                 {enlarged ? (
                   <Minimize2 size={18} aria-hidden="true" />
@@ -301,11 +378,11 @@ export function GalleryViewer({
             ref={thumbnailsRef}
             hidden={enlarged}
           >
-            {collection.items.map((entry, entryIndex) => (
+            {items.map((entry, entryIndex) => (
               <button
                 key={entry.id}
                 type="button"
-                aria-pressed={entryIndex === index}
+                aria-pressed={entryIndex === localIndex}
                 aria-label={text.choose
                   .replace('{number}', String(entryIndex + 1))
                   .replace('{caption}', entry.caption[language])}

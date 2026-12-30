@@ -113,6 +113,9 @@ export const translations: Translations = {
         'Não foi possível carregar esta mídia. Você pode escolher outra mídia ou fechar o visualizador.',
       video: 'Vídeo',
       thumbnails: 'Escolher mídia',
+      categories: 'Categorias da galeria',
+      actualSize: 'Tamanho real',
+      fit: 'Ajustar à tela',
     },
     skillLabels: {
       'java-spring': 'Java & Spring Boot',
@@ -239,6 +242,9 @@ export const translations: Translations = {
         'This media could not be loaded. You can choose another media or close the viewer.',
       video: 'Video',
       thumbnails: 'Choose media',
+      categories: 'Gallery categories',
+      actualSize: 'Actual size',
+      fit: 'Fit to screen',
     },
     skillLabels: {
       'java-spring': 'Java & Spring Boot',
