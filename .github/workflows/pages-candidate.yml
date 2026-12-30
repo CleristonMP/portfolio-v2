@@ -1,4 +1,4 @@
-name: Build Pages candidate CTA and project editorial
+name: Build Pages candidate technical project galleries
 
 # Build only. Bind the manual publisher after verifying this build's
 # workflow SHA, successful run, artifact and digest.
@@ -6,7 +6,7 @@ name: Build Pages candidate CTA and project editorial
 on:
   push:
     branches:
-      - release/cta-project-editorial-publication
+      - release/project-technical-galleries-publication
     paths:
       - .github/workflows/pages-candidate.yml
 
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  CANDIDATE_SHA: b25332e306a30486e6ab1745be062999550575ce
+  CANDIDATE_SHA: 3025b54e93f5ecac732c85b72005b56f0a23333b
 
 jobs:
   build:
@@ -33,7 +33,7 @@ jobs:
       - name: Verify candidate revision
         run: |
           test "$GITHUB_REPOSITORY" = "CleristonMP/portfolio-v2"
-          test "$GITHUB_REF" = "refs/heads/release/cta-project-editorial-publication"
+          test "$GITHUB_REF" = "refs/heads/release/project-technical-galleries-publication"
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           printf 'Candidate commit: `%s`\nBuild workflow commit: `%s`\nWorkflow ref: `%s`\nBuild run: `%s`\n' \
             "$CANDIDATE_SHA" "$GITHUB_SHA" "$GITHUB_WORKFLOW_REF" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
