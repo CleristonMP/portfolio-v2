@@ -121,8 +121,8 @@ describe.each(['pt', 'en'] as const)(
       expect(
         within(cards[3]).getByText(
           language === 'pt'
-            ? 'Projeto comercial com código privado. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos não são disponibilizados.'
-            : 'Commercial project with private source code. Source code, code excerpts, company identity, client data and documents are not disclosed.',
+            ? 'Projeto comercial com código privado. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos reais não são disponibilizados. As capturas usam dados e assinaturas demonstrativos.'
+            : 'Commercial project with private source code. Source code, code excerpts, company identity, client data and real documents are not disclosed. The screenshots use sample data and signatures.',
         ),
       ).toBeVisible();
       const user = userEvent.setup();

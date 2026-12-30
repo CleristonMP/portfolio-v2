@@ -167,7 +167,7 @@ export const reportsRegistryCase = {
     en: 'I used Apache POI to read Excel spreadsheets and import inspection report records. The project also involved fixing user update errors and handling search edge cases, including empty searches. These experiences strengthened my understanding of data imports and error handling.',
   } satisfies LocalizedText,
   disclosure: {
-    pt: 'Projeto comercial com código privado. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos não são disponibilizados.',
-    en: 'Commercial project with private source code. Source code, code excerpts, company identity, client data and documents are not disclosed.',
+    pt: 'Projeto comercial com código privado. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos reais não são disponibilizados. As capturas usam dados e assinaturas demonstrativos.',
+    en: 'Commercial project with private source code. Source code, code excerpts, company identity, client data and real documents are not disclosed. The screenshots use sample data and signatures.',
   } satisfies LocalizedText,
 } as const;

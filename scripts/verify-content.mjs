@@ -122,16 +122,12 @@ for (const course of courses) {
 const acceptedMediaHashes = {
   'assets/media/profile/cleriston-pereira.webp':
     '39025ec04fc8d4e87541e7a34bd15d9d4752eb9d2c98bbcd91c625c5e05f7d44',
-  'assets/media/reports-registry/rr-search.webp':
-    '45f49435c739313a194eee70cb1cf8f98aa1258c7844002d8cf232f9ae6601c2',
-  'assets/media/reports-registry/rr-import.webp':
-    'd3809295dfc387004f8bc45c7694640b3c3fa05b9f24c42787fa1d4fece18e3a',
   'assets/media/audience-counter/ac-landscape.webp':
-    '33f2349ad13f2b4200c878f8c7e4686494ce43d261f3844d87bb178f9aa3b202',
+    'fe8376ebd7bb395ae52f1fc34896da39f184a6fbc00e60521e045e14f2ec0300',
   'assets/media/webmatriculas/wm-classes.webp':
-    'aa0d40054ab6f08cdc0046e8ab483e3d415b14ae109a0e2e244a5ebaf58f3293',
+    '8feba606001bd0331ca4fc8c5191432377cfb1e45047cd320cbacf553407a6dd',
   'assets/media/dscommerce/ds-catalog.webp':
-    '2693887e33dfc3ce56537f6509b6228f992b9cb82adc7f9dbc3e6782901da5c7',
+    '6e490721f4bfdc357e17b97834143026d520b2b22d483cd70c7b21ba209a7665',
   'assets/media/certificates/cert-modern.webp':
     'b31d84cb2ebd9cc229176f435b42fe9cd982616b3071147ce49162c177eb0ba4',
   'assets/media/certificates/cert-react.webp':
@@ -159,19 +155,97 @@ const publicMedia = [
     ].map((image) => [image.src, image]),
   ).values(),
 ];
-assert.equal(publicMedia.length, 35);
+assert.equal(publicMedia.length, 131);
 assert.deepEqual(
   Object.values(projectGalleries).map((gallery) =>
     gallery.items.map((item) => item.id),
   ),
   [
-    ['rr-search', 'rr-admin', 'rr-import'],
-    ['ac-landscape', 'ac-direct', 'ac-rows', 'ac-direct-demo'],
-    ['wm-admin', 'wm-classes', 'wm-students'],
-    ['ds-catalog', 'ds-product', 'ds-cart'],
+    [
+      'rr-search',
+      'rr-tracking',
+      'rr-admin',
+      'rr-import',
+      'rr-form',
+      'rr-test',
+      'rr-details',
+      'rr-approval',
+      'rr-validated',
+      'rr-batches',
+      'rr-batch-form',
+      'rr-batch',
+      'rr-contractors',
+      'rr-contractor',
+      'rr-standards',
+      'rr-specs',
+      'rr-device',
+      'rr-users',
+      'rr-print',
+      'rr-signed',
+      'rr-backend',
+      'rr-login',
+      'rr-api',
+    ],
+    [
+      'ac-direct',
+      'ac-landscape',
+      'ac-history',
+      'ac-rows',
+      'ac-rows-landscape',
+      'ac-total',
+      'ac-overview',
+      'ac-direct-demo',
+      'ac-rows-demo',
+    ],
+    [
+      'wm-login',
+      'wm-admin',
+      'wm-classes',
+      'wm-class-form',
+      'wm-class-details',
+      'wm-students',
+      'wm-pagination',
+      'wm-student-form',
+      'wm-guardian',
+      'wm-student-details',
+      'wm-users',
+      'wm-user-form',
+      'wm-user-details',
+      'wm-print',
+      'wm-backend',
+      'wm-auth',
+      'wm-api',
+    ],
+    [
+      'ds-catalog',
+      'ds-product',
+      'ds-cart',
+      'ds-login',
+      'ds-admin',
+      'ds-products',
+      'ds-more',
+      'ds-create',
+      'ds-edit',
+      'ds-backend',
+      'ds-auth',
+      'ds-api',
+    ],
   ],
 );
 for (const gallery of allGalleries) {
+  if (gallery.categories) {
+    assert.deepEqual(
+      gallery.categories.flatMap((group) => group.items),
+      gallery.items,
+    );
+    for (const group of gallery.categories) {
+      assert(
+        group.label.pt.trim() && group.label.en.trim() && group.items.length,
+      );
+      for (const item of group.items)
+        assert(item.thumbnailLabel?.pt.trim() && item.thumbnailLabel.en.trim());
+    }
+  }
   assert(gallery.title.trim());
   assert.equal(
     new Set(gallery.items.map((item) => item.id)).size,
@@ -183,10 +257,12 @@ for (const gallery of allGalleries) {
       fs.statSync(path.join('public', item.thumbnail.src)).size <= 16 * 1024,
     );
     if (item.kind === 'video') {
-      assert.equal(
-        item.src,
-        'assets/media/audience-counter/ac-direct-demo.mp4',
+      assert(
+        ['ac-overview', 'ac-direct-demo', 'ac-rows-demo'].includes(item.id),
       );
+      assert(reviewedHashes[item.src]);
+      assert.match(item.duration, /^\d+:[0-5]\d$/);
+      assert.equal(item.src, `assets/media/audience-counter/${item.id}.mp4`);
       assert(
         fs.statSync(path.join('public', item.src)).size <= 3 * 1024 * 1024,
       );

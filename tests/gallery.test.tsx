@@ -94,9 +94,7 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     await user.click(
       within(dialog).getByRole('button', { name: controls.next }),
     );
-    expect(within(dialog).getByRole('status')).toHaveTextContent(
-      controls.position.replace('{current}', '2').replace('{total}', '3'),
-    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent('02 / 18');
     expect(
       within(dialog).getByText(
         projectGalleries['reports-registry'].items[1].caption[language],
@@ -116,16 +114,15 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     expect(
       within(dialog).queryByRole('button', { name: controls.next }),
     ).not.toBeInTheDocument();
-    expect(within(dialog).getByRole('status')).toHaveTextContent(
-      controls.position.replace('{current}', '2').replace('{total}', '3'),
-    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent('02 / 18');
     await user.click(reset);
     expect(
       within(dialog).getByRole('button', { name: controls.zoom }),
     ).toHaveFocus();
-    await user.click(
-      within(dialog).getByRole('button', { name: controls.next }),
-    );
+    const choices = within(dialog).getByRole('group', {
+      name: controls.thumbnails,
+    });
+    await user.click(within(choices).getAllByRole('button').at(-1)!);
     expect(
       within(dialog).getByRole('button', { name: controls.next }),
     ).toBeDisabled();
@@ -140,6 +137,98 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     ).toBeDisabled();
     fireEvent(dialog, new Event('cancel', { cancelable: true }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('opens DS Commerce in the store and resets each technical category', async () => {
+    render(<ProjectsSection language={language} text={text} />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', { name: controls.explore + ' — DS Commerce' }),
+    );
+    const dialog = within(screen.getByRole('dialog'));
+    const [store, admin, api] = within(
+      dialog.getByRole('group', { name: controls.categories }),
+    ).getAllByRole('button');
+    expect(store).toHaveAccessibleName(language === 'pt' ? 'Loja' : 'Store');
+    expect(admin).toHaveAccessibleName(
+      language === 'pt' ? 'Administração' : 'Administration',
+    );
+    expect(store).toHaveAttribute('aria-pressed', 'true');
+    const status = dialog.getByRole('status');
+    expect(status).toHaveTextContent('01 / 04');
+    await user.click(dialog.getByRole('button', { name: controls.next }));
+    expect(status).toHaveTextContent('02 / 04');
+    await user.click(admin);
+    expect(status).toHaveTextContent('01 / 05');
+    await user.click(api);
+    expect(status).toHaveTextContent('01 / 03');
+    await user.click(store);
+    expect(status).toHaveTextContent('01 / 04');
+  });
+
+  it('shows a single Web Matrículas report without redundant navigation', async () => {
+    render(<ProjectsSection language={language} text={text} />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', {
+        name: `${controls.explore} — Web Matrículas`,
+      }),
+    );
+    const dialog = within(screen.getByRole('dialog'));
+    const categories = within(
+      dialog.getByRole('group', { name: controls.categories }),
+    ).getAllByRole('button');
+    expect(dialog.getByRole('status')).toHaveTextContent('01 / 13');
+    await user.click(categories[1]);
+    expect(dialog.queryByRole('button', { name: controls.next })).toBeNull();
+    expect(
+      dialog.queryByRole('group', { name: controls.thumbnails }),
+    ).toBeNull();
+    expect(dialog.getByRole('img')).toHaveAttribute(
+      'src',
+      expect.stringContaining('wm-print.webp'),
+    );
+    await user.click(categories[2]);
+    expect(dialog.getByRole('status')).toHaveTextContent('01 / 03');
+  });
+  it('resets position and thumbnails on category changes and reads reports at actual size', async () => {
+    render(<ProjectsSection language={language} text={text} />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', {
+        name: `${controls.explore} — Reports Registry`,
+      }),
+    );
+    const dialog = within(screen.getByRole('dialog'));
+    const categories = dialog.getByRole('group', { name: controls.categories });
+    const [application, reports] = within(categories).getAllByRole('button');
+    const status = dialog.getByRole('status');
+    expect(application).toHaveAttribute('aria-pressed', 'true');
+    expect(status).toHaveTextContent('01 / 18');
+    await user.click(
+      dialog.getByRole('button', { name: reports.textContent! }),
+    );
+    expect(status).toHaveTextContent('01 / 02');
+    expect(
+      within(
+        dialog.getByRole('group', { name: controls.thumbnails }),
+      ).getAllByRole('button'),
+    ).toHaveLength(2);
+    const viewport = dialog.getByRole('region');
+    viewport.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(status).toHaveTextContent('02 / 02');
+    await user.click(dialog.getByRole('button', { name: controls.zoom }));
+    await user.click(dialog.getByRole('button', { name: controls.actualSize }));
+    expect(viewport).toHaveClass('is-actual-size');
+    await user.click(dialog.getByRole('button', { name: controls.resetZoom }));
+    expect(viewport).not.toHaveClass('is-actual-size');
+    await user.click(dialog.getByRole('button', { name: 'Backend & API' }));
+    expect(status).toHaveTextContent('01 / 03');
+    await user.click(
+      dialog.getByRole('button', { name: reports.textContent! }),
+    );
+    expect(status).toHaveTextContent('01 / 02');
   });
 
   it('wraps keyboard focus at both ends of the viewer controls', async () => {
@@ -173,9 +262,7 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     });
     await user.click(trigger);
     const dialog = screen.getByRole('dialog', { name: 'Reports Registry' });
-    expect(within(dialog).getByRole('status')).toHaveTextContent(
-      controls.position.replace('{current}', '3').replace('{total}', '3'),
-    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent('04 / 18');
     const image = within(dialog)
       .getAllByRole('img')
       .find((entry) => entry.getAttribute('alt'))!;
@@ -201,23 +288,49 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     );
     expect(document.querySelector('video')).toBeNull();
     const collection = projectGalleries['audience-counter'];
-    const videoItem = collection.items[3];
-    const videoButton = screen.getByRole('button', {
-      name: controls.choose
-        .replace('{number}', '4')
-        .replace('{caption}', videoItem.caption[language]),
-    });
-    await user.click(videoButton);
+    const [app, demos] = within(
+      screen.getByRole('group', { name: controls.categories }),
+    ).getAllByRole('button');
+    expect(app).toHaveAttribute('aria-pressed', 'true');
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockResolvedValue(undefined);
+    await user.click(demos);
+    const videoItem = collection.items[6];
+    const start = () =>
+      user.click(
+        screen.getByRole('button', {
+          name: new RegExp('^' + controls.play + ' ·'),
+        }),
+      );
+    expect(document.querySelector('video')).not.toHaveAttribute('src');
+    expect(play).not.toHaveBeenCalled();
+    await start();
+    expect(play).toHaveBeenCalledTimes(1);
     const video = document.querySelector('video')!;
     expect(video).toHaveAttribute('preload', 'none');
     expect(video).toHaveAttribute('controls');
+    expect(video).toHaveAttribute('playsinline');
+    expect(video).toHaveAttribute(
+      'src',
+      expect.stringContaining('ac-overview.mp4'),
+    );
+    fireEvent.keyDown(video, { key: 'ArrowRight' });
+    expect(document.querySelector('video')).toBe(video);
     expect(video).not.toHaveAttribute('autoplay');
     expect(video).toHaveAccessibleName(videoItem.caption[language]);
     expect(container.querySelector('video')).toBeNull(); // Portal is outside the page content.
-    await user.click(screen.getByRole('button', { name: controls.previous }));
+    await user.click(screen.getByRole('button', { name: controls.next }));
     expect(video.pause).toHaveBeenCalled();
     expect(video.getAttribute('src')).toBeNull();
-    await user.click(videoButton);
+    await start();
+    const second = document.querySelector('video')!;
+    expect(second.src).toContain('ac-direct-demo.mp4');
+    await user.click(app);
+    expect(second).not.toHaveAttribute('src');
+    expect(document.querySelector('video')).toBeNull();
+    await user.click(demos);
+    await start();
     const nextVideo = document.querySelector('video')!;
     fireEvent.error(nextVideo);
     expect(screen.getByRole('alert')).toHaveTextContent(controls.error);
@@ -266,7 +379,7 @@ it('opens from the cover and dismisses only a complete backdrop click', async ()
   );
   const next = within(dialog).getByRole('button', { name: 'Next media' });
   await user.click(next);
-  expect(within(dialog).getByRole('status')).toHaveTextContent('Media 2 of 4');
+  expect(within(dialog).getByRole('status')).toHaveTextContent('02 / 06');
   expect(
     within(dialog).getByRole('link', {
       name: 'Google Play — Audience-Counter',
@@ -314,17 +427,18 @@ it('uses a horizontal swipe only on non-enlarged images and does not wrap', asyn
   }
   swipe(180, 100);
   swipe(30, 20);
-  expect(status).toHaveTextContent('Media 1 of 4');
+  expect(status).toHaveTextContent('01 / 06');
   await user.click(dialog.getByRole('button', { name: 'Enlarge' }));
   swipe(30, 100);
-  expect(status).toHaveTextContent('Media 1 of 4');
+  expect(status).toHaveTextContent('01 / 06');
   await user.click(
     dialog.getByRole('button', { name: 'Return to normal view' }),
   );
   swipe(30, 100);
-  expect(status).toHaveTextContent('Media 2 of 4');
-  await user.click(dialog.getByRole('button', { name: /^Show media 4:/ }));
+  expect(status).toHaveTextContent('02 / 06');
+  await user.click(dialog.getByRole('button', { name: 'Demo videos' }));
+  await user.click(dialog.getByRole('button', { name: /^Show media 3:/ }));
   swipe(180, 100);
-  expect(status).toHaveTextContent('Media 4 of 4');
+  expect(status).toHaveTextContent('03 / 03');
   expect(dialog.getByRole('button', { name: 'Next media' })).toBeDisabled();
 });

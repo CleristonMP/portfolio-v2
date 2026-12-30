@@ -343,7 +343,9 @@ it('pauses video at the start of closing, before the modal is removed', async ()
   fireEvent.click(
     screen.getByRole('button', { name: 'Explore project — Audience-Counter' }),
   );
-  fireEvent.click(screen.getByRole('button', { name: /^Show media 4:/ }));
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+  fireEvent.click(screen.getByRole('button', { name: 'Demo videos' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Play ·/ }));
   const video = document.querySelector('video')!;
   fireEvent.click(screen.getByRole('button', { name: 'Close viewer' }));
   expect(video.pause).toHaveBeenCalled();

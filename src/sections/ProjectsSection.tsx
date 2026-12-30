@@ -120,7 +120,14 @@ export function ProjectsSection({ language, text }: SectionProps) {
             image={reportsRegistryCase.image}
             language={language}
             actionLabel={text.gallery.explore}
-            onOpen={() => setViewer({ slug: 'reports-registry', index: 2 })}
+            onOpen={() =>
+              setViewer({
+                slug: 'reports-registry',
+                index: projectGalleries['reports-registry'].items.findIndex(
+                  (item) => item.id === 'rr-import',
+                ),
+              })
+            }
           />
         </article>
         <div className="projects-secondary">

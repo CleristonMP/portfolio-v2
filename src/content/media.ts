@@ -1,3 +1,7 @@
+import { audienceCover } from './audienceGallery';
+import { storefront } from './commerceGallery';
+import { enrollmentApplication } from './enrollmentGallery';
+import { reportsApplication } from './reportsGallery';
 import type { LocalMedia } from './contracts';
 
 // Relative public paths resolve under both / and /portfolio-v2/; navigation is hash-only.
@@ -12,51 +16,11 @@ export const media = {
       en: 'Professional portrait of Cleriston Pereira.',
     },
   },
-  reportsCover: {
-    src: 'assets/media/reports-registry/rr-search.webp',
-    width: 840,
-    height: 525,
-    alt: {
-      pt: 'Formulário de consulta de equipamentos do Reports Registry, com identificação removida.',
-      en: 'Reports Registry equipment lookup form, with identifying details removed.',
-    },
-  },
-  reportsImport: {
-    src: 'assets/media/reports-registry/rr-import.webp',
-    width: 1440,
-    height: 159,
-    alt: {
-      pt: 'Controles de importação de planilhas Excel e filtros do Reports Registry, sem dados de registros.',
-      en: 'Reports Registry Excel import controls and filters, without record data.',
-    },
-  },
-  audienceCover: {
-    src: 'assets/media/audience-counter/ac-landscape.webp',
-    width: 1440,
-    height: 563,
-    alt: {
-      pt: 'Contagem direta do Audience-Counter em orientação horizontal, com contador e controles.',
-      en: 'Audience-Counter direct counting in landscape orientation, with counter and controls.',
-    },
-  },
-  enrollmentCover: {
-    src: 'assets/media/webmatriculas/wm-classes.webp',
-    width: 1440,
-    height: 810,
-    alt: {
-      pt: 'Gestão de turmas do Web Matrículas com registros demonstrativos.',
-      en: 'Web Matrículas class management with demonstration records.',
-    },
-  },
-  commerceCover: {
-    src: 'assets/media/dscommerce/ds-catalog.webp',
-    width: 992,
-    height: 620,
-    alt: {
-      pt: 'Catálogo demonstrativo do projeto educacional DS Commerce.',
-      en: 'Demonstration catalog from the educational DS Commerce project.',
-    },
-  },
+  reportsCover: reportsApplication[0].image,
+  reportsImport: reportsApplication[3].image,
+  audienceCover,
+  enrollmentCover: enrollmentApplication[2].image,
+  commerceCover: storefront[0].image,
   modernCertificate: {
     src: 'assets/media/certificates/cert-modern.webp',
     width: 2339,
