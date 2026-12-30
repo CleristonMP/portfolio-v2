@@ -82,7 +82,8 @@
 .gallery-categories {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
@@ -316,6 +317,7 @@
   border-radius: 50%;
   background: rgb(var(--color-background) / 0.9);
   color: rgb(var(--color-primary));
+  transition: none;
   box-shadow: 0 0 20px rgb(var(--color-primary) / 0.24);
 }
 .gallery-play:is(:hover, :focus-visible) {
@@ -505,7 +507,7 @@
 
 @media (hover: hover) {
   .projects-section .project-cover:hover,
-  .gallery-dialog :is(a, button:not(:disabled)):hover {
+  .gallery-dialog :is(a, button:not(:disabled, .gallery-play)):hover {
     border-color: rgb(var(--color-primary));
     background-color: rgb(var(--color-surface-card-hover));
   }
