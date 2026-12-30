@@ -222,7 +222,11 @@ for (const language of ['pt', 'en']) {
     'implementation',
     'disclosure',
   ])
-    assert(markup.includes(reportsRegistryCase[field][language]));
+    assert(
+      markup.includes(
+        renderToStaticMarkup(reportsRegistryCase[field][language]),
+      ),
+    );
   assert(markup.includes('href="#reports-registry-case"'));
   assert(markup.includes('id="reports-registry-case" tabindex="-1"'));
   for (const project of projects) {
