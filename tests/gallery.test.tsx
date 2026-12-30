@@ -139,6 +139,31 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('shows a single Web Matrículas report without redundant navigation', async () => {
+    render(<ProjectsSection language={language} text={text} />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', {
+        name: `${controls.explore} — Web Matrículas`,
+      }),
+    );
+    const dialog = within(screen.getByRole('dialog'));
+    const categories = within(
+      dialog.getByRole('group', { name: controls.categories }),
+    ).getAllByRole('button');
+    expect(dialog.getByRole('status')).toHaveTextContent('01 / 13');
+    await user.click(categories[1]);
+    expect(dialog.queryByRole('button', { name: controls.next })).toBeNull();
+    expect(
+      dialog.queryByRole('group', { name: controls.thumbnails }),
+    ).toBeNull();
+    expect(dialog.getByRole('img')).toHaveAttribute(
+      'src',
+      expect.stringContaining('wm-print.webp'),
+    );
+    await user.click(categories[2]);
+    expect(dialog.getByRole('status')).toHaveTextContent('01 / 03');
+  });
   it('resets position and thumbnails on category changes and reads reports at actual size', async () => {
     render(<ProjectsSection language={language} text={text} />);
     const user = userEvent.setup();

@@ -1,31 +1,6 @@
-import type { GalleryImage, GalleryCategory, LocalizedText } from './contracts';
-
-function shot(
-  id: string,
-  thumbnailLabel: LocalizedText,
-  caption: LocalizedText,
-  alt: LocalizedText,
-): GalleryImage {
-  return {
-    id,
-    kind: 'image',
-    thumbnailLabel,
-    caption,
-    image: {
-      src: `assets/media/reports-registry/${id}.webp`,
-      width: 1920,
-      height: 1080,
-      alt,
-    },
-    thumbnail: {
-      src: `assets/media/thumbnails/${id}.webp`,
-      width: 240,
-      height: 135,
-      alt,
-    },
-  };
-}
-
+import type { GalleryCategory } from './contracts';
+import { technicalShot } from './technicalShot';
+const shot = technicalShot('reports-registry');
 export const reportsApplication = [
   shot(
     'rr-search',

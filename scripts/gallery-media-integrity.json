@@ -69,12 +69,40 @@
     "assets/media/thumbnails/rr-tracking.webp": "f1413d014bec9d26307894fe724ffccfc93dfb2d48cb1285d723ccbf4000c42c",
     "assets/media/thumbnails/rr-users.webp": "2abaa10e4756f6c7509057940d614d28817c7d03cee17211f82955a88e6dabe8",
     "assets/media/thumbnails/rr-validated.webp": "6c53a382ffdbbdeedf347efa51b65ab5109d068b862ac5b8e44a3326f9dbc670",
-    "assets/media/thumbnails/wm-admin.webp": "aaccc38acdbb28417c61ca3140bbb9e3cdfac07c3cb691da1b91d6083c3ea49a",
-    "assets/media/thumbnails/wm-classes.webp": "bed9d1735f3d856b111b7931dd2f5389fadbe7d550169b571bab41ca9bb289e0",
-    "assets/media/thumbnails/wm-students.webp": "06c884df7ec4e0ef3c4506d4a65bb60e456a859cad9b118ddcb5057e2d46dabf",
-    "assets/media/webmatriculas/wm-admin.webp": "ac13362c35ca28ea0882e57d62ac765da1d6e783bc24e91fac7eee77c3c108a6",
-    "assets/media/webmatriculas/wm-classes.webp": "aa0d40054ab6f08cdc0046e8ab483e3d415b14ae109a0e2e244a5ebaf58f3293",
-    "assets/media/webmatriculas/wm-students.webp": "a0a0065e7d13694ebd453a05737e6bb136e0293990e0c941b71898445ba24799"
+    "assets/media/thumbnails/wm-admin.webp": "d30494f592dd1790707f7c98c27f829b9719dc713eca0c538abbb335a2b2fd66",
+    "assets/media/thumbnails/wm-classes.webp": "1d5e93b1cc2b1b9ee2c4b62463f0a3d73db6af273e1672d2207598e202d37d3c",
+    "assets/media/thumbnails/wm-students.webp": "ae80d95a9cf185385c82deb8de782d551b7feb6a6211f4772cc5563cf385aa21",
+    "assets/media/webmatriculas/wm-admin.webp": "8c8cc3b2670ad1d5e2d419df0b6c3244f10be85fea367bb6a8e72bfc5e910aea",
+    "assets/media/webmatriculas/wm-classes.webp": "8feba606001bd0331ca4fc8c5191432377cfb1e45047cd320cbacf553407a6dd",
+    "assets/media/webmatriculas/wm-students.webp": "39f1dd8781d88498bbe709bfeb126651846514db9d8d059fe6cc2f324e0279c3",
+    "assets/media/webmatriculas/wm-login.webp": "ba00ba15cce0e026463ab84c95c51301f61744b2087612b263fc66377363dfb0",
+    "assets/media/thumbnails/wm-login.webp": "eabb9a5ea5934f3f1e63eca6fe732bf98bebe662880fbe699b9379276b19878b",
+    "assets/media/webmatriculas/wm-class-form.webp": "0254eacb88d416cb03c46248a0232ed9b6d63920f8fbdc7828c6f5c0084890fa",
+    "assets/media/thumbnails/wm-class-form.webp": "f907066b586032339725b008cb2a611f5c96300ee16be989b53c80f47ee04d1e",
+    "assets/media/webmatriculas/wm-class-details.webp": "0b76c914c5029a55183026abddcd165ed53617ab71b7228c71718cb9b8b89042",
+    "assets/media/thumbnails/wm-class-details.webp": "1b24bd66355dda27b6833804f4eea5bf560b50a66f61fbb1a61e74fe10ddf9cc",
+    "assets/media/webmatriculas/wm-pagination.webp": "f47c42b92d01ddea5083cc773e5f1c1a976f2f4fb1da4cfb812a96048816fb2f",
+    "assets/media/thumbnails/wm-pagination.webp": "804ce046bb96dd51bccb34847b4be2cea38e28731f91f64c213daefadddcfca6",
+    "assets/media/webmatriculas/wm-student-form.webp": "d8b11d76709e4d548b8082350e88318c8b455f77c5a38434d656c2b2bda15661",
+    "assets/media/thumbnails/wm-student-form.webp": "24bc9e1e652df5f32871115e87d01f64c10894e7314781a56bacdf2971fce1a9",
+    "assets/media/webmatriculas/wm-guardian.webp": "341279b06015e864347adb0bbf8e96b42fad391d6b41e0e4da3358ad72bd2c51",
+    "assets/media/thumbnails/wm-guardian.webp": "74ffc3f99e6b64d280deb1b532a6c5140e85ff17bf8c0c0e9f950c073da77451",
+    "assets/media/webmatriculas/wm-student-details.webp": "d6c65cc531b41756147869eb58013bbd3e49095537f5cd903d209db215bbb02e",
+    "assets/media/thumbnails/wm-student-details.webp": "817755e88c5dc3f6b2958addf8480c0890f3f0f69bdf46d088c8ce26cb3b2a4b",
+    "assets/media/webmatriculas/wm-users.webp": "011dd43ddb0602bbba393ec9d31bd003af1839b7537fa890c6036804a0a4930d",
+    "assets/media/thumbnails/wm-users.webp": "8ac568024c8ff3e1e30fb8ab9ed915000203f8c33fdf7ee67e4024cf86125199",
+    "assets/media/webmatriculas/wm-user-form.webp": "2bf6e7f03cae6da4a18454c0a301555ef9512f0eaad0495085f866f1e7319b50",
+    "assets/media/thumbnails/wm-user-form.webp": "94e41eaca456a63776ca782f00c47a339bb31dcb282b53df6f445de369a4d64f",
+    "assets/media/webmatriculas/wm-user-details.webp": "bf17dc09ada017657b1f15da6294f3cac156fe79a21beaa47d7ee7141bc45f13",
+    "assets/media/thumbnails/wm-user-details.webp": "b768e2391718f792f6ccfd3f2348e87d3f651da772e41bae2434e98906dc43da",
+    "assets/media/webmatriculas/wm-print.webp": "f915e73527af0864249f14293f56df156b44b94e508451fafa5547e3b47259da",
+    "assets/media/thumbnails/wm-print.webp": "0cf07d887d2b953357f330661409e6c2e3203dfb676a3bb52529104092c8ab9e",
+    "assets/media/webmatriculas/wm-backend.webp": "0b3754c9bec517d0730ce056dd6ad57d78420cd22e638b15dfd5810d8c5ae7b5",
+    "assets/media/thumbnails/wm-backend.webp": "195b88c53ee8900f3b8ad87b399cbd1f561fcf25cc16991b7beb0ebb15e61967",
+    "assets/media/webmatriculas/wm-auth.webp": "43466f6e408958c058c4f059bd36258610c710435956a196fa0e47ae6ac65c82",
+    "assets/media/thumbnails/wm-auth.webp": "7c688168a5394ef70085cc0bcacc286d8e51e610e3db5be5eb17dc8ddbaf49e3",
+    "assets/media/webmatriculas/wm-api.webp": "e79a8dba0cf6d313e03fc06dbda966485633c485722e288c2718b04fa29d5cb2",
+    "assets/media/thumbnails/wm-api.webp": "a01392329c541c73d56c96c208f95259d9bba117d0033477b5fdcbf818b14cd1"
   },
   "derivatives": [
     {
@@ -338,36 +366,6 @@
       "sha256": "bb157196fd820a8fbd9939e42777bb7418f699de592ed879e646d7029f12af92"
     },
     {
-      "id": "wm-admin",
-      "source": "assets/media/webmatriculas/wm-admin.webp",
-      "source_sha256": "ac13362c35ca28ea0882e57d62ac765da1d6e783bc24e91fac7eee77c3c108a6",
-      "thumbnail": "assets/media/thumbnails/wm-admin.webp",
-      "width": 240,
-      "height": 160,
-      "bytes": 618,
-      "sha256": "aaccc38acdbb28417c61ca3140bbb9e3cdfac07c3cb691da1b91d6083c3ea49a"
-    },
-    {
-      "id": "wm-classes",
-      "source": "assets/media/webmatriculas/wm-classes.webp",
-      "source_sha256": "aa0d40054ab6f08cdc0046e8ab483e3d415b14ae109a0e2e244a5ebaf58f3293",
-      "thumbnail": "assets/media/thumbnails/wm-classes.webp",
-      "width": 240,
-      "height": 135,
-      "bytes": 1154,
-      "sha256": "bed9d1735f3d856b111b7931dd2f5389fadbe7d550169b571bab41ca9bb289e0"
-    },
-    {
-      "id": "wm-students",
-      "source": "assets/media/webmatriculas/wm-students.webp",
-      "source_sha256": "a0a0065e7d13694ebd453a05737e6bb136e0293990e0c941b71898445ba24799",
-      "thumbnail": "assets/media/thumbnails/wm-students.webp",
-      "width": 240,
-      "height": 135,
-      "bytes": 2408,
-      "sha256": "06c884df7ec4e0ef3c4506d4a65bb60e456a859cad9b118ddcb5057e2d46dabf"
-    },
-    {
       "id": "ds-catalog",
       "source": "assets/media/dscommerce/ds-catalog.webp",
       "source_sha256": "2693887e33dfc3ce56537f6509b6228f992b9cb82adc7f9dbc3e6782901da5c7",
@@ -446,6 +444,176 @@
       "height": 111,
       "bytes": 1552,
       "sha256": "b1311be3d2a5876e233965cc7d374ab756e80dd485a4f9e39e64344c61392d8f"
+    },
+    {
+      "id": "wm-login",
+      "source": "assets/media/webmatriculas/wm-login.webp",
+      "source_sha256": "ba00ba15cce0e026463ab84c95c51301f61744b2087612b263fc66377363dfb0",
+      "thumbnail": "assets/media/thumbnails/wm-login.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 2614,
+      "sha256": "eabb9a5ea5934f3f1e63eca6fe732bf98bebe662880fbe699b9379276b19878b"
+    },
+    {
+      "id": "wm-admin",
+      "source": "assets/media/webmatriculas/wm-admin.webp",
+      "source_sha256": "8c8cc3b2670ad1d5e2d419df0b6c3244f10be85fea367bb6a8e72bfc5e910aea",
+      "thumbnail": "assets/media/thumbnails/wm-admin.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1898,
+      "sha256": "d30494f592dd1790707f7c98c27f829b9719dc713eca0c538abbb335a2b2fd66"
+    },
+    {
+      "id": "wm-classes",
+      "source": "assets/media/webmatriculas/wm-classes.webp",
+      "source_sha256": "8feba606001bd0331ca4fc8c5191432377cfb1e45047cd320cbacf553407a6dd",
+      "thumbnail": "assets/media/thumbnails/wm-classes.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1796,
+      "sha256": "1d5e93b1cc2b1b9ee2c4b62463f0a3d73db6af273e1672d2207598e202d37d3c"
+    },
+    {
+      "id": "wm-class-form",
+      "source": "assets/media/webmatriculas/wm-class-form.webp",
+      "source_sha256": "0254eacb88d416cb03c46248a0232ed9b6d63920f8fbdc7828c6f5c0084890fa",
+      "thumbnail": "assets/media/thumbnails/wm-class-form.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1292,
+      "sha256": "f907066b586032339725b008cb2a611f5c96300ee16be989b53c80f47ee04d1e"
+    },
+    {
+      "id": "wm-class-details",
+      "source": "assets/media/webmatriculas/wm-class-details.webp",
+      "source_sha256": "0b76c914c5029a55183026abddcd165ed53617ab71b7228c71718cb9b8b89042",
+      "thumbnail": "assets/media/thumbnails/wm-class-details.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 2462,
+      "sha256": "1b24bd66355dda27b6833804f4eea5bf560b50a66f61fbb1a61e74fe10ddf9cc"
+    },
+    {
+      "id": "wm-students",
+      "source": "assets/media/webmatriculas/wm-students.webp",
+      "source_sha256": "39f1dd8781d88498bbe709bfeb126651846514db9d8d059fe6cc2f324e0279c3",
+      "thumbnail": "assets/media/thumbnails/wm-students.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 2720,
+      "sha256": "ae80d95a9cf185385c82deb8de782d551b7feb6a6211f4772cc5563cf385aa21"
+    },
+    {
+      "id": "wm-pagination",
+      "source": "assets/media/webmatriculas/wm-pagination.webp",
+      "source_sha256": "f47c42b92d01ddea5083cc773e5f1c1a976f2f4fb1da4cfb812a96048816fb2f",
+      "thumbnail": "assets/media/thumbnails/wm-pagination.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 3036,
+      "sha256": "804ce046bb96dd51bccb34847b4be2cea38e28731f91f64c213daefadddcfca6"
+    },
+    {
+      "id": "wm-student-form",
+      "source": "assets/media/webmatriculas/wm-student-form.webp",
+      "source_sha256": "d8b11d76709e4d548b8082350e88318c8b455f77c5a38434d656c2b2bda15661",
+      "thumbnail": "assets/media/thumbnails/wm-student-form.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1268,
+      "sha256": "24bc9e1e652df5f32871115e87d01f64c10894e7314781a56bacdf2971fce1a9"
+    },
+    {
+      "id": "wm-guardian",
+      "source": "assets/media/webmatriculas/wm-guardian.webp",
+      "source_sha256": "341279b06015e864347adb0bbf8e96b42fad391d6b41e0e4da3358ad72bd2c51",
+      "thumbnail": "assets/media/thumbnails/wm-guardian.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 942,
+      "sha256": "74ffc3f99e6b64d280deb1b532a6c5140e85ff17bf8c0c0e9f950c073da77451"
+    },
+    {
+      "id": "wm-student-details",
+      "source": "assets/media/webmatriculas/wm-student-details.webp",
+      "source_sha256": "d6c65cc531b41756147869eb58013bbd3e49095537f5cd903d209db215bbb02e",
+      "thumbnail": "assets/media/thumbnails/wm-student-details.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1468,
+      "sha256": "817755e88c5dc3f6b2958addf8480c0890f3f0f69bdf46d088c8ce26cb3b2a4b"
+    },
+    {
+      "id": "wm-users",
+      "source": "assets/media/webmatriculas/wm-users.webp",
+      "source_sha256": "011dd43ddb0602bbba393ec9d31bd003af1839b7537fa890c6036804a0a4930d",
+      "thumbnail": "assets/media/thumbnails/wm-users.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1538,
+      "sha256": "8ac568024c8ff3e1e30fb8ab9ed915000203f8c33fdf7ee67e4024cf86125199"
+    },
+    {
+      "id": "wm-user-form",
+      "source": "assets/media/webmatriculas/wm-user-form.webp",
+      "source_sha256": "2bf6e7f03cae6da4a18454c0a301555ef9512f0eaad0495085f866f1e7319b50",
+      "thumbnail": "assets/media/thumbnails/wm-user-form.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1534,
+      "sha256": "94e41eaca456a63776ca782f00c47a339bb31dcb282b53df6f445de369a4d64f"
+    },
+    {
+      "id": "wm-user-details",
+      "source": "assets/media/webmatriculas/wm-user-details.webp",
+      "source_sha256": "bf17dc09ada017657b1f15da6294f3cac156fe79a21beaa47d7ee7141bc45f13",
+      "thumbnail": "assets/media/thumbnails/wm-user-details.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1190,
+      "sha256": "b768e2391718f792f6ccfd3f2348e87d3f651da772e41bae2434e98906dc43da"
+    },
+    {
+      "id": "wm-print",
+      "source": "assets/media/webmatriculas/wm-print.webp",
+      "source_sha256": "f915e73527af0864249f14293f56df156b44b94e508451fafa5547e3b47259da",
+      "thumbnail": "assets/media/thumbnails/wm-print.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 2736,
+      "sha256": "0cf07d887d2b953357f330661409e6c2e3203dfb676a3bb52529104092c8ab9e"
+    },
+    {
+      "id": "wm-backend",
+      "source": "assets/media/webmatriculas/wm-backend.webp",
+      "source_sha256": "0b3754c9bec517d0730ce056dd6ad57d78420cd22e638b15dfd5810d8c5ae7b5",
+      "thumbnail": "assets/media/thumbnails/wm-backend.webp",
+      "width": 240,
+      "height": 130,
+      "bytes": 4504,
+      "sha256": "195b88c53ee8900f3b8ad87b399cbd1f561fcf25cc16991b7beb0ebb15e61967"
+    },
+    {
+      "id": "wm-auth",
+      "source": "assets/media/webmatriculas/wm-auth.webp",
+      "source_sha256": "43466f6e408958c058c4f059bd36258610c710435956a196fa0e47ae6ac65c82",
+      "thumbnail": "assets/media/thumbnails/wm-auth.webp",
+      "width": 240,
+      "height": 130,
+      "bytes": 2064,
+      "sha256": "7c688168a5394ef70085cc0bcacc286d8e51e610e3db5be5eb17dc8ddbaf49e3"
+    },
+    {
+      "id": "wm-api",
+      "source": "assets/media/webmatriculas/wm-api.webp",
+      "source_sha256": "e79a8dba0cf6d313e03fc06dbda966485633c485722e288c2718b04fa29d5cb2",
+      "thumbnail": "assets/media/thumbnails/wm-api.webp",
+      "width": 240,
+      "height": 130,
+      "bytes": 2258,
+      "sha256": "a01392329c541c73d56c96c208f95259d9bba117d0033477b5fdcbf818b14cd1"
     }
   ]
 }

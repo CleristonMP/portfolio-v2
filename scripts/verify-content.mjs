@@ -125,7 +125,7 @@ const acceptedMediaHashes = {
   'assets/media/audience-counter/ac-landscape.webp':
     '33f2349ad13f2b4200c878f8c7e4686494ce43d261f3844d87bb178f9aa3b202',
   'assets/media/webmatriculas/wm-classes.webp':
-    'aa0d40054ab6f08cdc0046e8ab483e3d415b14ae109a0e2e244a5ebaf58f3293',
+    '8feba606001bd0331ca4fc8c5191432377cfb1e45047cd320cbacf553407a6dd',
   'assets/media/dscommerce/ds-catalog.webp':
     '2693887e33dfc3ce56537f6509b6228f992b9cb82adc7f9dbc3e6782901da5c7',
   'assets/media/certificates/cert-modern.webp':
@@ -155,7 +155,7 @@ const publicMedia = [
     ].map((image) => [image.src, image]),
   ).values(),
 ];
-assert.equal(publicMedia.length, 75);
+assert.equal(publicMedia.length, 103);
 assert.deepEqual(
   Object.values(projectGalleries).map((gallery) =>
     gallery.items.map((item) => item.id),
@@ -187,7 +187,25 @@ assert.deepEqual(
       'rr-api',
     ],
     ['ac-landscape', 'ac-direct', 'ac-rows', 'ac-direct-demo'],
-    ['wm-admin', 'wm-classes', 'wm-students'],
+    [
+      'wm-login',
+      'wm-admin',
+      'wm-classes',
+      'wm-class-form',
+      'wm-class-details',
+      'wm-students',
+      'wm-pagination',
+      'wm-student-form',
+      'wm-guardian',
+      'wm-student-details',
+      'wm-users',
+      'wm-user-form',
+      'wm-user-details',
+      'wm-print',
+      'wm-backend',
+      'wm-auth',
+      'wm-api',
+    ],
     ['ds-catalog', 'ds-product', 'ds-cart'],
   ],
 );

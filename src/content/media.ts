@@ -1,3 +1,4 @@
+import { enrollmentApplication } from './enrollmentGallery';
 import { reportsApplication } from './reportsGallery';
 import type { LocalMedia } from './contracts';
 
@@ -24,15 +25,7 @@ export const media = {
       en: 'Audience-Counter direct counting in landscape orientation, with counter and controls.',
     },
   },
-  enrollmentCover: {
-    src: 'assets/media/webmatriculas/wm-classes.webp',
-    width: 1440,
-    height: 810,
-    alt: {
-      pt: 'Gestão de turmas do Web Matrículas com registros demonstrativos.',
-      en: 'Web Matrículas class management with demonstration records.',
-    },
-  },
+  enrollmentCover: enrollmentApplication[2].image,
   commerceCover: {
     src: 'assets/media/dscommerce/ds-catalog.webp',
     width: 992,

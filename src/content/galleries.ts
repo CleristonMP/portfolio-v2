@@ -1,3 +1,4 @@
+import { enrollmentCategories } from './enrollmentGallery';
 import { reportsCategories } from './reportsGallery';
 import type { GalleryCollection, GalleryItem, LocalMedia } from './contracts';
 import { projects } from './projects';
@@ -30,33 +31,6 @@ export const galleryImages = {
     alt: {
       pt: 'Contagem por fileiras em orientação vertical, com valores de demonstração.',
       en: 'Row-based counting in portrait orientation, with demonstration values.',
-    },
-  },
-  'wm-admin': {
-    src: 'assets/media/webmatriculas/wm-admin.webp',
-    width: 1050,
-    height: 700,
-    alt: {
-      pt: 'Navegação para turmas, alunos e usuários.',
-      en: 'Navigation to classes, students and users.',
-    },
-  },
-  'wm-classes': {
-    src: 'assets/media/webmatriculas/wm-classes.webp',
-    width: 1440,
-    height: 810,
-    alt: {
-      pt: 'Consulta e gestão de turmas com dados demonstrativos.',
-      en: 'Class lookup and management with demonstration data.',
-    },
-  },
-  'wm-students': {
-    src: 'assets/media/webmatriculas/wm-students.webp',
-    width: 1240,
-    height: 700,
-    alt: {
-      pt: 'Gestão de alunos com identificadores de demonstração removidos.',
-      en: 'Student management with demonstration identifiers removed.',
     },
   },
   'ds-catalog': {
@@ -114,21 +88,6 @@ const thumbnails = {
     width: 81,
     height: 160,
   },
-  'wm-admin': {
-    src: 'assets/media/thumbnails/wm-admin.webp',
-    width: 240,
-    height: 160,
-  },
-  'wm-classes': {
-    src: 'assets/media/thumbnails/wm-classes.webp',
-    width: 240,
-    height: 135,
-  },
-  'wm-students': {
-    src: 'assets/media/thumbnails/wm-students.webp',
-    width: 240,
-    height: 135,
-  },
   'ds-catalog': {
     src: 'assets/media/thumbnails/ds-catalog.webp',
     width: 240,
@@ -175,9 +134,6 @@ const thumbnailLabels = {
   'ac-landscape': { pt: 'Contador na horizontal', en: 'Landscape counter' },
   'ac-direct': { pt: 'Contagens salvas', en: 'Saved counts' },
   'ac-rows': { pt: 'Contar por fileira', en: 'Count by row' },
-  'wm-admin': { pt: 'Painel de gestão', en: 'Management dashboard' },
-  'wm-classes': { pt: 'Gerenciar turmas', en: 'Manage classes' },
-  'wm-students': { pt: 'Gerenciar alunos', en: 'Manage students' },
   'ds-catalog': { pt: 'Explorar catálogo', en: 'Browse catalog' },
   'ds-product': { pt: 'Detalhes do produto', en: 'Product details' },
   'ds-cart': { pt: 'Revisar carrinho', en: 'Review cart' },
@@ -195,18 +151,6 @@ const imageCaptions = {
   'ac-rows': {
     pt: 'A tela mostra a fileira em contagem e os totais das anteriores. Assim, o público pode ser contado em partes antes de finalizar a contagem.',
     en: 'The screen shows the row being counted and the totals for previous rows. This lets users count the audience in sections before finishing.',
-  },
-  'wm-admin': {
-    pt: 'O painel reúne os acessos a turmas, alunos e usuários e orienta a começar o cadastro pelas turmas.',
-    en: 'The dashboard links to classes, students and users and prompts users to start by setting up classes.',
-  },
-  'wm-classes': {
-    pt: 'A busca e o filtro por período ajudam a localizar uma turma para consultar ou editar. A captura usa dados de demonstração.',
-    en: 'Search and the school shift filter help users find a class to review or edit. The screenshot uses demonstration data.',
-  },
-  'wm-students': {
-    pt: 'A busca e o filtro por turma ajudam a localizar cadastros de alunos para edição. A captura omite os identificadores de demonstração.',
-    en: 'Search and the class filter help users find student records to edit. Demonstration identifiers are omitted from the screenshot.',
   },
   'ds-catalog': {
     pt: 'A grade mostra imagens, nomes e preços de exemplo para comparar os produtos antes de abrir os detalhes.',
@@ -254,9 +198,7 @@ const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
       thumbnail: { ...thumbnails['ac-direct-demo'], alt: galleryPoster.alt },
     },
   ],
-  webmatriculas: (['wm-admin', 'wm-classes', 'wm-students'] as const).map(
-    imageItem,
-  ),
+  webmatriculas: enrollmentCategories.flatMap((category) => category.items),
   dscommerce: (['ds-catalog', 'ds-product', 'ds-cart'] as const).map(imageItem),
 };
 
@@ -272,7 +214,9 @@ export const projectGalleries: Readonly<Record<string, GalleryCollection>> =
         items: projectMedia[project.slug],
         ...(project.slug === 'reports-registry'
           ? { categories: reportsCategories }
-          : {}),
+          : project.slug === 'webmatriculas'
+            ? { categories: enrollmentCategories }
+            : {}),
       },
     ]),
   );
