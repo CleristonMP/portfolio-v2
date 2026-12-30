@@ -1,6 +1,12 @@
+import { commerceCategories } from './commerceGallery';
 import { enrollmentCategories } from './enrollmentGallery';
 import { reportsCategories } from './reportsGallery';
-import type { GalleryCollection, GalleryItem, LocalMedia } from './contracts';
+import type {
+  GalleryCategory,
+  GalleryCollection,
+  GalleryItem,
+  LocalMedia,
+} from './contracts';
 import { projects } from './projects';
 import { courses } from './courses';
 
@@ -33,33 +39,6 @@ export const galleryImages = {
       en: 'Row-based counting in portrait orientation, with demonstration values.',
     },
   },
-  'ds-catalog': {
-    src: 'assets/media/dscommerce/ds-catalog.webp',
-    width: 992,
-    height: 620,
-    alt: {
-      pt: 'Catálogo demonstrativo do projeto educacional.',
-      en: 'Demonstration catalog from the educational project.',
-    },
-  },
-  'ds-product': {
-    src: 'assets/media/dscommerce/ds-product.webp',
-    width: 1000,
-    height: 565,
-    alt: {
-      pt: 'Detalhes de um produto de demonstração.',
-      en: 'Details of a demonstration product.',
-    },
-  },
-  'ds-cart': {
-    src: 'assets/media/dscommerce/ds-cart.webp',
-    width: 1000,
-    height: 345,
-    alt: {
-      pt: 'Carrinho de demonstração; integração de pagamentos não implementada.',
-      en: 'Demonstration cart; payment integration was not implemented.',
-    },
-  },
 } as const satisfies Readonly<Record<string, LocalMedia>>;
 
 export const galleryPoster = {
@@ -87,21 +66,6 @@ const thumbnails = {
     src: 'assets/media/thumbnails/ac-rows.webp',
     width: 81,
     height: 160,
-  },
-  'ds-catalog': {
-    src: 'assets/media/thumbnails/ds-catalog.webp',
-    width: 240,
-    height: 150,
-  },
-  'ds-product': {
-    src: 'assets/media/thumbnails/ds-product.webp',
-    width: 240,
-    height: 136,
-  },
-  'ds-cart': {
-    src: 'assets/media/thumbnails/ds-cart.webp',
-    width: 240,
-    height: 83,
   },
   'cert-modern': {
     src: 'assets/media/thumbnails/cert-modern.webp',
@@ -134,9 +98,6 @@ const thumbnailLabels = {
   'ac-landscape': { pt: 'Contador na horizontal', en: 'Landscape counter' },
   'ac-direct': { pt: 'Contagens salvas', en: 'Saved counts' },
   'ac-rows': { pt: 'Contar por fileira', en: 'Count by row' },
-  'ds-catalog': { pt: 'Explorar catálogo', en: 'Browse catalog' },
-  'ds-product': { pt: 'Detalhes do produto', en: 'Product details' },
-  'ds-cart': { pt: 'Revisar carrinho', en: 'Review cart' },
 } satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
 
 const imageCaptions = {
@@ -152,18 +113,6 @@ const imageCaptions = {
     pt: 'A tela mostra a fileira em contagem e os totais das anteriores. Assim, o público pode ser contado em partes antes de finalizar a contagem.',
     en: 'The screen shows the row being counted and the totals for previous rows. This lets users count the audience in sections before finishing.',
   },
-  'ds-catalog': {
-    pt: 'A grade mostra imagens, nomes e preços de exemplo para comparar os produtos antes de abrir os detalhes.',
-    en: 'The grid shows example images, names and prices so users can compare products before opening the details.',
-  },
-  'ds-product': {
-    pt: 'A página reúne a descrição, o preço e a categoria do produto de exemplo para ajudar na decisão antes de clicar em Comprar.',
-    en: 'The page shows the example product’s description, price and category to help users decide before clicking Buy.',
-  },
-  'ds-cart': {
-    pt: 'O carrinho mostra os itens, os controles de quantidade e o total para revisar o pedido. O projeto não integra pagamentos.',
-    en: 'The cart shows the items, quantity controls and total for reviewing the order. The project has no payment integration.',
-  },
 } satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
 
 function imageItem(id: keyof typeof galleryImages): GalleryItem {
@@ -178,28 +127,39 @@ function imageItem(id: keyof typeof galleryImages): GalleryItem {
   };
 }
 
-const projectMedia: Readonly<Record<string, readonly GalleryItem[]>> = {
-  'reports-registry': reportsCategories.flatMap((category) => category.items),
-  'audience-counter': [
-    ...(['ac-landscape', 'ac-direct', 'ac-rows'] as const).map(imageItem),
-    {
-      id: 'ac-direct-demo',
-      kind: 'video',
-      src: 'assets/media/audience-counter/ac-direct-demo.mp4',
-      poster: galleryPoster,
-      caption: {
-        pt: 'O vídeo mostra como aumentar e reduzir a contagem direta, salvar o resultado no histórico e zerar o contador para começar de novo. Os valores são ilustrativos.',
-        en: 'The video shows how to increase and decrease the direct count, save the result to history and reset the counter to start again. The values are illustrative.',
+function categorized(categories: readonly GalleryCategory[]) {
+  return {
+    categories,
+    items: categories.flatMap((category) => category.items),
+  };
+}
+
+const projectMedia: Readonly<
+  Record<string, Pick<GalleryCollection, 'items' | 'categories'>>
+> = {
+  'reports-registry': categorized(reportsCategories),
+  'audience-counter': {
+    items: [
+      ...(['ac-landscape', 'ac-direct', 'ac-rows'] as const).map(imageItem),
+      {
+        id: 'ac-direct-demo',
+        kind: 'video',
+        src: 'assets/media/audience-counter/ac-direct-demo.mp4',
+        poster: galleryPoster,
+        caption: {
+          pt: 'O vídeo mostra como aumentar e reduzir a contagem direta, salvar o resultado no histórico e zerar o contador para começar de novo. Os valores são ilustrativos.',
+          en: 'The video shows how to increase and decrease the direct count, save the result to history and reset the counter to start again. The values are illustrative.',
+        },
+        thumbnailLabel: {
+          pt: 'Da contagem ao histórico',
+          en: 'From count to history',
+        },
+        thumbnail: { ...thumbnails['ac-direct-demo'], alt: galleryPoster.alt },
       },
-      thumbnailLabel: {
-        pt: 'Da contagem ao histórico',
-        en: 'From count to history',
-      },
-      thumbnail: { ...thumbnails['ac-direct-demo'], alt: galleryPoster.alt },
-    },
-  ],
-  webmatriculas: enrollmentCategories.flatMap((category) => category.items),
-  dscommerce: (['ds-catalog', 'ds-product', 'ds-cart'] as const).map(imageItem),
+    ],
+  },
+  webmatriculas: categorized(enrollmentCategories),
+  dscommerce: categorized(commerceCategories),
 };
 
 export const projectGalleries: Readonly<Record<string, GalleryCollection>> =
@@ -211,12 +171,7 @@ export const projectGalleries: Readonly<Record<string, GalleryCollection>> =
         title: project.title,
         category: project.category,
         description: project.description,
-        items: projectMedia[project.slug],
-        ...(project.slug === 'reports-registry'
-          ? { categories: reportsCategories }
-          : project.slug === 'webmatriculas'
-            ? { categories: enrollmentCategories }
-            : {}),
+        ...projectMedia[project.slug],
       },
     ]),
   );

@@ -127,7 +127,7 @@ const acceptedMediaHashes = {
   'assets/media/webmatriculas/wm-classes.webp':
     '8feba606001bd0331ca4fc8c5191432377cfb1e45047cd320cbacf553407a6dd',
   'assets/media/dscommerce/ds-catalog.webp':
-    '2693887e33dfc3ce56537f6509b6228f992b9cb82adc7f9dbc3e6782901da5c7',
+    '6e490721f4bfdc357e17b97834143026d520b2b22d483cd70c7b21ba209a7665',
   'assets/media/certificates/cert-modern.webp':
     'b31d84cb2ebd9cc229176f435b42fe9cd982616b3071147ce49162c177eb0ba4',
   'assets/media/certificates/cert-react.webp':
@@ -155,7 +155,7 @@ const publicMedia = [
     ].map((image) => [image.src, image]),
   ).values(),
 ];
-assert.equal(publicMedia.length, 103);
+assert.equal(publicMedia.length, 121);
 assert.deepEqual(
   Object.values(projectGalleries).map((gallery) =>
     gallery.items.map((item) => item.id),
@@ -206,7 +206,20 @@ assert.deepEqual(
       'wm-auth',
       'wm-api',
     ],
-    ['ds-catalog', 'ds-product', 'ds-cart'],
+    [
+      'ds-catalog',
+      'ds-product',
+      'ds-cart',
+      'ds-login',
+      'ds-admin',
+      'ds-products',
+      'ds-more',
+      'ds-create',
+      'ds-edit',
+      'ds-backend',
+      'ds-auth',
+      'ds-api',
+    ],
   ],
 );
 for (const gallery of allGalleries) {

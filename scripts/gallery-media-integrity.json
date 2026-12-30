@@ -9,9 +9,9 @@
     "assets/media/certificates/cert-native.webp": "6654381a23441ecb7cd7341da4f83cc07e1c6598acea2b03c4a100bbb827f466",
     "assets/media/certificates/cert-react.webp": "9ee404f262032d38b9edc11a31d759eaa5a4378ef87e3f53bf35fdae28b1f362",
     "assets/media/certificates/cert-spring.webp": "28e4d933b7076a250c66f54d7efee48e4676dd199b50dfcd58ff5a1a6f77994a",
-    "assets/media/dscommerce/ds-cart.webp": "416f934e3730a47f0f8f382f80d83311d8981f44d9ab93b726c5dcda33a0f145",
-    "assets/media/dscommerce/ds-catalog.webp": "2693887e33dfc3ce56537f6509b6228f992b9cb82adc7f9dbc3e6782901da5c7",
-    "assets/media/dscommerce/ds-product.webp": "7d83d47ca8c8e0a1f85675613c344577230b42755a8388193880f46de75a7b74",
+    "assets/media/dscommerce/ds-cart.webp": "b8cacf07059d5ca01b34d36a4e0f99a917e82ff387f6736161ad8613a9f29542",
+    "assets/media/dscommerce/ds-catalog.webp": "6e490721f4bfdc357e17b97834143026d520b2b22d483cd70c7b21ba209a7665",
+    "assets/media/dscommerce/ds-product.webp": "e7b7c18fabd78ef8210cdc49359c3e94c9144cdf7840db1fc112ab0ac52d09f9",
     "assets/media/reports-registry/rr-admin.webp": "77dd0b6092816f4c96d708bdd17d270a9cde47d816a9de9cd21c260db8342e0f",
     "assets/media/reports-registry/rr-api.webp": "13dc328c6922ace84deef59ca0730654beb2d7b04014546003c53db351aabe3f",
     "assets/media/reports-registry/rr-approval.webp": "15b9f9a0b9f19e6fa1d2b20afa4ca294f474dbbf0d31352d5df02084cd50ab15",
@@ -43,9 +43,9 @@
     "assets/media/thumbnails/cert-native.webp": "11ad2e21c7361610fab5ac339df91143996e8c68104deb87e5f4931a73d306e4",
     "assets/media/thumbnails/cert-react.webp": "a8c2ce2b20d82e4b00c4a26ead5258c02e01f030e8d7c295363ba9f1539d7f06",
     "assets/media/thumbnails/cert-spring.webp": "7d4725f1e8ee6c110a1dc5386a04d868f2263f5a3d2ff61bca90e357466b0cce",
-    "assets/media/thumbnails/ds-cart.webp": "e34ca61777ac9425f1382954b4310adca060bda495a402da10817fc70eb11656",
-    "assets/media/thumbnails/ds-catalog.webp": "cfc6178a6afef5613e5793c03c48e2b6d6bee854f891b511bdc67ff6a1a3ea15",
-    "assets/media/thumbnails/ds-product.webp": "6e1c2c0af32e8d76fdd1451921396c8f5de25939aba1e206cfb0d29aeb36c2aa",
+    "assets/media/thumbnails/ds-cart.webp": "d49bd9c7da5fc39961bc8cd4821a95653c6b82d85e871648c69281aef70d87b6",
+    "assets/media/thumbnails/ds-catalog.webp": "48eddde7524a54226ddabeed5727ded8407f62e584fefa084f857f5418567885",
+    "assets/media/thumbnails/ds-product.webp": "eee448e346c4d6a5fe23200ad8bb020a6b409790b7847463af74fc93257fbeac",
     "assets/media/thumbnails/rr-admin.webp": "4f0456c3531725091c7deda721612bc075183bb08f05ade6991d8250c8f85b7d",
     "assets/media/thumbnails/rr-api.webp": "d97fa3b935f50099f5a92a3586ca434434a9cf2adaf9e77b317999d5e82cfba5",
     "assets/media/thumbnails/rr-approval.webp": "77ec2b8b82028ab53f94d5eb3100eb035df9d167f6e4744e92c89f75a88fb479",
@@ -102,7 +102,25 @@
     "assets/media/webmatriculas/wm-auth.webp": "43466f6e408958c058c4f059bd36258610c710435956a196fa0e47ae6ac65c82",
     "assets/media/thumbnails/wm-auth.webp": "7c688168a5394ef70085cc0bcacc286d8e51e610e3db5be5eb17dc8ddbaf49e3",
     "assets/media/webmatriculas/wm-api.webp": "e79a8dba0cf6d313e03fc06dbda966485633c485722e288c2718b04fa29d5cb2",
-    "assets/media/thumbnails/wm-api.webp": "a01392329c541c73d56c96c208f95259d9bba117d0033477b5fdcbf818b14cd1"
+    "assets/media/thumbnails/wm-api.webp": "a01392329c541c73d56c96c208f95259d9bba117d0033477b5fdcbf818b14cd1",
+    "assets/media/dscommerce/ds-login.webp": "c3bbd04a6aa6b03045a942f784bb729f30e681ee692cc0593cf8428005e9ed30",
+    "assets/media/thumbnails/ds-login.webp": "1dc365cfe5427c1af78cac9304f8b3d8de77c86b6dccfa365d75caa1d046179b",
+    "assets/media/dscommerce/ds-admin.webp": "4528793cf01f7ad345bf8dc2dcb995bc7ce2969a8b6612020184e3583f080f8d",
+    "assets/media/thumbnails/ds-admin.webp": "cb2e7d36cb518562b6ed577b97f94899ab27cb33a41314f2242fba7a5bafbb00",
+    "assets/media/dscommerce/ds-products.webp": "1c978c3beeaf34f46c58b883df84a15120c2d37cebd88bf47bf818e796e3d654",
+    "assets/media/thumbnails/ds-products.webp": "f2b6cd4927e02ebb3b3e26b1d2936cda38cf33f5000b18ac61d6ea0a8d6a1743",
+    "assets/media/dscommerce/ds-more.webp": "3bff4698ea8750bda0a0b3d905ebf249fd17adfddd096a04ed92b4b5c72a56d2",
+    "assets/media/thumbnails/ds-more.webp": "a60ab1a0344a0c76c602d3bd12fd4717624217752fcd9c883180b423b4d6d568",
+    "assets/media/dscommerce/ds-create.webp": "9cee60a1ae8f53c0529cdffcd9f487438a7e13eabad5ccaeaa9500cbddc9e9ec",
+    "assets/media/thumbnails/ds-create.webp": "00d2a1ee9da7d8cfe3ba13479f30f8addee302f79cfde2e44b5b6af18e3a4e44",
+    "assets/media/dscommerce/ds-edit.webp": "e14a6512d1503da10ab4450f2b88e044a2d6028025983e42a53a93f7a2043934",
+    "assets/media/thumbnails/ds-edit.webp": "3d6a4c0cdca03cf3c32b6e0978ea4680b8ce359190cf2a1aadbb89dd54db511e",
+    "assets/media/dscommerce/ds-backend.webp": "4722e8ea69efda33bc6d3846d10a02b0ac4b37989463f99cbed7cbebfa3191a0",
+    "assets/media/thumbnails/ds-backend.webp": "68f16e372bc88a0c5bbe5cb8ca7fc57036ab75ec97169e9465cdf36408f18353",
+    "assets/media/dscommerce/ds-auth.webp": "aa92179dc05c7da22c47856e8642faf543e97174f9789754dc022bb1dfb830db",
+    "assets/media/thumbnails/ds-auth.webp": "bc5843e51200d8afa7a7f9572ce19a75b50c108fb23b655a44ac2f53273213c3",
+    "assets/media/dscommerce/ds-api.webp": "af6af59d1322d1e532a1fab527aee80ad9b408b88d59a53ab736069f0900f6a0",
+    "assets/media/thumbnails/ds-api.webp": "a193f896d41a2496cda84a046fc0256f076f47f554bfc9febde1b9e4199eabf6"
   },
   "derivatives": [
     {
@@ -366,36 +384,6 @@
       "sha256": "bb157196fd820a8fbd9939e42777bb7418f699de592ed879e646d7029f12af92"
     },
     {
-      "id": "ds-catalog",
-      "source": "assets/media/dscommerce/ds-catalog.webp",
-      "source_sha256": "2693887e33dfc3ce56537f6509b6228f992b9cb82adc7f9dbc3e6782901da5c7",
-      "thumbnail": "assets/media/thumbnails/ds-catalog.webp",
-      "width": 240,
-      "height": 150,
-      "bytes": 3770,
-      "sha256": "cfc6178a6afef5613e5793c03c48e2b6d6bee854f891b511bdc67ff6a1a3ea15"
-    },
-    {
-      "id": "ds-product",
-      "source": "assets/media/dscommerce/ds-product.webp",
-      "source_sha256": "7d83d47ca8c8e0a1f85675613c344577230b42755a8388193880f46de75a7b74",
-      "thumbnail": "assets/media/thumbnails/ds-product.webp",
-      "width": 240,
-      "height": 136,
-      "bytes": 1758,
-      "sha256": "6e1c2c0af32e8d76fdd1451921396c8f5de25939aba1e206cfb0d29aeb36c2aa"
-    },
-    {
-      "id": "ds-cart",
-      "source": "assets/media/dscommerce/ds-cart.webp",
-      "source_sha256": "416f934e3730a47f0f8f382f80d83311d8981f44d9ab93b726c5dcda33a0f145",
-      "thumbnail": "assets/media/thumbnails/ds-cart.webp",
-      "width": 240,
-      "height": 83,
-      "bytes": 906,
-      "sha256": "e34ca61777ac9425f1382954b4310adca060bda495a402da10817fc70eb11656"
-    },
-    {
       "id": "cert-modern",
       "source": "assets/media/certificates/cert-modern.webp",
       "source_sha256": "b31d84cb2ebd9cc229176f435b42fe9cd982616b3071147ce49162c177eb0ba4",
@@ -614,6 +602,126 @@
       "height": 130,
       "bytes": 2258,
       "sha256": "a01392329c541c73d56c96c208f95259d9bba117d0033477b5fdcbf818b14cd1"
+    },
+    {
+      "id": "ds-catalog",
+      "source": "assets/media/dscommerce/ds-catalog.webp",
+      "source_sha256": "6e490721f4bfdc357e17b97834143026d520b2b22d483cd70c7b21ba209a7665",
+      "thumbnail": "assets/media/thumbnails/ds-catalog.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 3154,
+      "sha256": "48eddde7524a54226ddabeed5727ded8407f62e584fefa084f857f5418567885"
+    },
+    {
+      "id": "ds-product",
+      "source": "assets/media/dscommerce/ds-product.webp",
+      "source_sha256": "e7b7c18fabd78ef8210cdc49359c3e94c9144cdf7840db1fc112ab0ac52d09f9",
+      "thumbnail": "assets/media/thumbnails/ds-product.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 986,
+      "sha256": "eee448e346c4d6a5fe23200ad8bb020a6b409790b7847463af74fc93257fbeac"
+    },
+    {
+      "id": "ds-cart",
+      "source": "assets/media/dscommerce/ds-cart.webp",
+      "source_sha256": "b8cacf07059d5ca01b34d36a4e0f99a917e82ff387f6736161ad8613a9f29542",
+      "thumbnail": "assets/media/thumbnails/ds-cart.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 734,
+      "sha256": "d49bd9c7da5fc39961bc8cd4821a95653c6b82d85e871648c69281aef70d87b6"
+    },
+    {
+      "id": "ds-login",
+      "source": "assets/media/dscommerce/ds-login.webp",
+      "source_sha256": "c3bbd04a6aa6b03045a942f784bb729f30e681ee692cc0593cf8428005e9ed30",
+      "thumbnail": "assets/media/thumbnails/ds-login.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 502,
+      "sha256": "1dc365cfe5427c1af78cac9304f8b3d8de77c86b6dccfa365d75caa1d046179b"
+    },
+    {
+      "id": "ds-admin",
+      "source": "assets/media/dscommerce/ds-admin.webp",
+      "source_sha256": "4528793cf01f7ad345bf8dc2dcb995bc7ce2969a8b6612020184e3583f080f8d",
+      "thumbnail": "assets/media/thumbnails/ds-admin.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 516,
+      "sha256": "cb2e7d36cb518562b6ed577b97f94899ab27cb33a41314f2242fba7a5bafbb00"
+    },
+    {
+      "id": "ds-products",
+      "source": "assets/media/dscommerce/ds-products.webp",
+      "source_sha256": "1c978c3beeaf34f46c58b883df84a15120c2d37cebd88bf47bf818e796e3d654",
+      "thumbnail": "assets/media/thumbnails/ds-products.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1984,
+      "sha256": "f2b6cd4927e02ebb3b3e26b1d2936cda38cf33f5000b18ac61d6ea0a8d6a1743"
+    },
+    {
+      "id": "ds-more",
+      "source": "assets/media/dscommerce/ds-more.webp",
+      "source_sha256": "3bff4698ea8750bda0a0b3d905ebf249fd17adfddd096a04ed92b4b5c72a56d2",
+      "thumbnail": "assets/media/thumbnails/ds-more.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1888,
+      "sha256": "a60ab1a0344a0c76c602d3bd12fd4717624217752fcd9c883180b423b4d6d568"
+    },
+    {
+      "id": "ds-create",
+      "source": "assets/media/dscommerce/ds-create.webp",
+      "source_sha256": "9cee60a1ae8f53c0529cdffcd9f487438a7e13eabad5ccaeaa9500cbddc9e9ec",
+      "thumbnail": "assets/media/thumbnails/ds-create.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 734,
+      "sha256": "00d2a1ee9da7d8cfe3ba13479f30f8addee302f79cfde2e44b5b6af18e3a4e44"
+    },
+    {
+      "id": "ds-edit",
+      "source": "assets/media/dscommerce/ds-edit.webp",
+      "source_sha256": "e14a6512d1503da10ab4450f2b88e044a2d6028025983e42a53a93f7a2043934",
+      "thumbnail": "assets/media/thumbnails/ds-edit.webp",
+      "width": 240,
+      "height": 135,
+      "bytes": 1008,
+      "sha256": "3d6a4c0cdca03cf3c32b6e0978ea4680b8ce359190cf2a1aadbb89dd54db511e"
+    },
+    {
+      "id": "ds-backend",
+      "source": "assets/media/dscommerce/ds-backend.webp",
+      "source_sha256": "4722e8ea69efda33bc6d3846d10a02b0ac4b37989463f99cbed7cbebfa3191a0",
+      "thumbnail": "assets/media/thumbnails/ds-backend.webp",
+      "width": 240,
+      "height": 130,
+      "bytes": 3684,
+      "sha256": "68f16e372bc88a0c5bbe5cb8ca7fc57036ab75ec97169e9465cdf36408f18353"
+    },
+    {
+      "id": "ds-auth",
+      "source": "assets/media/dscommerce/ds-auth.webp",
+      "source_sha256": "aa92179dc05c7da22c47856e8642faf543e97174f9789754dc022bb1dfb830db",
+      "thumbnail": "assets/media/thumbnails/ds-auth.webp",
+      "width": 240,
+      "height": 130,
+      "bytes": 1928,
+      "sha256": "bc5843e51200d8afa7a7f9572ce19a75b50c108fb23b655a44ac2f53273213c3"
+    },
+    {
+      "id": "ds-api",
+      "source": "assets/media/dscommerce/ds-api.webp",
+      "source_sha256": "af6af59d1322d1e532a1fab527aee80ad9b408b88d59a53ab736069f0900f6a0",
+      "thumbnail": "assets/media/thumbnails/ds-api.webp",
+      "width": 240,
+      "height": 130,
+      "bytes": 2702,
+      "sha256": "a193f896d41a2496cda84a046fc0256f076f47f554bfc9febde1b9e4199eabf6"
     }
   ]
 }

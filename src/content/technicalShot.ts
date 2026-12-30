@@ -1,6 +1,8 @@
 import type { GalleryImage, LocalizedText } from './contracts';
 
-export function technicalShot(folder: 'reports-registry' | 'webmatriculas') {
+export function technicalShot(
+  folder: 'reports-registry' | 'webmatriculas' | 'dscommerce',
+) {
   return function shot(
     id: string,
     thumbnailLabel: LocalizedText,

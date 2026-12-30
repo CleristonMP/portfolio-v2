@@ -1,3 +1,4 @@
+import { storefront } from './commerceGallery';
 import { enrollmentApplication } from './enrollmentGallery';
 import { reportsApplication } from './reportsGallery';
 import type { LocalMedia } from './contracts';
@@ -26,15 +27,7 @@ export const media = {
     },
   },
   enrollmentCover: enrollmentApplication[2].image,
-  commerceCover: {
-    src: 'assets/media/dscommerce/ds-catalog.webp',
-    width: 992,
-    height: 620,
-    alt: {
-      pt: 'Catálogo demonstrativo do projeto educacional DS Commerce.',
-      en: 'Demonstration catalog from the educational DS Commerce project.',
-    },
-  },
+  commerceCover: storefront[0].image,
   modernCertificate: {
     src: 'assets/media/certificates/cert-modern.webp',
     width: 2339,

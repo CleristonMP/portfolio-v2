@@ -139,6 +139,33 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('opens DS Commerce in the store and resets each technical category', async () => {
+    render(<ProjectsSection language={language} text={text} />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', { name: controls.explore + ' — DS Commerce' }),
+    );
+    const dialog = within(screen.getByRole('dialog'));
+    const [store, admin, api] = within(
+      dialog.getByRole('group', { name: controls.categories }),
+    ).getAllByRole('button');
+    expect(store).toHaveAccessibleName(language === 'pt' ? 'Loja' : 'Store');
+    expect(admin).toHaveAccessibleName(
+      language === 'pt' ? 'Administração' : 'Administration',
+    );
+    expect(store).toHaveAttribute('aria-pressed', 'true');
+    const status = dialog.getByRole('status');
+    expect(status).toHaveTextContent('01 / 04');
+    await user.click(dialog.getByRole('button', { name: controls.next }));
+    expect(status).toHaveTextContent('02 / 04');
+    await user.click(admin);
+    expect(status).toHaveTextContent('01 / 05');
+    await user.click(api);
+    expect(status).toHaveTextContent('01 / 03');
+    await user.click(store);
+    expect(status).toHaveTextContent('01 / 04');
+  });
+
   it('shows a single Web Matrículas report without redundant navigation', async () => {
     render(<ProjectsSection language={language} text={text} />);
     const user = userEvent.setup();
