@@ -17,8 +17,10 @@ function expectLanguage(language: 'pt' | 'en') {
     text.metadata.description,
   );
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-    text.heroIntro,
+    'Cleriston Pereira.',
   );
+  expect(screen.getByText(text.availability)).toBeVisible();
+  expect(screen.getByText(text.heroSubtitle)).toBeVisible();
   expect(
     screen.getByRole('button', { name: text.accessibility.changeLanguage }),
   ).toBeInTheDocument();

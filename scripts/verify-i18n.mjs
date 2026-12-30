@@ -182,6 +182,9 @@ for (const language of ['pt', 'en']) {
   for (const value of [
     text.heroIntro,
     text.heroAccent,
+    text.heroSubtitle,
+    text.hero,
+    text.availability,
     text.scrollHint,
     text.aboutAccent,
     text.methodLabel,
@@ -215,35 +218,20 @@ for (const language of ['pt', 'en']) {
   );
   assert(markup.includes(text.gallery.explore));
   assert(markup.includes(text.gallery.viewImage));
+  assert.equal(reportsRegistryCase.steps.length, 4);
   for (const field of [
-    'category',
-    'context',
-    'technologies',
-    'implementation',
-    'disclosure',
-  ])
-    assert(
-      markup.includes(
-        renderToStaticMarkup(reportsRegistryCase[field][language]),
-      ),
-    );
+    reportsRegistryCase.category,
+    ...reportsRegistryCase.steps.flatMap(({ title, body }) => [title, body]),
+    reportsRegistryCase.disclosure,
+  ]) {
+    assertTranslationParity(field.pt, field.en);
+    assert(projectMarkup.includes(renderToStaticMarkup(field[language])));
+  }
   assert(markup.includes('href="#reports-registry-case"'));
   assert(markup.includes('id="reports-registry-case" tabindex="-1"'));
   for (const project of projects) {
     assert(markup.includes(project.title));
     assert(markup.includes(project.description[language]));
-  }
-  for (const field of [
-    'category',
-    'context',
-    'technologies',
-    'implementation',
-    'disclosure',
-  ]) {
-    assertTranslationParity(
-      reportsRegistryCase[field].pt,
-      reportsRegistryCase[field].en,
-    );
   }
   for (const course of courses) {
     assert(markup.includes(course.title));
@@ -265,6 +253,8 @@ for (const language of ['pt', 'en']) {
       ),
     );
   }
+  for (const { id } of skills)
+    assert(markup.includes(renderToStaticMarkup(text.skillDescriptions[id])));
   for (const label of Object.values(text.skillLabels))
     assert(markup.includes(label.replaceAll('&', '&amp;')));
   const footer = renderToStaticMarkup(createElement(Footer, { text }));

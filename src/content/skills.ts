@@ -1,5 +1,4 @@
 import type { Skill } from './contracts';
-// Existing skill labels are preserved; proficiency is still subject to editorial review.
 export const skills: readonly Skill[] = [
   {
     id: 'java-spring',
@@ -21,7 +20,7 @@ export const skills: readonly Skill[] = [
   },
   {
     id: 'android-mobile',
-    name: 'Android & Mobile',
+    name: 'Android & Kotlin',
     icon: 'smartphone',
     editorial: {
       state: 'pending',
@@ -30,7 +29,7 @@ export const skills: readonly Skill[] = [
   },
   {
     id: 'javascript-node',
-    name: 'JavaScript & Node.js',
+    name: 'JavaScript',
     icon: 'layers',
     editorial: {
       state: 'pending',
@@ -39,7 +38,7 @@ export const skills: readonly Skill[] = [
   },
   {
     id: 'sql-data',
-    name: 'SQL & Data',
+    name: 'PostgreSQL & SQL',
     icon: 'database',
     editorial: {
       state: 'pending',

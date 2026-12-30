@@ -111,6 +111,20 @@ describe.each(['pt', 'en'] as const)(
       const destination = container.querySelector('#reports-registry-case');
       expect(destination).toHaveAttribute('tabindex', '-1');
       expect(destination).toHaveAccessibleName('Reports Registry');
+      const headings = within(cards[3]).getAllByRole('heading', { level: 4 });
+      const titles =
+        language === 'pt'
+          ? [
+              'O problema',
+              'Minha responsabilidade',
+              'Decisões técnicas',
+              'Resultado',
+            ]
+          : ['The problem', 'My role', 'Technical decisions', 'Outcome'];
+      expect(headings).toHaveLength(titles.length);
+      titles.forEach((title, index) =>
+        expect(headings[index]).toHaveAccessibleName(title),
+      );
       expect(
         within(cards[3]).getByText(
           language === 'pt'

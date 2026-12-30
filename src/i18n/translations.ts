@@ -5,7 +5,7 @@ export const translations: Translations = {
     navigation: ['Projetos', 'Tecnologias', 'Sobre', 'Formação', 'Contato'],
     tag: 'DESENVOLVEDOR FULL STACK & MOBILE',
     heading: 'Soluções digitais para problemas reais.',
-    hero: 'Desenvolvo aplicações web e mobile com arquitetura bem pensada, engenharia confiável e foco em gerar valor para o negócio.',
+    hero: 'Desenvolvo aplicações web com Java, Spring Boot e React, além de aplicativos Android nativos com Kotlin. Transformo necessidades reais em soluções digitais funcionais.',
     cta: 'Vamos conversar',
     works: 'Conheça meus projetos',
     selected: 'Projetos em destaque',
@@ -34,9 +34,11 @@ export const translations: Translations = {
     more: 'Ver detalhes',
     footer: 'Desenvolvido com atenção aos detalhes.',
     languageSwitchCode: 'EN',
-    heroIntro: 'Criando',
-    heroAccent: 'soluções digitais.',
-    heroDomains: 'WEB / MOBILE / BACKEND',
+    heroIntro: 'Cleriston',
+    heroAccent: 'Pereira.',
+    heroSubtitle: 'Desenvolvimento web e mobile.',
+    availability:
+      'Disponível para projetos freelance e trabalho remoto em meio período.',
     scrollHint: 'ROLE PARA EXPLORAR ↓',
     kickers: {
       projects: '01 / PORTFÓLIO',
@@ -62,7 +64,7 @@ export const translations: Translations = {
       },
       invalidEmail: 'Informe um email válido.',
       profileLink: 'Acessar perfil no GitHub',
-      linkedInLink: 'Entrar em contato pelo LinkedIn',
+      linkedInLink: 'Enviar mensagem pelo LinkedIn',
       linkedInLogin:
         'Para enviar uma mensagem pelo LinkedIn, é preciso fazer login.',
       submission: {
@@ -121,10 +123,20 @@ export const translations: Translations = {
     skillLabels: {
       'java-spring': 'Java & Spring Boot',
       'react-typescript': 'React & TypeScript',
-      'android-mobile': 'Android & apps móveis',
-      'javascript-node': 'JavaScript & Node.js',
-      'sql-data': 'SQL & Dados',
+      'android-mobile': 'Android & Kotlin',
+      'javascript-node': 'JavaScript',
+      'sql-data': 'PostgreSQL & SQL',
       'software-architecture': 'Arquitetura de Software',
+    },
+    skillDescriptions: {
+      'java-spring': 'APIs REST, autenticação e regras de negócio.',
+      'react-typescript': 'Interfaces responsivas e integração com APIs.',
+      'android-mobile':
+        'Aplicativos Android nativos e publicação na Google Play.',
+      'javascript-node': 'Interatividade e desenvolvimento de aplicações web.',
+      'sql-data': 'Modelagem relacional, persistência e consultas.',
+      'software-architecture':
+        'Análise de sistemas, UML e organização de aplicações.',
     },
     metadata: {
       title: 'Cleriston Pereira | Desenvolvedor Full Stack & Mobile',
@@ -137,13 +149,13 @@ export const translations: Translations = {
     navigation: ['Projects', 'Skills', 'About', 'Learning', 'Contact'],
     tag: 'FULL STACK & MOBILE DEVELOPER',
     heading: 'Digital solutions for real problems.',
-    hero: 'I build web and mobile applications with thoughtful architecture, reliable engineering and a focus on real business value.',
-    cta: 'Let’s work together',
-    works: 'Explore my work',
+    hero: 'I build web applications with Java, Spring Boot and React, and native Android apps with Kotlin. I turn real-world needs into practical digital solutions.',
+    cta: 'Let’s talk',
+    works: 'Explore my projects',
     selected: 'Selected works',
     selectedLead:
       'Real applications, engineering choices and software built for meaningful needs.',
-    skills: 'Technical arsenal',
+    skills: 'Technical skills',
     skillsLead: 'Technologies I use to build digital products.',
     about: 'About & approach',
     aboutText:
@@ -166,9 +178,10 @@ export const translations: Translations = {
     more: 'View details',
     footer: 'Crafted with attention to detail.',
     languageSwitchCode: 'PT',
-    heroIntro: 'Building',
-    heroAccent: 'digital solutions.',
-    heroDomains: 'WEB / MOBILE / BACKEND',
+    heroIntro: 'Cleriston',
+    heroAccent: 'Pereira.',
+    heroSubtitle: 'Web and mobile development.',
+    availability: 'Available for freelance projects and part-time remote work.',
     scrollHint: 'SCROLL TO EXPLORE ↓',
     kickers: {
       projects: '01 / PORTFOLIO',
@@ -194,7 +207,7 @@ export const translations: Translations = {
       },
       invalidEmail: 'Enter a valid email address.',
       profileLink: 'View GitHub profile',
-      linkedInLink: 'Get in touch on LinkedIn',
+      linkedInLink: 'Send a message on LinkedIn',
       linkedInLogin: 'You need to sign in to LinkedIn to send a message.',
       submission: {
         privacy: {
@@ -251,10 +264,20 @@ export const translations: Translations = {
     skillLabels: {
       'java-spring': 'Java & Spring Boot',
       'react-typescript': 'React & TypeScript',
-      'android-mobile': 'Android & Mobile',
-      'javascript-node': 'JavaScript & Node.js',
-      'sql-data': 'SQL & Data',
+      'android-mobile': 'Android & Kotlin',
+      'javascript-node': 'JavaScript',
+      'sql-data': 'PostgreSQL & SQL',
       'software-architecture': 'Software Architecture',
+    },
+    skillDescriptions: {
+      'java-spring': 'REST APIs, authentication and business rules.',
+      'react-typescript': 'Responsive interfaces and API integration.',
+      'android-mobile': 'Native Android apps and publishing on Google Play.',
+      'javascript-node':
+        'Interactive features and web application development.',
+      'sql-data': 'Relational modeling, data persistence and queries.',
+      'software-architecture':
+        'Systems analysis, UML and application structure.',
     },
     metadata: {
       title: 'Cleriston Pereira | Full Stack & Mobile Developer',

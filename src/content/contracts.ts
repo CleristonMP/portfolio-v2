@@ -158,7 +158,8 @@ export interface Translation {
   readonly languageSwitchCode: string;
   readonly heroIntro: string;
   readonly heroAccent: string;
-  readonly heroDomains: string;
+  readonly heroSubtitle: string;
+  readonly availability: string;
   readonly scrollHint: string;
   readonly kickers: Readonly<Record<Exclude<SectionId, 'home'>, string>>;
   readonly aboutAccent: string;
@@ -219,6 +220,7 @@ export interface Translation {
     readonly play: string;
     readonly thumbnails: string;
   };
+  readonly skillDescriptions: Readonly<Record<SkillId, string>>;
   readonly skillLabels: Readonly<Record<SkillId, string>>;
   readonly metadata: { readonly title: string; readonly description: string };
 }
