@@ -288,23 +288,49 @@ describe.each(['pt', 'en'] as const)('gallery %s', (language) => {
     );
     expect(document.querySelector('video')).toBeNull();
     const collection = projectGalleries['audience-counter'];
-    const videoItem = collection.items[3];
-    const videoButton = screen.getByRole('button', {
-      name: controls.choose
-        .replace('{number}', '4')
-        .replace('{caption}', videoItem.caption[language]),
-    });
-    await user.click(videoButton);
+    const [app, demos] = within(
+      screen.getByRole('group', { name: controls.categories }),
+    ).getAllByRole('button');
+    expect(app).toHaveAttribute('aria-pressed', 'true');
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockResolvedValue(undefined);
+    await user.click(demos);
+    const videoItem = collection.items[6];
+    const start = () =>
+      user.click(
+        screen.getByRole('button', {
+          name: new RegExp('^' + controls.play + ' ·'),
+        }),
+      );
+    expect(document.querySelector('video')).not.toHaveAttribute('src');
+    expect(play).not.toHaveBeenCalled();
+    await start();
+    expect(play).toHaveBeenCalledTimes(1);
     const video = document.querySelector('video')!;
     expect(video).toHaveAttribute('preload', 'none');
     expect(video).toHaveAttribute('controls');
+    expect(video).toHaveAttribute('playsinline');
+    expect(video).toHaveAttribute(
+      'src',
+      expect.stringContaining('ac-overview.mp4'),
+    );
+    fireEvent.keyDown(video, { key: 'ArrowRight' });
+    expect(document.querySelector('video')).toBe(video);
     expect(video).not.toHaveAttribute('autoplay');
     expect(video).toHaveAccessibleName(videoItem.caption[language]);
     expect(container.querySelector('video')).toBeNull(); // Portal is outside the page content.
-    await user.click(screen.getByRole('button', { name: controls.previous }));
+    await user.click(screen.getByRole('button', { name: controls.next }));
     expect(video.pause).toHaveBeenCalled();
     expect(video.getAttribute('src')).toBeNull();
-    await user.click(videoButton);
+    await start();
+    const second = document.querySelector('video')!;
+    expect(second.src).toContain('ac-direct-demo.mp4');
+    await user.click(app);
+    expect(second).not.toHaveAttribute('src');
+    expect(document.querySelector('video')).toBeNull();
+    await user.click(demos);
+    await start();
     const nextVideo = document.querySelector('video')!;
     fireEvent.error(nextVideo);
     expect(screen.getByRole('alert')).toHaveTextContent(controls.error);
@@ -353,7 +379,7 @@ it('opens from the cover and dismisses only a complete backdrop click', async ()
   );
   const next = within(dialog).getByRole('button', { name: 'Next media' });
   await user.click(next);
-  expect(within(dialog).getByRole('status')).toHaveTextContent('Media 2 of 4');
+  expect(within(dialog).getByRole('status')).toHaveTextContent('02 / 06');
   expect(
     within(dialog).getByRole('link', {
       name: 'Google Play — Audience-Counter',
@@ -401,17 +427,18 @@ it('uses a horizontal swipe only on non-enlarged images and does not wrap', asyn
   }
   swipe(180, 100);
   swipe(30, 20);
-  expect(status).toHaveTextContent('Media 1 of 4');
+  expect(status).toHaveTextContent('01 / 06');
   await user.click(dialog.getByRole('button', { name: 'Enlarge' }));
   swipe(30, 100);
-  expect(status).toHaveTextContent('Media 1 of 4');
+  expect(status).toHaveTextContent('01 / 06');
   await user.click(
     dialog.getByRole('button', { name: 'Return to normal view' }),
   );
   swipe(30, 100);
-  expect(status).toHaveTextContent('Media 2 of 4');
-  await user.click(dialog.getByRole('button', { name: /^Show media 4:/ }));
+  expect(status).toHaveTextContent('02 / 06');
+  await user.click(dialog.getByRole('button', { name: 'Demo videos' }));
+  await user.click(dialog.getByRole('button', { name: /^Show media 3:/ }));
   swipe(180, 100);
-  expect(status).toHaveTextContent('Media 4 of 4');
+  expect(status).toHaveTextContent('03 / 03');
   expect(dialog.getByRole('button', { name: 'Next media' })).toBeDisabled();
 });

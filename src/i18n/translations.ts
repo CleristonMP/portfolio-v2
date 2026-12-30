@@ -112,6 +112,7 @@ export const translations: Translations = {
       error:
         'Não foi possível carregar esta mídia. Você pode escolher outra mídia ou fechar o visualizador.',
       video: 'Vídeo',
+      play: 'Reproduzir',
       thumbnails: 'Escolher mídia',
       categories: 'Categorias da galeria',
       actualSize: 'Tamanho real',
@@ -241,6 +242,7 @@ export const translations: Translations = {
       error:
         'This media could not be loaded. You can choose another media or close the viewer.',
       video: 'Video',
+      play: 'Play',
       thumbnails: 'Choose media',
       categories: 'Gallery categories',
       actualSize: 'Actual size',

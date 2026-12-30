@@ -1,72 +1,12 @@
+import { audienceCategories } from './audienceGallery';
 import { commerceCategories } from './commerceGallery';
 import { enrollmentCategories } from './enrollmentGallery';
 import { reportsCategories } from './reportsGallery';
-import type {
-  GalleryCategory,
-  GalleryCollection,
-  GalleryItem,
-  LocalMedia,
-} from './contracts';
+import type { GalleryCategory, GalleryCollection } from './contracts';
 import { projects } from './projects';
 import { courses } from './courses';
 
-// Exact EV-01 versions; thumbnails are derived only from these sanitized rasters.
-export const galleryImages = {
-  'ac-landscape': {
-    src: 'assets/media/audience-counter/ac-landscape.webp',
-    width: 1440,
-    height: 563,
-    alt: {
-      pt: 'Contagem direta em orientação horizontal.',
-      en: 'Direct counting in landscape orientation.',
-    },
-  },
-  'ac-direct': {
-    src: 'assets/media/audience-counter/ac-direct.webp',
-    width: 720,
-    height: 1419,
-    alt: {
-      pt: 'Contagem direta e histórico de demonstração em orientação vertical.',
-      en: 'Direct counting and demonstration history in portrait orientation.',
-    },
-  },
-  'ac-rows': {
-    src: 'assets/media/audience-counter/ac-rows.webp',
-    width: 720,
-    height: 1419,
-    alt: {
-      pt: 'Contagem por fileiras em orientação vertical, com valores de demonstração.',
-      en: 'Row-based counting in portrait orientation, with demonstration values.',
-    },
-  },
-} as const satisfies Readonly<Record<string, LocalMedia>>;
-
-export const galleryPoster = {
-  src: 'assets/media/audience-counter/ac-direct-demo-poster.webp',
-  width: 1560,
-  height: 720,
-  alt: {
-    pt: 'Demonstração da contagem direta: incrementar, reduzir, salvar e zerar; valores ilustrativos.',
-    en: 'Direct counting demonstration: increment, decrement, save and reset; illustrative values.',
-  },
-} as const satisfies LocalMedia;
-
 const thumbnails = {
-  'ac-landscape': {
-    src: 'assets/media/thumbnails/ac-landscape.webp',
-    width: 240,
-    height: 94,
-  },
-  'ac-direct': {
-    src: 'assets/media/thumbnails/ac-direct.webp',
-    width: 81,
-    height: 160,
-  },
-  'ac-rows': {
-    src: 'assets/media/thumbnails/ac-rows.webp',
-    width: 81,
-    height: 160,
-  },
   'cert-modern': {
     src: 'assets/media/thumbnails/cert-modern.webp',
     width: 226,
@@ -87,45 +27,7 @@ const thumbnails = {
     width: 215,
     height: 160,
   },
-  'ac-direct-demo': {
-    src: 'assets/media/thumbnails/ac-direct-demo.webp',
-    width: 240,
-    height: 111,
-  },
 } as const;
-
-const thumbnailLabels = {
-  'ac-landscape': { pt: 'Contador na horizontal', en: 'Landscape counter' },
-  'ac-direct': { pt: 'Contagens salvas', en: 'Saved counts' },
-  'ac-rows': { pt: 'Contar por fileira', en: 'Count by row' },
-} satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
-
-const imageCaptions = {
-  'ac-landscape': {
-    pt: 'Na horizontal, o total fica ao lado dos botões de mais e menos para ajustar a contagem direta enquanto o público chega.',
-    en: 'In landscape mode, the total sits next to the plus and minus buttons so users can adjust the direct count as people arrive.',
-  },
-  'ac-direct': {
-    pt: 'Na vertical, o histórico aparece acima do contador. A tela reúne as contagens já salvas e os controles para registrar a contagem atual.',
-    en: 'In portrait mode, the history appears above the counter. The screen shows previously saved counts and the controls for saving the current count.',
-  },
-  'ac-rows': {
-    pt: 'A tela mostra a fileira em contagem e os totais das anteriores. Assim, o público pode ser contado em partes antes de finalizar a contagem.',
-    en: 'The screen shows the row being counted and the totals for previous rows. This lets users count the audience in sections before finishing.',
-  },
-} satisfies Record<keyof typeof galleryImages, GalleryItem['caption']>;
-
-function imageItem(id: keyof typeof galleryImages): GalleryItem {
-  const image = galleryImages[id];
-  return {
-    id,
-    kind: 'image',
-    image,
-    caption: imageCaptions[id],
-    thumbnailLabel: thumbnailLabels[id],
-    thumbnail: { ...thumbnails[id], alt: image.alt },
-  };
-}
 
 function categorized(categories: readonly GalleryCategory[]) {
   return {
@@ -138,26 +40,7 @@ const projectMedia: Readonly<
   Record<string, Pick<GalleryCollection, 'items' | 'categories'>>
 > = {
   'reports-registry': categorized(reportsCategories),
-  'audience-counter': {
-    items: [
-      ...(['ac-landscape', 'ac-direct', 'ac-rows'] as const).map(imageItem),
-      {
-        id: 'ac-direct-demo',
-        kind: 'video',
-        src: 'assets/media/audience-counter/ac-direct-demo.mp4',
-        poster: galleryPoster,
-        caption: {
-          pt: 'O vídeo mostra como aumentar e reduzir a contagem direta, salvar o resultado no histórico e zerar o contador para começar de novo. Os valores são ilustrativos.',
-          en: 'The video shows how to increase and decrease the direct count, save the result to history and reset the counter to start again. The values are illustrative.',
-        },
-        thumbnailLabel: {
-          pt: 'Da contagem ao histórico',
-          en: 'From count to history',
-        },
-        thumbnail: { ...thumbnails['ac-direct-demo'], alt: galleryPoster.alt },
-      },
-    ],
-  },
+  'audience-counter': categorized(audienceCategories),
   webmatriculas: categorized(enrollmentCategories),
   dscommerce: categorized(commerceCategories),
 };

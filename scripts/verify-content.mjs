@@ -123,7 +123,7 @@ const acceptedMediaHashes = {
   'assets/media/profile/cleriston-pereira.webp':
     '39025ec04fc8d4e87541e7a34bd15d9d4752eb9d2c98bbcd91c625c5e05f7d44',
   'assets/media/audience-counter/ac-landscape.webp':
-    '33f2349ad13f2b4200c878f8c7e4686494ce43d261f3844d87bb178f9aa3b202',
+    'fe8376ebd7bb395ae52f1fc34896da39f184a6fbc00e60521e045e14f2ec0300',
   'assets/media/webmatriculas/wm-classes.webp':
     '8feba606001bd0331ca4fc8c5191432377cfb1e45047cd320cbacf553407a6dd',
   'assets/media/dscommerce/ds-catalog.webp':
@@ -155,7 +155,7 @@ const publicMedia = [
     ].map((image) => [image.src, image]),
   ).values(),
 ];
-assert.equal(publicMedia.length, 121);
+assert.equal(publicMedia.length, 131);
 assert.deepEqual(
   Object.values(projectGalleries).map((gallery) =>
     gallery.items.map((item) => item.id),
@@ -186,7 +186,17 @@ assert.deepEqual(
       'rr-login',
       'rr-api',
     ],
-    ['ac-landscape', 'ac-direct', 'ac-rows', 'ac-direct-demo'],
+    [
+      'ac-direct',
+      'ac-landscape',
+      'ac-history',
+      'ac-rows',
+      'ac-rows-landscape',
+      'ac-total',
+      'ac-overview',
+      'ac-direct-demo',
+      'ac-rows-demo',
+    ],
     [
       'wm-login',
       'wm-admin',
@@ -247,10 +257,12 @@ for (const gallery of allGalleries) {
       fs.statSync(path.join('public', item.thumbnail.src)).size <= 16 * 1024,
     );
     if (item.kind === 'video') {
-      assert.equal(
-        item.src,
-        'assets/media/audience-counter/ac-direct-demo.mp4',
+      assert(
+        ['ac-overview', 'ac-direct-demo', 'ac-rows-demo'].includes(item.id),
       );
+      assert(reviewedHashes[item.src]);
+      assert.match(item.duration, /^\d+:[0-5]\d$/);
+      assert.equal(item.src, `assets/media/audience-counter/${item.id}.mp4`);
       assert(
         fs.statSync(path.join('public', item.src)).size <= 3 * 1024 * 1024,
       );

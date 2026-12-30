@@ -1,3 +1,4 @@
+import { audienceCover } from './audienceGallery';
 import { storefront } from './commerceGallery';
 import { enrollmentApplication } from './enrollmentGallery';
 import { reportsApplication } from './reportsGallery';
@@ -17,15 +18,7 @@ export const media = {
   },
   reportsCover: reportsApplication[0].image,
   reportsImport: reportsApplication[3].image,
-  audienceCover: {
-    src: 'assets/media/audience-counter/ac-landscape.webp',
-    width: 1440,
-    height: 563,
-    alt: {
-      pt: 'Contagem direta do Audience-Counter em orientação horizontal, com contador e controles.',
-      en: 'Audience-Counter direct counting in landscape orientation, with counter and controls.',
-    },
-  },
+  audienceCover,
   enrollmentCover: enrollmentApplication[2].image,
   commerceCover: storefront[0].image,
   modernCertificate: {

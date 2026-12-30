@@ -26,6 +26,7 @@ export interface GalleryImage {
 export interface GalleryVideo {
   readonly id: string;
   readonly kind: 'video';
+  readonly duration: string;
   readonly src: `assets/media/${string}.mp4`;
   readonly poster: LocalMedia;
   readonly thumbnail: LocalMedia;
@@ -215,6 +216,7 @@ export interface Translation {
     readonly resetZoom: string;
     readonly error: string;
     readonly video: string;
+    readonly play: string;
     readonly thumbnails: string;
   };
   readonly skillLabels: Readonly<Record<SkillId, string>>;

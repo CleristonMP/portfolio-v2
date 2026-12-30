@@ -35,12 +35,15 @@ function GalleryMedia({
   language,
   direction,
   errorText,
+  playLabel,
 }: {
   readonly item: GalleryItem;
   readonly language: Language;
   readonly direction: number;
   readonly errorText: string;
+  readonly playLabel: string;
 }) {
+  const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -59,7 +62,7 @@ function GalleryMedia({
       );
     return () => {
       animation?.cancel();
-      if (video) {
+      if (video?.hasAttribute('src')) {
         video.pause();
         video.removeAttribute('src');
         video.load();
@@ -69,21 +72,48 @@ function GalleryMedia({
 
   if (failed) return <p role="alert">{errorText}</p>;
   if (item.kind === 'video') {
+    function playDemo(src: string) {
+      const video = videoRef.current;
+      if (!video || video.hasAttribute('src')) return;
+      video.src = src;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      setStarted(true);
+      void video.play().catch(() => {
+        if (video.isConnected && video.hasAttribute('src') && !video.error) {
+          video.removeAttribute('src');
+          video.load();
+          setStarted(false);
+        }
+      });
+    }
     return (
-      <video
-        ref={videoRef}
-        src={item.src}
-        poster={item.poster.src}
-        width={item.poster.width}
-        height={item.poster.height}
-        controls
-        preload="none"
-        aria-label={item.caption[language]}
-        onError={(event) => {
-          event.currentTarget.pause();
-          setFailed(true);
-        }}
-      />
+      <>
+        <video
+          ref={videoRef}
+          playsInline
+          poster={item.poster.src}
+          width={item.poster.width}
+          height={item.poster.height}
+          controls={started}
+          preload="none"
+          aria-label={item.caption[language]}
+          onError={(event) => {
+            event.currentTarget.pause();
+            setFailed(true);
+          }}
+        />
+        {!started && (
+          <button
+            type="button"
+            className="gallery-play"
+            aria-label={playLabel}
+            onClick={() => playDemo(item.src)}
+          >
+            <Play aria-hidden="true" fill="currentColor" size={24} />
+          </button>
+        )}
+      </>
     );
   }
   return (
@@ -306,6 +336,15 @@ export function GalleryViewer({
               language={language}
               direction={direction}
               errorText={text.error}
+              playLabel={
+                item.kind === 'video'
+                  ? [
+                      text.play,
+                      item.thumbnailLabel?.[language],
+                      item.duration,
+                    ].join(' · ')
+                  : ''
+              }
             />
           </div>
           <div className="gallery-media-bar">
@@ -385,7 +424,17 @@ export function GalleryViewer({
                 aria-pressed={entryIndex === localIndex}
                 aria-label={text.choose
                   .replace('{number}', String(entryIndex + 1))
-                  .replace('{caption}', entry.caption[language])}
+                  .replace(
+                    '{caption}',
+                    entry.kind === 'video'
+                      ? [
+                          text.video,
+                          entry.thumbnailLabel?.[language],
+                          entry.duration,
+                          entry.caption[language],
+                        ].join(' · ')
+                      : entry.caption[language],
+                  )}
                 onClick={() => choose(entryIndex)}
               >
                 <img
@@ -403,7 +452,12 @@ export function GalleryViewer({
                     {String(entryIndex + 1).padStart(2, '0')}
                   </span>
                   {entry.thumbnailLabel?.[language] ?? entry.caption[language]}
-                  {entry.kind === 'video' && <Play size={14} />}
+                  {entry.kind === 'video' && (
+                    <>
+                      <Play size={14} />
+                      {entry.duration}
+                    </>
+                  )}
                 </span>
               </button>
             ))}

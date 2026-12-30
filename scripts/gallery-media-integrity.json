@@ -1,10 +1,10 @@
 {
   "files": {
-    "assets/media/audience-counter/ac-direct-demo-poster.webp": "06d632dddc8131ca09948b2fab92be91eac84dd86a8d0142caa5fa01e55597da",
-    "assets/media/audience-counter/ac-direct-demo.mp4": "5e0fbdebf9a1403e638e1b0be703901f199c587ab016c006a28a446426f98041",
-    "assets/media/audience-counter/ac-direct.webp": "16104576fd9787fa6a69caaab8c7d04d59e04b743f862248e711e6f09a86396e",
-    "assets/media/audience-counter/ac-landscape.webp": "33f2349ad13f2b4200c878f8c7e4686494ce43d261f3844d87bb178f9aa3b202",
-    "assets/media/audience-counter/ac-rows.webp": "5fcf2eaae65ab9946e883af6ab7e9f2af1ff91a57748c5aadffa56a8327a68e5",
+    "assets/media/audience-counter/ac-direct-demo-poster.webp": "6a905ef1d24146e6700ed6642b21dc917b878fa1d331b4cbed58bb56e5a359ea",
+    "assets/media/audience-counter/ac-direct-demo.mp4": "6c23db1de75a01e679c7a4792cb45d436d5cdcdcb6d0d523be3abcb573d5521e",
+    "assets/media/audience-counter/ac-direct.webp": "0701a8ad6fd69abb0fe7a0d8a609b512c5a7e1c7bdefc3debc892b53841b3764",
+    "assets/media/audience-counter/ac-landscape.webp": "fe8376ebd7bb395ae52f1fc34896da39f184a6fbc00e60521e045e14f2ec0300",
+    "assets/media/audience-counter/ac-rows.webp": "7e36a74a2bf8666c31e7048b9fb71fd9343f0dcf003b4dfd0d7354039fb15aac",
     "assets/media/certificates/cert-modern.webp": "b31d84cb2ebd9cc229176f435b42fe9cd982616b3071147ce49162c177eb0ba4",
     "assets/media/certificates/cert-native.webp": "6654381a23441ecb7cd7341da4f83cc07e1c6598acea2b03c4a100bbb827f466",
     "assets/media/certificates/cert-react.webp": "9ee404f262032d38b9edc11a31d759eaa5a4378ef87e3f53bf35fdae28b1f362",
@@ -35,10 +35,10 @@
     "assets/media/reports-registry/rr-tracking.webp": "a376277baa8f4eb50917341862fa5b44f86f35ec1a4fbbba06691f738d97efbc",
     "assets/media/reports-registry/rr-users.webp": "57b8b975bd81efc82ead9755dce52614bf55ab4526c165b839b9691f3ae51aa0",
     "assets/media/reports-registry/rr-validated.webp": "8f2eb220af382160002be4ebd0252f4ab94d3d98dd5d464f9b83393b906d5d27",
-    "assets/media/thumbnails/ac-direct-demo.webp": "b1311be3d2a5876e233965cc7d374ab756e80dd485a4f9e39e64344c61392d8f",
-    "assets/media/thumbnails/ac-direct.webp": "f53118ffdb77e0c01d9783129eb7908059e025aa523f86f84736e55e1e105a94",
-    "assets/media/thumbnails/ac-landscape.webp": "021152446d9aa861142bb1529e88a83e95aa20227e20fd6c9a1c4bf82e31823b",
-    "assets/media/thumbnails/ac-rows.webp": "bb157196fd820a8fbd9939e42777bb7418f699de592ed879e646d7029f12af92",
+    "assets/media/thumbnails/ac-direct-demo.webp": "278b2e6c7ad99f91d6331f9b852ec7198ff27776b16e511609ccc6ca62811d13",
+    "assets/media/thumbnails/ac-direct.webp": "362b4b85e5c36416a2178b3dfbcbaac674d1a71da0754b895c3b3209b4a8bd03",
+    "assets/media/thumbnails/ac-landscape.webp": "303606020cab99dd591c7bc993005b51390c2cd62c64b40355d4a82c1a3274a4",
+    "assets/media/thumbnails/ac-rows.webp": "888acffbc182b7fbff0a63a73da04d631a7b287d05a4e0f67cfc4c336f66bd8c",
     "assets/media/thumbnails/cert-modern.webp": "2ba39f847721951931bdb7a0882f7491e577cbfc2fa1f1498f7a4ff3280bc413",
     "assets/media/thumbnails/cert-native.webp": "11ad2e21c7361610fab5ac339df91143996e8c68104deb87e5f4931a73d306e4",
     "assets/media/thumbnails/cert-react.webp": "a8c2ce2b20d82e4b00c4a26ead5258c02e01f030e8d7c295363ba9f1539d7f06",
@@ -120,7 +120,19 @@
     "assets/media/dscommerce/ds-auth.webp": "aa92179dc05c7da22c47856e8642faf543e97174f9789754dc022bb1dfb830db",
     "assets/media/thumbnails/ds-auth.webp": "bc5843e51200d8afa7a7f9572ce19a75b50c108fb23b655a44ac2f53273213c3",
     "assets/media/dscommerce/ds-api.webp": "af6af59d1322d1e532a1fab527aee80ad9b408b88d59a53ab736069f0900f6a0",
-    "assets/media/thumbnails/ds-api.webp": "a193f896d41a2496cda84a046fc0256f076f47f554bfc9febde1b9e4199eabf6"
+    "assets/media/thumbnails/ds-api.webp": "a193f896d41a2496cda84a046fc0256f076f47f554bfc9febde1b9e4199eabf6",
+    "assets/media/audience-counter/ac-history.webp": "71a00697ac091abfdc9c99ed9c97398b0bd2200525a3c80730608c91fa9dd41a",
+    "assets/media/thumbnails/ac-history.webp": "89de0f68565f6f57910e0a97efc0b42e6328026476433f49703dd8b763dadb49",
+    "assets/media/audience-counter/ac-rows-landscape.webp": "ff31f871aa9e8139e8c8fde4c4c6c06584d134d17d134a6f97abc3e4ad6dfcdb",
+    "assets/media/thumbnails/ac-rows-landscape.webp": "9f970dc3fc4fd922bd1ae2610bddac01ecac560b595e93b66c6104496dd398cf",
+    "assets/media/audience-counter/ac-total.webp": "456c3cd087f2c45b69977adab5cf95bf37a8978e53a5fa3deda2f7f268fb20fb",
+    "assets/media/thumbnails/ac-total.webp": "5440a1f404e4c95f43632e764dc5e332679ed642beb42f4af4e33d030ba47ffd",
+    "assets/media/audience-counter/ac-overview.mp4": "09e6d197876faeed0505795cc2ab999e33b77637c8547b410453c96136b89991",
+    "assets/media/audience-counter/ac-overview-poster.webp": "b99b88d97a251e2dcf78fe684afada758598952a1d165411f44eeb801adc6fa7",
+    "assets/media/thumbnails/ac-overview.webp": "6683e2dbc5070c0fd591b1c78a9679b04383e9340dd4e8f043dbb218a8a201e0",
+    "assets/media/audience-counter/ac-rows-demo.mp4": "dc235f07acb54b558594562c2a5a2f8b38b9433cc200016d08c34b4151f0b080",
+    "assets/media/audience-counter/ac-rows-demo-poster.webp": "3bd801bcb9ae6ee47dd826978f6acfa1f0d4b4a23c7c4ea05a8d80fd80134fb5",
+    "assets/media/thumbnails/ac-rows-demo.webp": "722df3a82943aac717cdcbe8a66638cd86c5894e515bfbf27f0ed5424a6be9b2"
   },
   "derivatives": [
     {
@@ -354,36 +366,6 @@
       "sha256": "d97fa3b935f50099f5a92a3586ca434434a9cf2adaf9e77b317999d5e82cfba5"
     },
     {
-      "id": "ac-landscape",
-      "source": "assets/media/audience-counter/ac-landscape.webp",
-      "source_sha256": "33f2349ad13f2b4200c878f8c7e4686494ce43d261f3844d87bb178f9aa3b202",
-      "thumbnail": "assets/media/thumbnails/ac-landscape.webp",
-      "width": 240,
-      "height": 94,
-      "bytes": 1142,
-      "sha256": "021152446d9aa861142bb1529e88a83e95aa20227e20fd6c9a1c4bf82e31823b"
-    },
-    {
-      "id": "ac-direct",
-      "source": "assets/media/audience-counter/ac-direct.webp",
-      "source_sha256": "16104576fd9787fa6a69caaab8c7d04d59e04b743f862248e711e6f09a86396e",
-      "thumbnail": "assets/media/thumbnails/ac-direct.webp",
-      "width": 81,
-      "height": 160,
-      "bytes": 1410,
-      "sha256": "f53118ffdb77e0c01d9783129eb7908059e025aa523f86f84736e55e1e105a94"
-    },
-    {
-      "id": "ac-rows",
-      "source": "assets/media/audience-counter/ac-rows.webp",
-      "source_sha256": "5fcf2eaae65ab9946e883af6ab7e9f2af1ff91a57748c5aadffa56a8327a68e5",
-      "thumbnail": "assets/media/thumbnails/ac-rows.webp",
-      "width": 81,
-      "height": 160,
-      "bytes": 1602,
-      "sha256": "bb157196fd820a8fbd9939e42777bb7418f699de592ed879e646d7029f12af92"
-    },
-    {
       "id": "cert-modern",
       "source": "assets/media/certificates/cert-modern.webp",
       "source_sha256": "b31d84cb2ebd9cc229176f435b42fe9cd982616b3071147ce49162c177eb0ba4",
@@ -422,16 +404,6 @@
       "height": 160,
       "bytes": 3200,
       "sha256": "11ad2e21c7361610fab5ac339df91143996e8c68104deb87e5f4931a73d306e4"
-    },
-    {
-      "id": "ac-direct-demo",
-      "source": "assets/media/audience-counter/ac-direct-demo-poster.webp",
-      "source_sha256": "06d632dddc8131ca09948b2fab92be91eac84dd86a8d0142caa5fa01e55597da",
-      "thumbnail": "assets/media/thumbnails/ac-direct-demo.webp",
-      "width": 240,
-      "height": 111,
-      "bytes": 1552,
-      "sha256": "b1311be3d2a5876e233965cc7d374ab756e80dd485a4f9e39e64344c61392d8f"
     },
     {
       "id": "wm-login",
@@ -722,6 +694,96 @@
       "height": 130,
       "bytes": 2702,
       "sha256": "a193f896d41a2496cda84a046fc0256f076f47f554bfc9febde1b9e4199eabf6"
+    },
+    {
+      "id": "ac-direct",
+      "source": "assets/media/audience-counter/ac-direct.webp",
+      "source_sha256": "0701a8ad6fd69abb0fe7a0d8a609b512c5a7e1c7bdefc3debc892b53841b3764",
+      "thumbnail": "assets/media/thumbnails/ac-direct.webp",
+      "width": 76,
+      "height": 160,
+      "bytes": 1482,
+      "sha256": "362b4b85e5c36416a2178b3dfbcbaac674d1a71da0754b895c3b3209b4a8bd03"
+    },
+    {
+      "id": "ac-landscape",
+      "source": "assets/media/audience-counter/ac-landscape.webp",
+      "source_sha256": "fe8376ebd7bb395ae52f1fc34896da39f184a6fbc00e60521e045e14f2ec0300",
+      "thumbnail": "assets/media/thumbnails/ac-landscape.webp",
+      "width": 240,
+      "height": 108,
+      "bytes": 1644,
+      "sha256": "303606020cab99dd591c7bc993005b51390c2cd62c64b40355d4a82c1a3274a4"
+    },
+    {
+      "id": "ac-history",
+      "source": "assets/media/audience-counter/ac-history.webp",
+      "source_sha256": "71a00697ac091abfdc9c99ed9c97398b0bd2200525a3c80730608c91fa9dd41a",
+      "thumbnail": "assets/media/thumbnails/ac-history.webp",
+      "width": 240,
+      "height": 108,
+      "bytes": 2316,
+      "sha256": "89de0f68565f6f57910e0a97efc0b42e6328026476433f49703dd8b763dadb49"
+    },
+    {
+      "id": "ac-rows",
+      "source": "assets/media/audience-counter/ac-rows.webp",
+      "source_sha256": "7e36a74a2bf8666c31e7048b9fb71fd9343f0dcf003b4dfd0d7354039fb15aac",
+      "thumbnail": "assets/media/thumbnails/ac-rows.webp",
+      "width": 76,
+      "height": 160,
+      "bytes": 1720,
+      "sha256": "888acffbc182b7fbff0a63a73da04d631a7b287d05a4e0f67cfc4c336f66bd8c"
+    },
+    {
+      "id": "ac-rows-landscape",
+      "source": "assets/media/audience-counter/ac-rows-landscape.webp",
+      "source_sha256": "ff31f871aa9e8139e8c8fde4c4c6c06584d134d17d134a6f97abc3e4ad6dfcdb",
+      "thumbnail": "assets/media/thumbnails/ac-rows-landscape.webp",
+      "width": 240,
+      "height": 108,
+      "bytes": 2988,
+      "sha256": "9f970dc3fc4fd922bd1ae2610bddac01ecac560b595e93b66c6104496dd398cf"
+    },
+    {
+      "id": "ac-total",
+      "source": "assets/media/audience-counter/ac-total.webp",
+      "source_sha256": "456c3cd087f2c45b69977adab5cf95bf37a8978e53a5fa3deda2f7f268fb20fb",
+      "thumbnail": "assets/media/thumbnails/ac-total.webp",
+      "width": 240,
+      "height": 108,
+      "bytes": 2194,
+      "sha256": "5440a1f404e4c95f43632e764dc5e332679ed642beb42f4af4e33d030ba47ffd"
+    },
+    {
+      "id": "ac-overview",
+      "source": "assets/media/audience-counter/ac-overview-poster.webp",
+      "source_sha256": "b99b88d97a251e2dcf78fe684afada758598952a1d165411f44eeb801adc6fa7",
+      "thumbnail": "assets/media/thumbnails/ac-overview.webp",
+      "width": 74,
+      "height": 160,
+      "bytes": 1348,
+      "sha256": "6683e2dbc5070c0fd591b1c78a9679b04383e9340dd4e8f043dbb218a8a201e0"
+    },
+    {
+      "id": "ac-direct-demo",
+      "source": "assets/media/audience-counter/ac-direct-demo-poster.webp",
+      "source_sha256": "6a905ef1d24146e6700ed6642b21dc917b878fa1d331b4cbed58bb56e5a359ea",
+      "thumbnail": "assets/media/thumbnails/ac-direct-demo.webp",
+      "width": 240,
+      "height": 111,
+      "bytes": 2124,
+      "sha256": "278b2e6c7ad99f91d6331f9b852ec7198ff27776b16e511609ccc6ca62811d13"
+    },
+    {
+      "id": "ac-rows-demo",
+      "source": "assets/media/audience-counter/ac-rows-demo-poster.webp",
+      "source_sha256": "3bd801bcb9ae6ee47dd826978f6acfa1f0d4b4a23c7c4ea05a8d80fd80134fb5",
+      "thumbnail": "assets/media/thumbnails/ac-rows-demo.webp",
+      "width": 240,
+      "height": 111,
+      "bytes": 2960,
+      "sha256": "722df3a82943aac717cdcbe8a66638cd86c5894e515bfbf27f0ed5424a6be9b2"
     }
   ]
 }
