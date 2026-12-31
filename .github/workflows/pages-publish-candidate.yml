@@ -1,4 +1,4 @@
-name: Publish Pages candidate professional positioning and SEO
+name: Publish Pages candidate Google Search Console verification
 
 # GitHub requires this workflow on the default branch for manual dispatch.
 # Confirm Pages uses GitHub Actions and github-pages permits that branch
@@ -26,11 +26,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CANDIDATE_SHA: ad4baaf9dd44d192d72681a41cf753d1631f6f32
-  BUILD_WORKFLOW_SHA: d538ac5aff650e36aee29d82d458ea147a29b179
-  APPROVED_BUILD_RUN_ID: '53003312095'
-  APPROVED_ARTIFACT_ID: '18346310144'
-  APPROVED_ARTIFACT_DIGEST: sha256:4e8b192aae800cec17bd5ecf4c4f658cbee464de422226b23c1607fe81732491
+  CANDIDATE_SHA: 0eefb0060e444fd6cba80c66f5bec47f4db9c989
+  BUILD_WORKFLOW_SHA: 700a3206f6f8e5d6dee9a538d997d352a3a20d66
+  APPROVED_BUILD_RUN_ID: '53017432074'
+  APPROVED_ARTIFACT_ID: '18350044956'
+  APPROVED_ARTIFACT_DIGEST: sha256:1b3f0de742629894b98ea5e1c32e0e5bca9afae4333ce1d0b7d6acb5d3b75dd1
 
 jobs:
   prepare:
@@ -62,7 +62,7 @@ jobs:
               .repository.full_name == "CleristonMP/portfolio-v2" and
               .head_repository.full_name == "CleristonMP/portfolio-v2" and
               .head_sha == $sha and
-              .head_branch == "release/professional-positioning-seo" and
+              .head_branch == "release/search-console-verification" and
               .path == ".github/workflows/pages-candidate.yml" and
               .event == "push" and .status == "completed" and .conclusion == "success"
             '
@@ -72,7 +72,7 @@ jobs:
               (.id | tostring) == $artifact and
               (.workflow_run.id | tostring) == $run and
               .workflow_run.head_sha == $sha and
-              .workflow_run.head_branch == "release/professional-positioning-seo" and
+              .workflow_run.head_branch == "release/search-console-verification" and
               .name == "github-pages" and .expired == false and
               ((.expires_at | fromdateiso8601) > now) and .digest == $digest
             '
