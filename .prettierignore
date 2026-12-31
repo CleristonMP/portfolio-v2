@@ -8,3 +8,5 @@ DEVELOPMENT_WORKFLOW.md
 package-lock.json
 *.tsbuildinfo
 .workflow/
+# Preserve the exact Google Search Console verification file.
+public/google0394d7138b9e7e8b.html
