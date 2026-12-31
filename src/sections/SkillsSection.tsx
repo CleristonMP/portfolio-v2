@@ -114,6 +114,7 @@ export function SkillsSection({ text }: SectionProps) {
                   />
                 </span>
                 <span>{text.skillLabels[id]}</span>
+                <p>{text.skillDescriptions[id]}</p>
               </li>
             );
           })}

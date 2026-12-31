@@ -1,3 +1,4 @@
+import { publicPath } from '../paths';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
@@ -75,7 +76,7 @@ function GalleryMedia({
     function playDemo(src: string) {
       const video = videoRef.current;
       if (!video || video.hasAttribute('src')) return;
-      video.src = src;
+      video.src = publicPath(src);
       video.controls = true;
       video.focus({ preventScroll: true });
       setStarted(true);
@@ -92,7 +93,7 @@ function GalleryMedia({
         <video
           ref={videoRef}
           playsInline
-          poster={item.poster.src}
+          poster={publicPath(item.poster.src)}
           width={item.poster.width}
           height={item.poster.height}
           controls={started}
@@ -119,7 +120,7 @@ function GalleryMedia({
   return (
     <img
       ref={imageRef}
-      src={item.image.src}
+      src={publicPath(item.image.src)}
       width={item.image.width}
       height={item.image.height}
       alt={item.image.alt[language]}
@@ -438,7 +439,7 @@ export function GalleryViewer({
                 onClick={() => choose(entryIndex)}
               >
                 <img
-                  src={entry.thumbnail.src}
+                  src={publicPath(entry.thumbnail.src)}
                   width={entry.thumbnail.width}
                   height={entry.thumbnail.height}
                   alt=""

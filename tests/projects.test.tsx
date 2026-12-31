@@ -47,7 +47,7 @@ describe.each(['pt', 'en'] as const)(
         const rendered = within(cards[index]).getByRole('img', {
           name: image.alt[language],
         });
-        expect(rendered).toHaveAttribute('src', image.src);
+        expect(rendered).toHaveAttribute('src', '/' + image.src);
         expect(rendered).toHaveAttribute('width', String(image.width));
         expect(rendered).toHaveAttribute('height', String(image.height));
         expect(rendered).toHaveAttribute('loading', 'lazy');
@@ -111,6 +111,20 @@ describe.each(['pt', 'en'] as const)(
       const destination = container.querySelector('#reports-registry-case');
       expect(destination).toHaveAttribute('tabindex', '-1');
       expect(destination).toHaveAccessibleName('Reports Registry');
+      const headings = within(cards[3]).getAllByRole('heading', { level: 4 });
+      const titles =
+        language === 'pt'
+          ? [
+              'O problema',
+              'Minha responsabilidade',
+              'Decisões técnicas',
+              'Resultado',
+            ]
+          : ['The problem', 'My role', 'Technical decisions', 'Outcome'];
+      expect(headings).toHaveLength(titles.length);
+      titles.forEach((title, index) =>
+        expect(headings[index]).toHaveAccessibleName(title),
+      );
       expect(
         within(cards[3]).getByText(
           language === 'pt'
@@ -121,8 +135,8 @@ describe.each(['pt', 'en'] as const)(
       expect(
         within(cards[3]).getByText(
           language === 'pt'
-            ? 'Projeto comercial com código privado. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos reais não são disponibilizados. As capturas usam dados e assinaturas demonstrativos.'
-            : 'Commercial project with private source code. Source code, code excerpts, company identity, client data and real documents are not disclosed. The screenshots use sample data and signatures.',
+            ? 'Projeto comercial desenvolvido para uma empresa do setor de engenharia elétrica. O código-fonte permanece privado. As capturas são apresentadas com autorização da empresa e utilizam dados de clientes, equipamentos e assinaturas exclusivamente demonstrativos.'
+            : "Commercial project developed for an electrical engineering company. The source code remains private. Screenshots are shared with the company's permission and contain sample customer data, equipment records, and signatures used exclusively for demonstration purposes.",
         ),
       ).toBeVisible();
       const user = userEvent.setup();

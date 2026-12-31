@@ -112,10 +112,22 @@ export function ProjectsSection({ language, text }: SectionProps) {
             {reportsRegistryCase.category[language]}
           </span>
           <h3 id="reports-registry-case-title">Reports Registry</h3>
-          <p>{reportsRegistryCase.context[language]}</p>
-          <p>{reportsRegistryCase.technologies[language]}</p>
-          <p>{reportsRegistryCase.implementation[language]}</p>
-          <p>{reportsRegistryCase.disclosure[language]}</p>
+          <ol className="case-steps" role="list">
+            {reportsRegistryCase.steps.map(({ title, body }, index) => (
+              <li key={title.en}>
+                <h4>
+                  <span aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {title[language]}
+                </h4>
+                <p>{body[language]}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="case-disclosure">
+            {reportsRegistryCase.disclosure[language]}
+          </p>
           <MediaFigure
             image={reportsRegistryCase.image}
             language={language}

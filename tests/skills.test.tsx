@@ -24,9 +24,16 @@ describe.each(['pt', 'en'] as const)('informational skills %s', (language) => {
       screen.getByRole('heading', { level: 2 }).id,
     );
     const items = within(list).getAllByRole('listitem');
-    expect(items.map((item) => item.textContent)).toEqual(
-      skillIds.map((id) => translations[language].skillLabels[id]),
-    );
+    expect(items).toHaveLength(skillIds.length);
+    skillIds.forEach((id, index) => {
+      const card = within(items[index]);
+      expect(
+        card.getByText(translations[language].skillLabels[id]),
+      ).toBeVisible();
+      expect(
+        card.getByText(translations[language].skillDescriptions[id]),
+      ).toBeVisible();
+    });
     expect(within(list).queryByRole('img')).not.toBeInTheDocument();
     expect(within(list).queryByRole('button')).not.toBeInTheDocument();
     expect(within(list).queryByRole('link')).not.toBeInTheDocument();

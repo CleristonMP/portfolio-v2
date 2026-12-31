@@ -15,7 +15,7 @@
         "title": "Reports Registry — Projeto comercial · Código privado",
         "paragraphs": [
           "Desenvolvi individualmente um sistema para uma empresa de engenharia elétrica registrar laudos de equipamentos e permitir aos clientes consultar validade e datas de inspeção. Tecnologias: Java, Spring Boot, React, JavaScript, Apache POI e Heroku.",
-          "Utilizei Apache POI para ler planilhas Excel e importar registros de laudos. Também corrigi erros na atualização de usuários e tratei casos de borda nas buscas, incluindo buscas vazias. Essas experiências ampliaram meu aprendizado em importação de dados e tratamento de erros. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos não são disponibilizados."
+          "Utilizei Apache POI para ler planilhas Excel e importar registros de laudos. Também corrigi erros na atualização de usuários e tratei casos de borda nas buscas, incluindo buscas vazias. Essas experiências ampliaram meu aprendizado em importação de dados e tratamento de erros. Projeto comercial desenvolvido para uma empresa do setor de engenharia elétrica. O código-fonte permanece privado. As capturas são apresentadas com autorização da empresa e utilizam dados de clientes, equipamentos e assinaturas exclusivamente demonstrativos."
         ]
       },
       {
@@ -55,7 +55,7 @@
         "title": "Reports Registry — Commercial project · Private source code",
         "paragraphs": [
           "I independently developed a system for an electrical engineering company to record equipment inspection reports and let clients check validity and inspection dates. Technologies: Java, Spring Boot, React, JavaScript, Apache POI and Heroku.",
-          "I used Apache POI to read Excel spreadsheets and import inspection report records. I also fixed user update errors and handled search edge cases, including empty searches. These experiences strengthened my understanding of data imports and error handling. Source code, code excerpts, company identity, client data and documents are not disclosed."
+          "I used Apache POI to read Excel spreadsheets and import inspection report records. I also fixed user update errors and handled search edge cases, including empty searches. These experiences strengthened my understanding of data imports and error handling. Commercial project developed for an electrical engineering company. The source code remains private. Screenshots are shared with the company's permission and contain sample customer data, equipment records, and signatures used exclusively for demonstration purposes."
         ]
       },
       {

@@ -8,6 +8,7 @@ import { installMedia } from './media';
 
 describe.each(['pt', 'en'] as const)('accessible shell %s', (language) => {
   function mount() {
+    history.replaceState(null, '', language === 'en' ? '/en/' : '/');
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     const media = installMedia(true);
     render(<App />);

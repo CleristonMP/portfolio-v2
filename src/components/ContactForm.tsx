@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FocusEvent, FormEvent } from 'react';
 import type { Translation } from '../content/contracts';
 import {
@@ -38,7 +38,14 @@ const emptyFields = {
   message: emptyField,
 };
 
+// Keep the native form inert until React can intercept submission.
+const subscribe = () => () => {};
 export function ContactForm({ text }: { readonly text: Translation }) {
+  const interactive = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [fields, setFields] =
     useState<Record<FieldName, FieldState>>(emptyFields);
   const [status, setStatus] = useState<'idle' | 'sending' | SubmissionResult>(
@@ -172,6 +179,7 @@ export function ContactForm({ text }: { readonly text: Translation }) {
         const sharedProps = {
           id,
           name,
+          disabled: !interactive,
           required: true,
           readOnly: sending,
           value: field.value,
@@ -206,7 +214,7 @@ export function ContactForm({ text }: { readonly text: Translation }) {
       <button
         ref={submitRef}
         type="submit"
-        disabled={!endpoint}
+        disabled={!interactive || !endpoint}
         aria-disabled={sending || undefined}
         aria-describedby={endpoint ? undefined : 'contact-notice'}
       >

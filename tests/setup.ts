@@ -3,6 +3,7 @@ import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 
 beforeEach(() => {
+  history.replaceState(null, '', '/');
   localStorage.clear();
   document.documentElement.lang = 'pt-BR';
   document.title = 'Fallback';

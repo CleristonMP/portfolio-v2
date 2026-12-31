@@ -11,8 +11,8 @@ export const projects: readonly Project[] = [
       en: 'Commercial project',
     },
     description: {
-      pt: 'Uma empresa de engenharia elétrica precisava registrar laudos de equipamentos e permitir que seus clientes consultassem datas de inspeção e validade. Desenvolvi o sistema sozinho e implementei a importação de laudos por planilhas Excel.',
-      en: 'An electrical engineering company needed to record equipment inspection reports and let clients check inspection dates and report validity. I built the system on my own and implemented report imports from Excel spreadsheets.',
+      pt: 'Sistema para registrar laudos de equipamentos e consultar datas de inspeção e validade. Desenvolvi a aplicação e a importação de registros do Excel.',
+      en: 'A system for recording equipment inspection reports and checking inspection dates and report validity. I built the application and implemented Excel imports.',
     },
     image: media.reportsCover,
     nature: 'commercial',
@@ -154,20 +154,38 @@ export const reportsRegistryCase = {
     pt: 'Projeto comercial · Código privado',
     en: 'Commercial project · Private source code',
   } satisfies LocalizedText,
-  context: {
-    pt: 'Desenvolvi individualmente um sistema para registrar laudos de equipamentos e permitir a consulta de validade e datas de inspeção.',
-    en: 'I independently developed a system for recording equipment inspection reports and checking validity and inspection dates.',
-  } satisfies LocalizedText,
-  technologies: {
-    pt: 'Java, Spring Boot, React, JavaScript, Apache POI e Heroku.',
-    en: 'Java, Spring Boot, React, JavaScript, Apache POI and Heroku.',
-  } satisfies LocalizedText,
-  implementation: {
-    pt: 'Utilizei Apache POI para ler planilhas Excel e importar registros de laudos. O projeto também envolveu corrigir erros na atualização de usuários e tratar casos de borda nas buscas, incluindo buscas vazias. Essas experiências ampliaram meu aprendizado em importação de dados e tratamento de erros.',
-    en: 'I used Apache POI to read Excel spreadsheets and import inspection report records. The project also involved fixing user update errors and handling search edge cases, including empty searches. These experiences strengthened my understanding of data imports and error handling.',
-  } satisfies LocalizedText,
+  steps: [
+    {
+      title: { pt: 'O problema', en: 'The problem' },
+      body: {
+        pt: 'A empresa precisava registrar laudos de equipamentos e permitir que os clientes consultassem as datas de inspeção e a validade dos laudos.',
+        en: 'The company needed to record equipment inspection reports and let customers check inspection dates and report validity.',
+      },
+    },
+    {
+      title: { pt: 'Minha responsabilidade', en: 'My role' },
+      body: {
+        pt: 'Desenvolvi a aplicação sozinho, da interface em React ao backend em Java com Spring Boot. Também integrei os dados que a empresa já usava.',
+        en: 'I built the application independently, from the React interface to the Java and Spring Boot backend. I also integrated the company’s existing data.',
+      },
+    },
+    {
+      title: { pt: 'Decisões técnicas', en: 'Technical decisions' },
+      body: {
+        pt: 'Usei Apache POI para importar os registros das planilhas Excel da empresa. Tratei buscas vazias e outros casos de borda na consulta e corrigi falhas na atualização de cadastros de usuários.',
+        en: 'I used Apache POI to import records from the company’s Excel spreadsheets. I handled empty searches and other search edge cases and fixed errors when updating user profiles.',
+      },
+    },
+    {
+      title: { pt: 'Resultado', en: 'Outcome' },
+      body: {
+        pt: 'O sistema reúne os laudos em um só lugar. Com o código de rastreio ou o número de série, o cliente pode consultar a data da inspeção e a validade do laudo.',
+        en: 'The system brings inspection reports together in one place. Customers can use a tracking code or serial number to check the inspection date and report validity.',
+      },
+    },
+  ] satisfies readonly { title: LocalizedText; body: LocalizedText }[],
   disclosure: {
-    pt: 'Projeto comercial com código privado. Código-fonte, trechos de código, identificação da empresa, dados de clientes e documentos reais não são disponibilizados. As capturas usam dados e assinaturas demonstrativos.',
-    en: 'Commercial project with private source code. Source code, code excerpts, company identity, client data and real documents are not disclosed. The screenshots use sample data and signatures.',
+    pt: 'Projeto comercial desenvolvido para uma empresa do setor de engenharia elétrica. O código-fonte permanece privado. As capturas são apresentadas com autorização da empresa e utilizam dados de clientes, equipamentos e assinaturas exclusivamente demonstrativos.',
+    en: "Commercial project developed for an electrical engineering company. The source code remains private. Screenshots are shared with the company's permission and contain sample customer data, equipment records, and signatures used exclusively for demonstration purposes.",
   } satisfies LocalizedText,
 } as const;

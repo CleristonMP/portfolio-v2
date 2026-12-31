@@ -1,8 +1,22 @@
+import { useSyncExternalStore } from 'react';
+import { publicPath } from '../../paths';
 import type { SectionProps } from '../../content/contracts';
 import { profile } from '../../content/profile';
 import { getVerifiedUrl } from '../../content/links';
 
+// A static page can outlive its build year. Hydrate the printed year first.
+const subscribe = () => () => {};
+const currentYear = () => new Date().getFullYear();
+function printedYear() {
+  if (typeof document === 'undefined') return currentYear();
+  return (
+    Number(document.querySelector('.footer-identity time')?.textContent) ||
+    currentYear()
+  );
+}
+
 export function Footer({ language, text }: SectionProps) {
+  const year = useSyncExternalStore(subscribe, currentYear, printedYear);
   const github = profile.contacts.find((contact) => contact.kind === 'github');
   const githubUrl = getVerifiedUrl(github?.link);
   const resume = profile.resume?.[language];
@@ -17,7 +31,7 @@ export function Footer({ language, text }: SectionProps) {
             {profile.brand.lastName}
           </span>
           <p>
-            © {new Date().getFullYear()} · {text.footer}
+            © <time>{year}</time> · {text.footer}
           </p>
         </div>
         <nav
@@ -33,7 +47,7 @@ export function Footer({ language, text }: SectionProps) {
           )}
           {resume && (
             <a
-              href={resume.src}
+              href={publicPath(resume.src)}
               download
               hrefLang={resume.language}
               type="application/pdf"

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview --host=127.0.0.1 --port=4180 --strictPort",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
@@ -16,7 +16,7 @@
     "verify:content": "node scripts/verify-content.mjs",
     "verify:i18n": "node scripts/verify-i18n.mjs",
     "verify": "npm run verify:content && npm run verify:i18n",
-    "build:subpath": "tsc -b && vite build --base=/portfolio-v2/ --outDir=.m2-review/m2-08/dist-subpath",
+    "build:subpath": "tsc -b && vite build --base=/portfolio-v2/ --outDir=.m2-review/m2-08/dist-subpath && node scripts/prerender.mjs .m2-review/m2-08/dist-subpath /portfolio-v2/",
     "preview:subpath": "vite preview --base=/portfolio-v2/ --outDir=.m2-review/m2-08/dist-subpath --host=127.0.0.1 --port=4181 --strictPort"
   },
   "dependencies": {

@@ -7,16 +7,17 @@ export function HeroSection({ text }: SectionProps) {
   return (
     <section id="home" tabIndex={-1} className="hero container">
       <div className="ambient" ref={ambientRef} aria-hidden="true" />
-      <div className="eyebrow">
-        <span className="pulse"></span>
-        {text.tag}
-      </div>
+      <div className="eyebrow">{text.tag}</div>
       <h1>
-        <span>{text.heroIntro}</span>
-        <br />
+        <span>{text.heroIntro}</span>{' '}
         <span className="gradient-text">{text.heroAccent}</span>
       </h1>
+      <p className="hero-subtitle">{text.heroSubtitle}</p>
       <p className="hero-lead">{text.hero}</p>
+      <p className="hero-availability">
+        <span className="pulse" aria-hidden="true" />
+        {text.availability}
+      </p>
       <div className="hero-actions">
         <a href="#contact" className="btn-primary">
           {text.cta}
@@ -28,7 +29,6 @@ export function HeroSection({ text }: SectionProps) {
         </a>
       </div>
       <div className="hero-bottom">
-        <span>{text.heroDomains}</span>
         <span>{text.scrollHint}</span>
       </div>
     </section>

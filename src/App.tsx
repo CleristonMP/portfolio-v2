@@ -1,3 +1,4 @@
+import type { Language } from './content/contracts';
 import { useCallback, useState } from 'react';
 import { useLanguage } from './i18n/useLanguage';
 import { Header } from './components/layout/Header';
@@ -9,9 +10,11 @@ import { AboutSection } from './sections/AboutSection';
 import { LearningSection } from './sections/LearningSection';
 import { ContactSection } from './sections/ContactSection';
 import { useSectionEntrances } from './motion/useSectionEntrances';
-export default function App() {
+export default function App({
+  initialLanguage,
+}: { initialLanguage?: Language } = {}) {
   const mainRef = useSectionEntrances();
-  const { language, text, toggleLanguage } = useLanguage();
+  const { language, text, toggleLanguage } = useLanguage(initialLanguage);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const skipToContent = () => {

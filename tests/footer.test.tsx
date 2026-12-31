@@ -41,7 +41,7 @@ describe.each(['pt', 'en'] as const)('footer %s', (language) => {
       '#projects',
       '#contact',
       'https://github.com/CleristonMP',
-      profile.resume![language].src,
+      '/' + profile.resume![language].src,
       '#home',
     ]);
     expect(links.map((link) => link.textContent)).toEqual([
@@ -97,7 +97,12 @@ it.each(['missing', 'pending', 'unsafe'] as const)(
       render(<Footer language="pt" text={translations.pt} />);
       expect(
         screen.getAllByRole('link').map((link) => link.getAttribute('href')),
-      ).toEqual(['#projects', '#contact', profile.resume!.pt.src, '#home']);
+      ).toEqual([
+        '#projects',
+        '#contact',
+        '/' + profile.resume!.pt.src,
+        '#home',
+      ]);
       expect(
         screen.queryByRole('link', {
           name: translations.pt.contactForm.profileLink,

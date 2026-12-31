@@ -1,3 +1,4 @@
+import { publicPath } from '../paths';
 import type { Language, LocalMedia } from '../content/contracts';
 
 interface ContentImageProps {
@@ -9,7 +10,7 @@ export function ContentImage({ image, language }: ContentImageProps) {
   return (
     <img
       className="content-image"
-      src={image.src}
+      src={publicPath(image.src)}
       width={image.width}
       height={image.height}
       alt={image.alt[language]}
