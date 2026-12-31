@@ -1,5 +1,5 @@
 import type { Language } from '../content/contracts';
-import { translations } from './translations';
+export { syncDocumentLanguage } from './seo';
 
 export const LANGUAGE_STORAGE_KEY = 'portfolio-v2.language';
 type LanguageStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -30,17 +30,4 @@ export function persistLanguage(
   } catch {
     // Persistence is optional; the current in-memory selection remains usable.
   }
-}
-export function syncDocumentLanguage(
-  language: Language,
-  targetDocument: Pick<
-    Document,
-    'documentElement' | 'title' | 'querySelector'
-  > = document,
-): void {
-  targetDocument.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
-  targetDocument.title = translations[language].metadata.title;
-  targetDocument
-    .querySelector('meta[name="description"]')
-    ?.setAttribute('content', translations[language].metadata.description);
 }

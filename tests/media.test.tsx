@@ -36,7 +36,7 @@ describe.each(['pt', 'en'] as const)('local media %s', (language) => {
     render(<ContentImage image={media.audienceCover} language={language} />);
     expect(
       screen.getByRole('img', { name: media.audienceCover.alt[language] }),
-    ).toHaveAttribute('src', media.audienceCover.src);
+    ).toHaveAttribute('src', '/' + media.audienceCover.src);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });

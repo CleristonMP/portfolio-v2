@@ -58,6 +58,14 @@ Vitest and Testing Library cover user interactions. The `verify` command checks 
 
 The [build workflow](.github/workflows/pages-candidate.yml) compiles a pinned revision for the GitHub Pages path. The [manual publishing workflow](.github/workflows/pages-publish-candidate.yml) verifies the source, build run and artifact integrity using SHA-256 before deployment.
 
+## Static HTML and discovery
+
+Both builds run [prerendering](scripts/prerender.mjs) with Vite and React DOM Server and validate the HTML and sitemap. Each language has a complete document. React hydrates it to activate galleries and the form. The URL takes precedence over stored preferences. The language switch preserves the section fragment.
+
+- Use `/` and `/en/` at the root, or `/portfolio-v2/` and `/portfolio-v2/en/` in the Pages preview.
+- [Metadata](src/i18n/seo.ts) and translations supply canonical links, hreflang, Open Graph, Twitter Cards and JSON-LD. The sitemap uses the production origin. Crawl control via `robots.txt` depends on the root of `cleristonmp.github.io`.
+- Icons and social cards are included in `public/`. Optional export with `node scripts/brand-assets.mjs` requires Sharp in the environment and uses Segoe UI. Regular builds use the existing files.
+
 ## Author
 
 Cleriston Pereira · [GitHub](https://github.com/CleristonMP) · [LinkedIn](https://www.linkedin.com/in/cleriston-pereira-a60a471bb)

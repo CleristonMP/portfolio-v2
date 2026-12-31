@@ -28,7 +28,7 @@ describe.each(['pt', 'en'] as const)('approved profile %s', (language) => {
     });
     expect(portrait).toHaveAttribute(
       'src',
-      'assets/media/profile/cleriston-pereira.webp',
+      '/assets/media/profile/cleriston-pereira.webp',
     );
     expect(portrait).toHaveAttribute('width', '800');
     expect(portrait).toHaveAttribute('height', '1000');

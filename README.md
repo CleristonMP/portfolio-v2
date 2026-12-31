@@ -58,6 +58,14 @@ O Vitest e a Testing Library cobrem os fluxos de interação. O comando `verify`
 
 O [gerador](.github/workflows/pages-candidate.yml) compila uma revisão específica para o caminho do GitHub Pages. O [publicador manual](.github/workflows/pages-publish-candidate.yml) verifica a origem, a execução e a integridade do artefato pelo SHA-256 antes da publicação.
 
+## HTML estático e descoberta
+
+Os dois builds executam [a pré-renderização](scripts/prerender.mjs) com Vite e React DOM Server e validam o HTML e o sitemap. Cada idioma tem um documento completo. O React hidrata a página para ativar galerias e formulário. A URL prevalece sobre preferências salvas. O seletor mantém a seção indicada pelo fragmento.
+
+- Na raiz, use `/` e `/en/`. No preview do Pages, use `/portfolio-v2/` e `/portfolio-v2/en/`.
+- [Metadados](src/i18n/seo.ts) e traduções alimentam canonical, hreflang, Open Graph, Twitter Cards e JSON-LD. O sitemap usa a origem pública. O controle de rastreamento por `robots.txt` depende da raiz de `cleristonmp.github.io`.
+- Os ícones e as imagens sociais já estão em `public/`. A exportação opcional com `node scripts/brand-assets.mjs` requer Sharp disponível no ambiente e usa Segoe UI. O build normal usa os arquivos prontos.
+
 ## Autor
 
 Cleriston Pereira · [GitHub](https://github.com/CleristonMP) · [LinkedIn](https://www.linkedin.com/in/cleriston-pereira-a60a471bb)

@@ -41,7 +41,7 @@ describe.each(['pt', 'en'] as const)('learning %s', (language) => {
       const image = courses[index].image!;
       expect(
         within(item).getByRole('img', { name: image.alt[language] }),
-      ).toHaveAttribute('src', image.src);
+      ).toHaveAttribute('src', '/' + image.src);
       expect(
         within(item).getByRole('button', {
           name: `${translations[language].gallery.viewImage}: ${image.alt[language]}`,

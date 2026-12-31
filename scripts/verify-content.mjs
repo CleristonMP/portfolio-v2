@@ -440,9 +440,12 @@ for (const [, href] of markup.matchAll(/<a\b[^>]*href="([^"]*)"/g)) {
       href === 'https://github.com/CleristonMP' ||
       href === 'https://www.linkedin.com/in/cleriston-pereira-a60a471bb' ||
       approvedDestinations.includes(href.replaceAll('&amp;', '&')) ||
+      href === '/en/' ||
       href === '#main-content' ||
       href === '#reports-registry-case' ||
-      Object.values(profile.resume ?? {}).some((resume) => resume.src === href),
+      Object.values(profile.resume ?? {}).some(
+        (resume) => '/' + resume.src === href,
+      ),
   );
 }
 const renderedSources = [...markup.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(
@@ -450,14 +453,14 @@ const renderedSources = [...markup.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(
 );
 assert.deepEqual(
   renderedSources.sort(),
-  initialMedia.map((image) => image.src).sort(),
+  initialMedia.map((image) => '/' + image.src).sort(),
 );
 assert(!markup.includes('raw.githubusercontent.com'));
 assert(!markup.includes('lh3.googleusercontent.com'));
 for (const image of initialMedia) {
   assert(markup.includes(`width="${image.width}" height="${image.height}"`));
 }
-assert(!/<a\b[^>]*href="assets\/media\//.test(markup));
+assert(!/<a\b[^>]*href="\/?assets\/media\//.test(markup));
 assert(!markup.includes('<video'));
 assert(markup.includes('id="reports-registry-case" tabindex="-1"'));
 assert(markup.includes('<main id="main-content" tabindex="-1">'));

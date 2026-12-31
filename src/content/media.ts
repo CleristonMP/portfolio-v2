@@ -4,7 +4,7 @@ import { enrollmentApplication } from './enrollmentGallery';
 import { reportsApplication } from './reportsGallery';
 import type { LocalMedia } from './contracts';
 
-// Relative public paths resolve under both / and /portfolio-v2/; navigation is hash-only.
+// Asset paths are relative to the build base, including on the English page.
 // M4-03 rasters retain their exact bytes. The portrait is the supplied photo optimized for the web.
 export const media = {
   profilePortrait: {

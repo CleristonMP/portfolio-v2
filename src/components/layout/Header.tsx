@@ -1,3 +1,4 @@
+import { languagePath } from '../../paths';
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import type { Language, Translation } from '../../content/contracts';
@@ -7,11 +8,12 @@ interface HeaderProps {
   readonly language: Language;
   readonly menuOpen: boolean;
   readonly text: Translation;
-  readonly onToggleLanguage: () => void;
+  readonly onToggleLanguage: (event: MouseEvent<HTMLAnchorElement>) => void;
   readonly onToggleMenu: () => void;
   readonly onCloseMenu: () => void;
 }
 export function Header({
+  language,
   menuOpen: menu,
   text,
   onToggleLanguage,
@@ -117,13 +119,15 @@ export function Header({
           ))}
         </nav>
         <div className="nav-actions">
-          <button
+          <a
+            href={languagePath(language === 'pt' ? 'en' : 'pt')}
+            hrefLang={language === 'pt' ? 'en' : 'pt-BR'}
             className="language"
             onClick={onToggleLanguage}
             aria-label={text.accessibility.changeLanguage}
           >
             {text.languageSwitchCode}
-          </button>
+          </a>
           <a
             ref={contactRef}
             className="contact-button"

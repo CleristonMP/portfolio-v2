@@ -22,7 +22,7 @@ function expectLanguage(language: 'pt' | 'en') {
   expect(screen.getByText(text.availability)).toBeVisible();
   expect(screen.getByText(text.heroSubtitle)).toBeVisible();
   expect(
-    screen.getByRole('button', { name: text.accessibility.changeLanguage }),
+    screen.getByRole('link', { name: text.accessibility.changeLanguage }),
   ).toBeInTheDocument();
   expect(
     screen.getByRole('link', { name: text.accessibility.skipToContent }),
@@ -34,18 +34,22 @@ describe('language selection in the real application', () => {
   it('switches PT → EN → PT, persists, and restores EN on remount', async () => {
     installMedia();
     const user = userEvent.setup();
+    history.replaceState(null, '', '/?source=test#projects');
     const view = render(<App />);
     expectLanguage('pt');
     await user.click(
-      screen.getByRole('button', { name: 'Mudar idioma para inglês' }),
+      screen.getByRole('link', { name: 'Mudar idioma para inglês' }),
     );
     expectLanguage('en');
+    expect(location.pathname + location.search + location.hash).toBe(
+      '/en/?source=test#projects',
+    );
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
     view.unmount();
     render(<App />);
     expectLanguage('en');
     await user.click(
-      screen.getByRole('button', { name: 'Switch language to Portuguese' }),
+      screen.getByRole('link', { name: 'Switch language to Portuguese' }),
     );
     expectLanguage('pt');
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('pt');
@@ -64,10 +68,14 @@ describe('language selection in the real application', () => {
   );
 
   it.each(['pt', 'en'] as const)(
-    'initializes metadata from valid %s preference',
+    'prioritizes the %s path over a conflicting stored preference',
     (language) => {
       installMedia();
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+      history.replaceState(null, '', language === 'en' ? '/en/' : '/');
+      localStorage.setItem(
+        LANGUAGE_STORAGE_KEY,
+        language === 'en' ? 'pt' : 'en',
+      );
       render(<App />);
       expectLanguage(language);
     },
@@ -91,11 +99,11 @@ describe('language selection in the real application', () => {
       render(<App />);
       expectLanguage('pt');
       await user.click(
-        screen.getByRole('button', { name: 'Mudar idioma para inglês' }),
+        screen.getByRole('link', { name: 'Mudar idioma para inglês' }),
       );
       expectLanguage('en');
       await user.click(
-        screen.getByRole('button', { name: 'Switch language to Portuguese' }),
+        screen.getByRole('link', { name: 'Switch language to Portuguese' }),
       );
       expectLanguage('pt');
     },

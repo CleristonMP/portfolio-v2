@@ -47,7 +47,7 @@ describe.each(['pt', 'en'] as const)(
         const rendered = within(cards[index]).getByRole('img', {
           name: image.alt[language],
         });
-        expect(rendered).toHaveAttribute('src', image.src);
+        expect(rendered).toHaveAttribute('src', '/' + image.src);
         expect(rendered).toHaveAttribute('width', String(image.width));
         expect(rendered).toHaveAttribute('height', String(image.height));
         expect(rendered).toHaveAttribute('loading', 'lazy');

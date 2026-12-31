@@ -139,9 +139,9 @@ export const translations: Translations = {
         'Análise de sistemas, UML e organização de aplicações.',
     },
     metadata: {
-      title: 'Cleriston Pereira | Desenvolvedor Full Stack & Mobile',
+      title: 'Cleriston Pereira | Desenvolvedor Full Stack e Android',
       description:
-        'Cleriston Pereira — desenvolvedor Full Stack & Mobile. Soluções web e mobile para problemas reais.',
+        'Cleriston Pereira, desenvolvedor Full Stack e Android. Projetos web e mobile com Java, Spring Boot, React, TypeScript e Kotlin.',
     },
   },
   en: {
@@ -280,9 +280,9 @@ export const translations: Translations = {
         'Systems analysis, UML and application structure.',
     },
     metadata: {
-      title: 'Cleriston Pereira | Full Stack & Mobile Developer',
+      title: 'Cleriston Pereira | Full Stack & Android Developer',
       description:
-        'Cleriston Pereira — Full Stack & Mobile Developer. Web and mobile solutions for real problems.',
+        'Cleriston Pereira, Full Stack and Android developer. Explore web and mobile projects built with Java, Spring Boot, React, TypeScript and Kotlin.',
     },
   },
 };

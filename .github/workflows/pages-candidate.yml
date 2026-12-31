@@ -66,7 +66,7 @@ jobs:
           assert(js && css, 'Expected JavaScript/CSS under /portfolio-v2/');
           const publicFiles = files('public');
           const builtFiles = files(output).sort();
-          assert.deepEqual(builtFiles, [...publicFiles, 'index.html', js, css].sort());
+          assert.deepEqual(builtFiles, [...publicFiles, 'index.html', 'en/index.html', 'sitemap.xml', js, css].sort());
           for (const file of publicFiles) {
             assert.deepEqual(fs.readFileSync(path.join(output, file)), fs.readFileSync(path.join('public', file)));
           }
