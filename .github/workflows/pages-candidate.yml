@@ -1,4 +1,4 @@
-name: Build Pages candidate professional positioning and SEO
+name: Build Pages candidate Google Search Console verification
 
 # Build only. Bind the manual publisher after verifying this build's
 # workflow SHA, successful run, artifact and digest.
@@ -6,7 +6,7 @@ name: Build Pages candidate professional positioning and SEO
 on:
   push:
     branches:
-      - release/professional-positioning-seo
+      - release/search-console-verification
     paths:
       - .github/workflows/pages-candidate.yml
 
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  CANDIDATE_SHA: ad4baaf9dd44d192d72681a41cf753d1631f6f32
+  CANDIDATE_SHA: 0eefb0060e444fd6cba80c66f5bec47f4db9c989
 
 jobs:
   build:
@@ -33,7 +33,7 @@ jobs:
       - name: Verify candidate revision
         run: |
           test "$GITHUB_REPOSITORY" = "CleristonMP/portfolio-v2"
-          test "$GITHUB_REF" = "refs/heads/release/professional-positioning-seo"
+          test "$GITHUB_REF" = "refs/heads/release/search-console-verification"
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           printf 'Candidate commit: `%s`\nBuild workflow commit: `%s`\nWorkflow ref: `%s`\nBuild run: `%s`\n' \
             "$CANDIDATE_SHA" "$GITHUB_SHA" "$GITHUB_WORKFLOW_REF" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
